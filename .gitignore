@@ -1,0 +1,32 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Voice Lab: secrets, caches, captures
+.env
+.env.*
+!.env.example
+.venv/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+logs/
+recordings/
+transcripts/
+captures/
+*.pcap
+*.pcapng
+
+# Generated audio artifacts (synthetic test tones etc.)
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.raw
