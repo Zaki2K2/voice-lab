@@ -1,0 +1,10 @@
+# Decisions log (ui-upgrade)
+
+1. **Branch**: all work on `ui-upgrade`; one commit per phase; no force-push.
+2. **No Tailwind / shadcn / Framer Motion / lucide**: the app is ~3k lines with one stylesheet. Adding four libraries would cost bundle size and churn for what a small CSS token layer + a few hand-built React primitives (+ inline SVG icons, CSS transitions) does. Nothing installed was missing a capability that couldn't be built in under ~100 lines.
+3. **Dev-only dependencies added**: `@playwright/test` and `@axe-core/playwright` (required by the PRD for browser tests and a11y audit), `eslint` + `eslint-config-next` (lint did not exist; `next lint` was removed in Next 16). Playwright drives the system Chrome (`channel: "chrome"`) so no browser download is needed.
+4. **Content stays in `lab/*.tsx`**: lessons are not moved or reformatted. The upgrade is done in the shared components (`Lesson`, `Head`, `See`, `Term`, `DoIt`, sliders, `Plot`, `Play`, `Shell`, Home, Setup), so lesson text, formulas, numbers, quizzes and translations are untouched.
+5. **Content baseline** is a crawl of the *rendered* pre-upgrade pages (every step, "Do it" pressed, EN + UR), line by line, because content is inline in components and cannot be exported from data files. `scripts/content-check.mjs` requires every baseline line to appear in the new render of the same step (emoji and old Back/Next/Step chrome excluded).
+6. **Progress persistence**: `voice-lab-progress` in localStorage (try/catch, in-memory fallback), holding step per lesson, completed steps, quiz answers, slider values and "Do it" flags. Recordings are never persisted (they stay in memory, as before).
+7. **ESLint**: React-compiler style rules from eslint-config-next that flag the existing intentional patterns (setState in effect, ref reads) are switched off so lint output is about real problems; no source was changed to appease them.
+8. **Glossary tooltips in lesson text** use only `lab/glossary.ts` definitions; terms are matched by the exact glossary term name.
