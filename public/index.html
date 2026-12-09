@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Lab</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 4rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+  code, pre { background: #f2f2f2; border-radius: 4px; padding: 0.15rem 0.4rem; }
+  pre { padding: 0.8rem 1rem; overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>Voice Lab</h1>
+<p>A step-by-step teaching app for digital audio and voice agents (sampling, PCM, mu-law, loudness, resampling),
+in Simple English and Roman Urdu.</p>
+<p><strong>This page is only a landing page.</strong> The app is built with Streamlit, which needs a long-running
+server and ffmpeg, so it cannot run on Vercel. Run it on your own computer:</p>
+<pre>git clone https://github.com/Zaki2K2/voice-lab.git
+cd voice-lab
+git checkout setup/voice-lab
+uv sync --locked
+uv run streamlit run app.py</pre>
+<p>Then open <code>http://localhost:8501</code>. ffmpeg must be installed.</p>
+<p><a href="https://github.com/Zaki2K2/voice-lab/tree/setup/voice-lab">Source code on GitHub</a></p>
+</body>
+</html>
