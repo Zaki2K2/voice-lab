@@ -1,11 +1,76 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Fragment, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { wavBytes } from "@/lib/audio";
+import { TERMS } from "@/lab/glossary";
+import { Boundary, Callout, Icon, Skeleton, Tooltip, type IconName } from "@/components/ds";
 import { useRecording, useSticky, useT, type L } from "@/lib/state";
 
 export function H4({ children }: { children: ReactNode }) {
   return <h4>{children}</h4>;
+}
+
+/* ---------------------------------------------------------------- glossary terms inside lesson text */
+type Entry = { name: string; en: string; ur: string; ex: string };
+const SKIP = new Set(["Bit", "Byte"]);
+const KEYS: { key: string; entry: Entry; cs: boolean }[] = [];
+for (const [name, en, ur, ex] of TERMS) {
+  if (SKIP.has(name)) continue;
+  const parts = new Set<string>([name]);
+  const paren = name.match(/^(.*?) \((.*)\)$/);
+  if (paren) { parts.add(paren[1]); parts.add(paren[2]); }
+  for (const p of [...parts]) for (const q of p.split(" / ")) parts.add(q);
+  for (const k of parts) {
+    if (k.includes("/") || k.includes(",") || k.length < 2) continue;
+    KEYS.push({ key: k, entry: { name, en, ur, ex }, cs: k.length <= 5 });
+  }
+}
+KEYS.sort((a, b) => b.key.length - a.key.length);
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const TERM_RE = new RegExp(`(?<![\\w-])(${KEYS.map((k) => esc(k.key)).join("|")})(?![\\w-])`, "gi");
+
+/** Text with the first mention of each glossary term underlined; hover, focus or tap shows its definition. */
+export function Rich({ text }: { text: string }) {
+  const T = useT();
+  const nodes = useMemo(() => {
+    const seen = new Set<string>();
+    const out: ({ s: string } | { s: string; e: Entry })[] = [];
+    let last = 0;
+    for (const m of text.matchAll(TERM_RE)) {
+      const hit = KEYS.find((k) => (k.cs ? k.key === m[1] : k.key.toLowerCase() === m[1].toLowerCase()));
+      if (!hit || seen.has(hit.entry.name)) continue;
+      seen.add(hit.entry.name);
+      if (m.index! > last) out.push({ s: text.slice(last, m.index) });
+      out.push({ s: m[1], e: hit.entry });
+      last = m.index! + m[1].length;
+    }
+    out.push({ s: text.slice(last) });
+    return out;
+  }, [text]);
+  return (
+    <>
+      {nodes.map((n, i) =>
+        "e" in n ? (
+          <Tooltip key={i} tip={<><b>{n.e.name}</b>{T(n.e.en, n.e.ur)}</>} term>{n.s}</Tooltip>
+        ) : (
+          <Fragment key={i}>{n.s}</Fragment>
+        ),
+      )}
+    </>
+  );
+}
+
+/* ---------------------------------------------------------------- step parts */
+function Part({ icon, title, children, className = "" }: { icon: IconName; title?: string; children: ReactNode; className?: string }) {
+  return (
+    <div className={`part ${className}`.trim()}>
+      <Icon name={icon} />
+      <div>
+        {title && <h4>{title}</h4>}
+        {children}
+      </div>
+    </div>
+  );
 }
 
 /** The 'What we are doing' and 'Why' parts of a step. */
@@ -13,11 +78,9 @@ export function Head({ what, why, analogy }: { what: L; why: L; analogy?: L }) {
   const T = useT();
   return (
     <>
-      <h4>{T("What we are doing", "Hum kya kar rahe hain")}</h4>
-      <p>{T(what)}</p>
-      {analogy && <p className="caption">💡 {T(analogy)}</p>}
-      <h4>{T("Why", "Kyun zaroori hai")}</h4>
-      <p>{T(why)}</p>
+      <Part icon="target" title={T("What we are doing", "Hum kya kar rahe hain")}><p><Rich text={T(what)} /></p></Part>
+      {analogy && <Part icon="bulb" className="analogy"><p className="caption"><Rich text={T(analogy)} /></p></Part>}
+      <Part icon="why" title={T("Why", "Kyun zaroori hai")}><p><Rich text={T(why)} /></p></Part>
     </>
   );
 }
@@ -25,29 +88,38 @@ export function Head({ what, why, analogy }: { what: L; why: L; analogy?: L }) {
 export function See({ en, ur }: { en: string; ur: string }) {
   const T = useT();
   return (
-    <div className="box info">
-      👀 <b>{T("What you see:", "Aap ne kya dekha:")}</b> {T(en, ur)}
-    </div>
+    <Callout kind="info" icon="eye">
+      <b>{T("What you see:", "Aap ne kya dekha:")}</b> <Rich text={T(en, ur)} />
+    </Callout>
   );
 }
 
 export function Term({ en, ur }: { en: string; ur: string }) {
   const T = useT();
-  return <div className="box success">📖 {T(en, ur)}</div>;
+  return <Callout kind="ok" icon="book">{T(en, ur)}</Callout>;
 }
 
+/** Numbers that change (because a slider moved) flash briefly. The text itself is never altered. */
 export function Formula({ text }: { text: string }) {
-  return <pre className="formula">{text}</pre>;
+  const prev = useRef<string[] | null>(null);
+  const toks = text.split(/(-?\d[\d,.]*)/);
+  const before = prev.current;
+  useEffect(() => { prev.current = toks; });
+  return (
+    <pre className="formula">
+      {toks.map((t, i) => (before && before.length === toks.length && before[i] !== t && i % 2 === 1 ? <span key={t + i} className="flash">{t}</span> : <Fragment key={i}>{t}</Fragment>))}
+    </pre>
+  );
 }
 
 export function Warn({ children }: { children: ReactNode }) {
-  return <div className="box warn">{children}</div>;
+  return <Callout kind="warn">{children}</Callout>;
 }
 export function Good({ children }: { children: ReactNode }) {
-  return <div className="box success">{children}</div>;
+  return <Callout kind="ok">{children}</Callout>;
 }
 export function Bad({ children }: { children: ReactNode }) {
-  return <div className="box error">{children}</div>;
+  return <Callout kind="err">{children}</Callout>;
 }
 
 export function Metric({ label, value }: { label: string; value: ReactNode }) {
@@ -65,10 +137,10 @@ export function Cols({ children, n }: { children: ReactNode; n?: number }) {
 
 export function Table({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }) {
   return (
-    <div className="table-wrap">
+    <div className="table-wrap" tabIndex={0} role="region" aria-label="table">
       <table>
         <thead>
-          <tr>{head.map((h, i) => <th key={i}>{h}</th>)}</tr>
+          <tr>{head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((r, i) => (
@@ -80,70 +152,127 @@ export function Table({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }
   );
 }
 
-/** Audio player with a caption showing rate and duration. */
+/* ---------------------------------------------------------------- audio */
+const mmss = (s: number) => (isFinite(s) ? s.toFixed(2) : "0.00");
+
+/** Audio player: play/pause, scrubber, time. The caption keeps the rate, length and sample count. */
 export function Play({ x, rate, label }: { x: Int16Array; rate: number; label: string }) {
+  const T = useT();
   const url = useMemo(() => URL.createObjectURL(new Blob([wavBytes(x, rate) as BlobPart], { type: "audio/wav" })), [x, rate]);
   useEffect(() => () => URL.revokeObjectURL(url), [url]);
+  const el = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [t, setT] = useState(0);
+  const dur = x.length / rate;
+  const toggle = () => {
+    const a = el.current;
+    if (!a) return;
+    if (a.paused) a.play().catch(() => setPlaying(false));
+    else a.pause();
+  };
   return (
     <div className="player">
-      <div className="caption">
+      <div className="caption mono">
         🔊 {label} — {Math.round(rate)} Hz, {(x.length / rate).toFixed(2)} s, {x.length} samples
       </div>
-      <audio controls src={url} preload="metadata" />
+      <audio
+        ref={el} src={url} preload="metadata"
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => { setPlaying(false); setT(0); }}
+        onTimeUpdate={(e) => setT(e.currentTarget.currentTime)}
+      />
+      <div className="row">
+        <button type="button" className="iconbtn" style={{ background: "var(--accent)", color: "var(--accent-fg)", borderRadius: "50%" }} onClick={toggle}
+          aria-label={`${playing ? T("Pause", "Rokein") : T("Play", "Chalayein")}: ${label}`}>
+          <Icon name={playing ? "pause" : "play"} />
+        </button>
+        <input type="range" min={0} max={dur} step={0.01} value={Math.min(t, dur)} aria-label={`${T("Position", "Jagah")}: ${label}`}
+          onChange={(e) => { const v = Number(e.target.value); setT(v); if (el.current) el.current.currentTime = v; }} />
+        <span className="time" aria-hidden="true">{mmss(t)} / {mmss(dur)} s</span>
+      </div>
     </div>
   );
 }
 
-/** The 'Do it' button. It stays pressed so the controls below keep working. */
+/* ---------------------------------------------------------------- Do it */
+/** The 'Do it' button. It stays pressed so the controls below keep working. Shows a short loading state and catches errors. */
 export function DoIt({ k, label, children }: { k: string; label?: string; children: ReactNode }) {
   const T = useT();
   const [done, setDone] = useSticky("done_" + k, false);
+  const [running, setRunning] = useState(false);
+  const attempt = 0;
+  const press = () => {
+    setRunning(true);
+    setTimeout(() => { setDone(true); setRunning(false); }, 220);
+  };
   return (
     <>
-      <h4>{T("Do it", "Karke dekhein")}</h4>
-      {!done && (
-        <button className="btn primary" onClick={() => setDone(true)}>
-          {label ?? T("Do it", "Karo")}
-        </button>
+      <Part icon="play" title={T("Do it", "Karke dekhein")}>
+        {!done && !running && (
+          <button type="button" data-doit className="btn primary" onClick={press}>
+            {label ?? T("Do it", "Karo")}
+          </button>
+        )}
+      </Part>
+      {running && (
+        <div className="running" role="status" aria-live="polite">
+          <span className="caption">{T("Running…", "Chal raha hai…")}</span>
+          <Skeleton h={14} w="70%" /><Skeleton h={140} />
+        </div>
       )}
-      {done && children}
+      {done && !running && <div className="stepin" key={attempt}><Boundary resetKey={attempt}>{children}</Boundary></div>}
     </>
   );
 }
 
-export function Button({ children, onClick, disabled, kind }: { children: ReactNode; onClick?: () => void; disabled?: boolean; kind?: "primary" }) {
+export { Button } from "@/components/ds";
+
+/* ---------------------------------------------------------------- sliders */
+const UNIT_RE = /\((Hz|kHz|dBFS|dB|bits?|seconds|%)[^)]*\)/;
+
+function SliderView({ label, v, lo, hi, min, max, step, onChange }: { label: string; v: number; lo: number; hi: number; min: number; max: number; step: number; onChange: (n: number) => void }) {
+  const unit = label.match(UNIT_RE)?.[1];
+  const pct = ((v - min) / (max - min || 1)) * 100;
   return (
-    <button className={"btn" + (kind ? " " + kind : "")} onClick={onClick} disabled={disabled}>
-      {children}
-    </button>
+    <label className="slider">
+      <span className="top">
+        <span>{label}: <b className="val num">{v}</b></span>
+        {unit && <span className="caption" aria-hidden="true">{unit}</span>}
+      </span>
+      <input type="range" min={min} max={max} step={step} value={Math.min(max, Math.max(min, v))} aria-valuetext={unit ? `${v} ${unit}` : String(v)}
+        style={{ ["--pct" as string]: `${pct}%` }} onChange={(e) => onChange(Number(e.target.value))} />
+      <span className="range-ends"><span>{lo}</span><span>{hi}</span></span>
+    </label>
   );
 }
 
 /** A slider that remembers its value when you press Back / Next. Returns [value, element]. */
 export function useSlider(key: string, label: string, lo: number, hi: number, def: number, step = 1): [number, ReactNode] {
   const [v, setV] = useSticky<number>("v_" + key, def);
-  const el = (
-    <label className="slider">
-      <span>{label}: <b>{v}</b></span>
-      <input type="range" min={lo} max={hi} step={step} value={v} onChange={(e) => setV(Number(e.target.value))} />
-      <span className="range-ends"><span>{lo}</span><span>{hi}</span></span>
-    </label>
-  );
-  return [v, el];
+  const deferred = useDeferredValue(v); // the handle stays smooth while heavy plots catch up
+  return [deferred, <SliderView key={key} label={label} v={v} lo={lo} hi={hi} min={lo} max={hi} step={step} onChange={setV} />];
 }
 
 /** Same idea for a slider with a list of choices. */
 export function useOptionSlider<T extends number>(key: string, label: string, options: readonly T[], def: T): [T, ReactNode] {
   const [v, setV] = useSticky<T>("v_" + key, def);
+  const deferred = useDeferredValue(v);
   const idx = Math.max(0, options.indexOf(v));
-  const el = (
+  return [deferred, <SliderOpt key={key} label={label} v={v} idx={idx} options={options} onChange={(n) => setV(options[n])} />];
+}
+
+function SliderOpt<T extends number>({ label, v, idx, options, onChange }: { label: string; v: T; idx: number; options: readonly T[]; onChange: (n: number) => void }) {
+  const unit = label.match(UNIT_RE)?.[1];
+  const pct = (idx / (options.length - 1 || 1)) * 100;
+  return (
     <label className="slider">
-      <span>{label}: <b>{v}</b></span>
-      <input type="range" min={0} max={options.length - 1} step={1} value={idx} onChange={(e) => setV(options[Number(e.target.value)])} />
+      <span className="top">
+        <span>{label}: <b className="val num">{v}</b></span>
+        {unit && <span className="caption" aria-hidden="true">{unit}</span>}
+      </span>
+      <input type="range" min={0} max={options.length - 1} step={1} value={idx} aria-valuetext={unit ? `${v} ${unit}` : String(v)} style={{ ["--pct" as string]: `${pct}%` }} onChange={(e) => onChange(Number(e.target.value))} />
       <span className="range-ends"><span>{options[0]}</span><span>{options[options.length - 1]}</span></span>
     </label>
   );
-  return [v, el];
 }
 
 export function GoToSetup({ id }: { id: string }) {

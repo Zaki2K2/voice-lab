@@ -1,0 +1,19 @@
+# Decisions log (ui-upgrade)
+
+1. **Branch**: all work on `ui-upgrade`; one commit per phase; no force-push.
+2. **No Tailwind / shadcn / Framer Motion / lucide**: the app is ~3k lines with one stylesheet. Adding four libraries would cost bundle size and churn for what a small CSS token layer + a few hand-built React primitives (+ inline SVG icons, CSS transitions) does. Nothing installed was missing a capability that couldn't be built in under ~100 lines.
+3. **Dev-only dependencies added**: `@playwright/test` and `@axe-core/playwright` (required by the PRD for browser tests and a11y audit), `eslint` + `eslint-config-next` (lint did not exist; `next lint` was removed in Next 16). Playwright drives the system Chrome (`channel: "chrome"`) so no browser download is needed.
+4. **Content stays in `lab/*.tsx`**: lessons are not moved or reformatted. The upgrade is done in the shared components (`Lesson`, `Head`, `See`, `Term`, `DoIt`, sliders, `Plot`, `Play`, `Shell`, Home, Setup), so lesson text, formulas, numbers, quizzes and translations are untouched.
+5. **Content baseline** is a crawl of the *rendered* pre-upgrade pages (every step, "Do it" pressed, EN + UR), line by line, because content is inline in components and cannot be exported from data files. `scripts/content-check.mjs` requires every baseline line to appear in the new render of the same step (emoji and old Back/Next/Step chrome excluded).
+6. **Progress persistence**: `voice-lab-progress` in localStorage (try/catch, in-memory fallback), holding step per lesson, completed steps, quiz answers, slider values and "Do it" flags. Recordings are never persisted (they stay in memory, as before).
+7. **ESLint**: React-compiler style rules from eslint-config-next that flag the existing intentional patterns (setState in effect, ref reads) are switched off so lint output is about real problems; no source was changed to appease them.
+8. **Glossary tooltips in lesson text** use only `lab/glossary.ts` definitions; terms are matched by the exact glossary term name.
+
+## Course companion
+9. The second brief refers to `src/features/...` and an existing `docs/ARCHITECTURE.md`; neither existed and `src/` is the legacy Python package. Feature code therefore lives in top-level `features/` and `content/`, and `docs/ARCHITECTURE.md` was written.
+10. Added dependencies: `zod` (schemas, required), `katex` (formulas, required), `vitest` (+ `@rolldown/binding-win32-x64-msvc` as a dev dependency because npm skipped the optional native binding on Windows).
+11. Orientation items had no ids in the brief: they are `O01`–`O07` (course order), with the stage check as the stage's `stageCheck`. Stage A's stage check (2 questions, 80%) is copied from the brief's example and flagged to verify.
+12. YouTube extras get ids like `A09-yt1`. "Finished" = every state that applies (lab only if the lesson has a lab text, check only if it has self-check questions).
+13. The A05 widget is a new small dBFS meter (dBFS = 20·log10(RMS/full scale), sine RMS = peak/√2), with bands parsed from the lesson's key numbers. Existing labs stay at `/a01`–`/a06`, linked by `interactiveRoute`.
+14. New UI labels have English + Roman Urdu text that I drafted; they should be reviewed by the owner.
+15. Not done: A/B toggle players for comparisons inside the existing labs and the A01 system-map strip highlight (needs the A01 hops/formats, not entered).

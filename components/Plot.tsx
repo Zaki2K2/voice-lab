@@ -1,8 +1,8 @@
 "use client";
-import { useId } from "react";
+import { useId, useRef, useState } from "react";
 import type { Arr } from "@/lib/audio";
 
-export const C = { blue: "#1f77b4", red: "#d62728", green: "#2ca02c", gray: "#888", orange: "#ff7f0e", light: "#d9d9d9" };
+export const C = { blue: "var(--c-blue)", red: "var(--c-red)", green: "var(--c-green)", gray: "var(--c-gray)", orange: "var(--c-orange)", light: "var(--c-light)" };
 
 export type Series = {
   kind?: "line" | "dots" | "stem" | "linedots";
@@ -54,6 +54,8 @@ export function Plot({
   series, title, xlabel, ylabel, xlim, ylim, vlines = [], hlines = [], spans = [], legend = true, height = 280, width = 720,
 }: Props) {
   const id = useId().replace(/:/g, "");
+  const ref = useRef<SVGSVGElement>(null);
+  const [hover, setHover] = useState<{ x: number; y: number; label?: string } | null>(null);
   const m = { l: 58, r: 14, t: title ? 30 : 12, b: 44 };
   const pw = width - m.l - m.r;
   const ph = height - m.t - m.b;
@@ -121,35 +123,51 @@ export function Plot({
     return <g key={si}>{els}</g>;
   });
 
+  const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const r = ref.current?.getBoundingClientRect();
+    const s0 = series[0];
+    if (!r || !s0 || !s0.x.length) return;
+    const vx = lx0 + ((((e.clientX - r.left) / r.width) * width - m.l) / (pw || 1)) * (lx1 - lx0);
+    let lo = 0, hi = s0.x.length - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (s0.x[mid] < vx) lo = mid; else hi = mid; }
+    const i = Math.abs(s0.x[lo] - vx) <= Math.abs(s0.x[hi] - vx) ? lo : hi;
+    setHover(vx < lx0 || vx > lx1 ? null : { x: s0.x[i], y: s0.y[i], label: s0.label });
+  };
+  const summary = [
+    title, xlabel && `x axis: ${xlabel}, from ${tickLabel(lx0)} to ${tickLabel(lx1)}`, ylabel && `y axis: ${ylabel}, from ${tickLabel(ly0)} to ${tickLabel(ly1)}`,
+    ...series.filter((s) => s.label).map((s) => s.label), ...vlines.filter((v) => v.label).map((v) => v.label),
+  ].filter(Boolean).join(". ");
+
   const legendItems = [
     ...series.filter((s) => s.label).map((s) => ({ label: s.label!, color: s.color ?? C.blue, dash: s.dash, dot: s.kind === "dots" })),
     ...hlines.filter((h) => h.label).map((h) => ({ label: h.label!, color: h.color ?? C.red, dash: h.dash ?? "4 3", dot: false })),
   ];
 
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title ?? ylabel ?? "plot"} style={{ width: "100%", maxWidth: width, height: "auto", display: "block" }}>
+    <div className="plot" style={{ maxWidth: width }}>
+    <svg ref={ref} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={summary || "plot"} onPointerMove={onMove} onPointerLeave={() => setHover(null)} style={{ touchAction: "pan-y" }}>
       <defs>
         <clipPath id={id}>
           <rect x={m.l} y={m.t} width={pw} height={ph} />
         </clipPath>
       </defs>
-      <rect x={m.l} y={m.t} width={pw} height={ph} fill="#fff" stroke="#bbb" />
-      {title && <text x={m.l + pw / 2} y={18} textAnchor="middle" fontSize={13} fontWeight={600} fill="#222">{title}</text>}
+      <rect x={m.l} y={m.t} width={pw} height={ph} fill="var(--plot-bg)" stroke="var(--line-strong)" />
+      {title && <text x={m.l + pw / 2} y={18} textAnchor="middle" fontSize={13} fontWeight={600}>{title}</text>}
       {xt.map((v) => (
         <g key={"x" + v}>
-          <line x1={sx(v)} x2={sx(v)} y1={m.t + ph} y2={m.t + ph + 4} stroke="#666" />
-          <text x={sx(v)} y={m.t + ph + 17} textAnchor="middle" fontSize={11} fill="#444">{tickLabel(v)}</text>
+          <line x1={sx(v)} x2={sx(v)} y1={m.t + ph} y2={m.t + ph + 4} stroke="var(--plot-axis)" />
+          <text x={sx(v)} y={m.t + ph + 17} textAnchor="middle" fontSize={11}>{tickLabel(v)}</text>
         </g>
       ))}
       {yt.map((v) => (
         <g key={"y" + v}>
-          <line x1={m.l - 4} x2={m.l} y1={sy(v)} y2={sy(v)} stroke="#666" />
-          <line x1={m.l} x2={m.l + pw} y1={sy(v)} y2={sy(v)} stroke="#eee" />
-          <text x={m.l - 7} y={sy(v) + 4} textAnchor="end" fontSize={11} fill="#444">{tickLabel(v)}</text>
+          <line x1={m.l - 4} x2={m.l} y1={sy(v)} y2={sy(v)} stroke="var(--plot-axis)" />
+          <line x1={m.l} x2={m.l + pw} y1={sy(v)} y2={sy(v)} stroke="var(--plot-grid)" />
+          <text x={m.l - 7} y={sy(v) + 4} textAnchor="end" fontSize={11}>{tickLabel(v)}</text>
         </g>
       ))}
-      {xlabel && <text x={m.l + pw / 2} y={height - 6} textAnchor="middle" fontSize={12} fill="#333">{xlabel}</text>}
-      {ylabel && <text transform={`translate(14 ${m.t + ph / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="#333">{ylabel}</text>}
+      {xlabel && <text x={m.l + pw / 2} y={height - 6} textAnchor="middle" fontSize={12}>{xlabel}</text>}
+      {ylabel && <text transform={`translate(14 ${m.t + ph / 2}) rotate(-90)`} textAnchor="middle" fontSize={12}>{ylabel}</text>}
       <g clipPath={`url(#${id})`}>
         {spans.map((s, i) => (
           <rect key={i} x={sx(s.x0)} width={Math.max(0, sx(s.x1) - sx(s.x0))} y={m.t} height={ph} fill={s.color} opacity={s.opacity ?? 0.2} />
@@ -166,17 +184,25 @@ export function Plot({
         <text key={i} x={Math.min(sx(v.x) + 3, m.l + pw - 4)} y={m.t + 14 + (i % 2) * 14} fontSize={11} fill={v.color ?? C.red}
           textAnchor={sx(v.x) > m.l + pw - 90 ? "end" : "start"} dx={sx(v.x) > m.l + pw - 90 ? -6 : 0}>{v.label}</text>
       ))}
+      {hover && (
+        <g pointerEvents="none">
+          <line x1={sx(hover.x)} x2={sx(hover.x)} y1={m.t} y2={m.t + ph} stroke="var(--plot-axis)" strokeDasharray="2 3" />
+          <circle cx={sx(hover.x)} cy={Math.max(m.t, Math.min(m.t + ph, sy(hover.y)))} r={4.5} fill="none" stroke="var(--plot-text)" strokeWidth={2} />
+          <text className="readout" x={m.l + 8} y={m.t + ph - 8}>{(hover.label ? hover.label + ": " : "") + "x = " + tickLabel(hover.x) + ", y = " + tickLabel(hover.y)}</text>
+        </g>
+      )}
       {legend && legendItems.length > 0 && (
         <g transform={`translate(${m.l + pw - 8} ${m.t + 8})`}>
           {legendItems.map((it, i) => (
             <g key={i} transform={`translate(0 ${i * 16})`}>
-              <text x={-24} y={9} textAnchor="end" fontSize={11} fill="#333" stroke="#fff" strokeWidth={3} paintOrder="stroke">{it.label}</text>
+              <text x={-24} y={9} textAnchor="end" fontSize={11} stroke="var(--plot-bg)" strokeWidth={3} paintOrder="stroke">{it.label}</text>
               {it.dot ? <circle cx={-12} cy={6} r={3.5} fill={it.color} /> : <line x1={-20} x2={-4} y1={6} y2={6} stroke={it.color} strokeWidth={2} strokeDasharray={it.dash} />}
             </g>
           ))}
         </g>
       )}
     </svg>
+    </div>
   );
 }
 
@@ -189,22 +215,24 @@ export function Bars({ labels, values, highlight, xlabel, ylabel, height = 240, 
   const bw = pw / values.length;
   const yt = niceTicks(0, max, 4);
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} style={{ width: "100%", maxWidth: width, height: "auto", display: "block" }} role="img" aria-label="bar chart">
-      <rect x={m.l} y={m.t} width={pw} height={ph} fill="#fff" stroke="#bbb" />
+    <div className="plot" style={{ maxWidth: width }}>
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={[ylabel && "y axis: " + ylabel, xlabel && "x axis: " + xlabel, labels.map((l, i) => l + " " + tickLabel(values[i]) + (i === highlight ? " (highlighted)" : "")).join(", ")].filter(Boolean).join(". ")}>
+      <rect x={m.l} y={m.t} width={pw} height={ph} fill="var(--plot-bg)" stroke="var(--line-strong)" />
       {yt.map((v) => (
         <g key={v}>
-          <line x1={m.l} x2={m.l + pw} y1={m.t + ph - (v / max) * ph} y2={m.t + ph - (v / max) * ph} stroke="#eee" />
-          <text x={m.l - 6} y={m.t + ph - (v / max) * ph + 4} textAnchor="end" fontSize={11} fill="#444">{tickLabel(v)}</text>
+          <line x1={m.l} x2={m.l + pw} y1={m.t + ph - (v / max) * ph} y2={m.t + ph - (v / max) * ph} stroke="var(--plot-grid)" />
+          <text x={m.l - 6} y={m.t + ph - (v / max) * ph + 4} textAnchor="end" fontSize={11}>{tickLabel(v)}</text>
         </g>
       ))}
       {values.map((v, i) => (
         <g key={i}>
           <rect x={m.l + i * bw + bw * 0.15} width={bw * 0.7} y={m.t + ph - (v / max) * ph} height={(v / max) * ph} fill={i === highlight ? C.red : C.light} />
-          <text x={m.l + i * bw + bw / 2} y={m.t + ph + 16} textAnchor="middle" fontSize={11} fill="#444">{labels[i]}</text>
+          <text x={m.l + i * bw + bw / 2} y={m.t + ph + 16} textAnchor="middle" fontSize={11}>{labels[i]}</text>
         </g>
       ))}
-      {xlabel && <text x={m.l + pw / 2} y={height - 6} textAnchor="middle" fontSize={12} fill="#333">{xlabel}</text>}
-      {ylabel && <text transform={`translate(14 ${m.t + ph / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="#333">{ylabel}</text>}
+      {xlabel && <text x={m.l + pw / 2} y={height - 6} textAnchor="middle" fontSize={12}>{xlabel}</text>}
+      {ylabel && <text transform={`translate(14 ${m.t + ph / 2}) rotate(-90)`} textAnchor="middle" fontSize={12}>{ylabel}</text>}
     </svg>
+    </div>
   );
 }
