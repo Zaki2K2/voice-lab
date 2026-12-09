@@ -1,4 +1,5 @@
 "use client";
+import { migrate } from "@/lib/migrate";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 export type Lang = "en" | "ur";
@@ -56,7 +57,8 @@ export function Providers({ children }: { children: ReactNode }) {
       const raw = safeStorage.get(PROGRESS_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") setVals(parsed);
+        // versioned store: v1 (no marker) had the same shape, so migration only stamps the version
+        if (parsed && typeof parsed === "object") setVals(migrate(parsed));
       }
     } catch { /* corrupted value: start fresh */ }
     setReady(true);

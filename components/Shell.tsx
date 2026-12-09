@@ -3,6 +3,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { Button, Dialog, Icon, IconButton, Kbd, Progress, ProgressRing, Toasts, type IconName } from "@/components/ds";
+import { Palette } from "@/features/search/Palette";
+import { dueCount, type Card } from "@/features/review/schedule";
 import { COURSE, useCourseProgress, useLabProgress, useLang, useStore, useT } from "@/lib/state";
 
 export const PAGES = [
@@ -47,6 +49,7 @@ const SHORTCUTS: [string[], string, string][] = [
   [["Enter"], "Check answer / next question", "Jawab check karein / agla sawal"],
   [["g", "h"], "Go to Home", "Home par jayein"],
   [["?"], "Show this list", "Ye list dikhayein"],
+  [["Ctrl", "K"], "Search", "Talash"],
 ];
 
 export function Shell({ children }: { children: ReactNode }) {
@@ -60,6 +63,11 @@ export function Shell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [help, setHelp] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const [search, setSearch] = useState(false);
+  const { vals } = useStore();
+  const [now, setNow] = useState(0);
+  useEffect(() => setNow(Date.now()), [vals]);
+  const due = now ? dueCount((vals["review_cards"] as Card[] | undefined) ?? [], now) : 0;
 
   useEffect(() => setOpen(false), [path]);
 
@@ -75,6 +83,12 @@ export function Shell({ children }: { children: ReactNode }) {
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [router]);
+
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearch(true); } };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, []);
 
   const toggleMenu = () => (window.matchMedia("(max-width: 900px)").matches ? setOpen((o) => !o) : setCollapsed((c) => !c));
   const pct = Math.round(course.fraction * 100);
@@ -95,7 +109,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <button type="button" className={`btn ${lang === "ur" ? "primary" : ""}`} aria-pressed={lang === "ur"} onClick={() => { setLang("ur"); }}>Roman Urdu</button>
         </div>
         <IconButton icon={theme === "dark" ? "sun" : "moon"} label={theme === "dark" ? T("Switch to light theme", "Light theme lagayein") : T("Switch to dark theme", "Dark theme lagayein")} onClick={() => setTheme(theme === "dark" ? "light" : "dark")} />
-        <IconButton icon="keyboard" label={T("Keyboard shortcuts", "Keyboard shortcuts")} onClick={() => setHelp(true)} />
+        <Link href="/review" className="btn" aria-label={`${T("Review", "Review")}: ${due} ${T("due today", "aaj due")}`}><Icon name="spark" />{due > 0 && <span className="badge accent">{due}</span>}</Link>
+        <IconButton icon="list" label={T("Search (Ctrl+K)", "Talash (Ctrl+K)")} onClick={() => setSearch(true)} />
+        <span className="kbd-btn"><IconButton icon="keyboard" label={T("Keyboard shortcuts", "Keyboard shortcuts")} onClick={() => setHelp(true)} /></span>
       </header>
       <div className={`layout ${collapsed ? "collapsed" : ""}`} style={collapsed ? ({ ["--side-offset" as string]: "0px" }) : undefined}>
         <div className={`scrim ${open ? "open" : ""}`} onClick={() => setOpen(false)} aria-hidden="true" />
@@ -104,6 +120,10 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link1 href="/" icon="home" path={path}>Home</Link1>
             <Link1 href="/setup" icon="mic" path={path}>Setup / Recording</Link1>
             <Link1 href="/glossary" icon="book" path={path}>Glossary</Link1>
+            <Link1 href="/lessons" icon="list" path={path}>{T("Course map", "Course ka naqsha")}</Link1>
+            <Link1 href="/numbers" icon="target" path={path}>{T("Key numbers", "Ahem numbers")}</Link1>
+            <Link1 href="/formulas" icon="book" path={path}>{T("Formulas", "Formule")}</Link1>
+            <Link1 href="/review" icon="spark" path={path}>{T("Review", "Review")}</Link1>
             <div className="group">{T("Lessons", "Sabaq")}</div>
             {COURSE.map((c) => <LabLink key={c.id} c={c} path={path} />)}
           </nav>
@@ -128,6 +148,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </>}>
         <p>{T("This clears your saved steps, quiz answers and slider values in this browser. Your language and theme stay.", "Ye is browser mein mehfooz qadam, quiz ke jawab aur slider ki values mita deta hai. Aap ki zabaan aur theme barqarar rehti hain.")}</p>
       </Dialog>
+      <Palette open={search} onClose={() => setSearch(false)} />
       <Toasts />
     </>
   );

@@ -48,3 +48,8 @@ Independent work runs in parallel subagents; dependent work in sequence. Every i
 
 ## Definition of done
 build + lint + typecheck pass · Playwright (pages, lessons, shortcuts) passes · screenshots reviewed · `content-check` reports 0 missing · axe serious/critical = 0 · no console errors.
+
+## Course companion (Voltek)
+Content model: `content/schema.ts` (zod), `content/stages.ts`, `content/lessons/<ID>.ts`, registered in `content/index.ts`. Features in `features/` (see `docs/ARCHITECTURE.md`). How to add/fill a lesson: `docs/HOW_TO_ADD_A_LESSON.md`.
+Rules: never invent lesson text, numbers, notes or self-check questions; empty stays empty with a friendly state and `TODO(content)`. Never store course videos/transcripts. Unit tests: `npm run test:unit`. Boundaries are lint rules (content = plain data; pure logic has no UI imports).
+Routes: `/lessons`, `/lessons/[id]`, `/numbers`, `/formulas`, `/review`, `/stage-check/[stage]`; Ctrl+K search. Playwright: `tests/learning.spec.ts` (screenshots in `docs/screenshots/learning/`).
