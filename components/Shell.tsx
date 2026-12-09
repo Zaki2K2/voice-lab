@@ -30,13 +30,13 @@ function Link1({ href, icon, children, path }: { href: string; icon: IconName; c
 function LabLink({ c, path }: { c: (typeof COURSE)[number]; path: string }) {
   const T = useT();
   const p = useLabProgress(c.id);
-  const status = p.state === "done" ? T("Done", "Mukammal") : p.state === "doing" ? T("In progress", "Jari hai") : T("Not started", "Shuru nahi hua");
+  const status = p.state === "done" ? T("Completed", "Mukammal") : p.state === "doing" ? T("In progress", "Jari hai") : T("Not started", "Shuru nahi hua");
   return (
     <Link href={`/${c.id}`} className="navlink" aria-current={path === `/${c.id}` ? "page" : undefined}>
-      <ProgressRing fraction={p.fraction} size={32} label={`${c.code} ${status}`} done={p.state === "done"} />
+      <ProgressRing fraction={p.fraction} size={36} label={`${c.code} ${status}`} done={p.state === "done"} />
       <span className="txt">
         {c.code} {c.name}
-        <span className="sub">{status} · {p.done}/{p.total}</span>
+        <span className="sub">{p.state === "done" ? <Icon name="check" /> : null} {status} · {p.done}/{p.total}</span>
       </span>
     </Link>
   );
@@ -101,17 +101,17 @@ export function Shell({ children }: { children: ReactNode }) {
         <Link href="/" className="brand"><Icon name="mic" /> Voice Lab</Link>
         <span className="grow" />
         <div className="top-progress" title={T("Course progress", "Course ki progress")}>
-          <span className="caption">{pct}%</span>
-          <div className="bar" style={{ width: 120 }}><Progress value={pct} max={100} label={T("Course progress", "Course ki progress")} /></div>
+          <span className="caption">{T("Course progress", "Course ki progress")} {pct}%</span>
+          <Progress value={pct} max={100} label={T("Course progress", "Course ki progress")} />
         </div>
-        <div role="group" aria-label="Language / Zabaan" style={{ display: "flex" }}>
-          <button type="button" className={`btn ${lang === "en" ? "primary" : ""}`} aria-pressed={lang === "en"} onClick={() => { setLang("en"); }}>English</button>
-          <button type="button" className={`btn ${lang === "ur" ? "primary" : ""}`} aria-pressed={lang === "ur"} onClick={() => { setLang("ur"); }}>Roman Urdu</button>
+        <div className="seg" role="group" aria-label="Language / Zabaan">
+          <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</button>
+          <button type="button" aria-pressed={lang === "ur"} onClick={() => setLang("ur")}>Roman Urdu</button>
         </div>
         <IconButton icon={theme === "dark" ? "sun" : "moon"} label={theme === "dark" ? T("Switch to light theme", "Light theme lagayein") : T("Switch to dark theme", "Dark theme lagayein")} onClick={() => setTheme(theme === "dark" ? "light" : "dark")} />
-        <Link href="/review" className="btn" aria-label={`${T("Review", "Review")}: ${due} ${T("due today", "aaj due")}`}><Icon name="spark" />{due > 0 && <span className="badge accent">{due}</span>}</Link>
-        <IconButton icon="list" label={T("Search (Ctrl+K)", "Talash (Ctrl+K)")} onClick={() => setSearch(true)} />
-        <span className="kbd-btn"><IconButton icon="keyboard" label={T("Keyboard shortcuts", "Keyboard shortcuts")} onClick={() => setHelp(true)} /></span>
+        <Link href="/review" className="iconbtn" aria-label={`${T("Review", "Review")}: ${due} ${T("due today", "aaj due")}`} title={`${T("Review", "Review")}: ${due} ${T("due today", "aaj due")}`}><Icon name="spark" />{due > 0 && <span className="badge accent dot">{due}</span>}</Link>
+        <IconButton icon="search" label={T("Search (Ctrl+K)", "Talash (Ctrl+K)")} onClick={() => setSearch(true)} />
+        <span className="kbd-btn"><IconButton icon="keyboard" label={T("Keyboard shortcuts (?)", "Keyboard shortcuts (?)")} onClick={() => setHelp(true)} /></span>
       </header>
       <div className={`layout ${collapsed ? "collapsed" : ""}`} style={collapsed ? ({ ["--side-offset" as string]: "0px" }) : undefined}>
         <div className={`scrim ${open ? "open" : ""}`} onClick={() => setOpen(false)} aria-hidden="true" />
@@ -130,8 +130,8 @@ export function Shell({ children }: { children: ReactNode }) {
           <p className="note">Everything runs in your browser. Your recording never leaves your computer.</p>
           <Button className="ghost" onClick={() => setConfirm(true)}><Icon name="reset" /> {T("Reset progress", "Progress reset karein")}</Button>
         </aside>
-        <main className="main" id="main" tabIndex={-1} lang={lang === "ur" ? "ur-Latn" : "en"}>
-          <div className="content page-in" key={path}>{children}</div>
+        <main className={`main ${/^\/a0\d/.test(path) ? "lessonpage" : ""}`} id="main" tabIndex={-1} lang={lang === "ur" ? "ur-Latn" : "en"}>
+          <div className={`content page-in ${/^\/a0\d/.test(path) ? "wide" : "narrow"}`} key={path}>{children}</div>
         </main>
       </div>
       <Dialog open={help} onClose={() => setHelp(false)} title={T("Keyboard shortcuts", "Keyboard shortcuts")} actions={<Button kind="primary" onClick={() => setHelp(false)}>{T("Close", "Band karein")}</Button>}>

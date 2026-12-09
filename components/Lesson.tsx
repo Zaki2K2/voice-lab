@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ComponentType } from "react";
-import { Boundary, Button, Callout, Icon, Kbd, Progress } from "@/components/ds";
+import { Boundary, Button, Callout, Icon, Kbd } from "@/components/ds";
 import { Bad, Good, Metric } from "@/components/ui";
 import { COURSE, useLabProgress, useSticky, useStore, useT, type L, type LabProgress } from "@/lib/state";
 
@@ -188,36 +188,36 @@ export function Lesson({ lab, title, steps, remember, quiz }: { lab: string; tit
 
   const visited = new Set(prog?.visited ?? []);
   return (
-    <div>
+    <div className="lesson">
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link><span aria-hidden="true">/</span>
         <span className="cur" aria-current="page">{lab.toUpperCase()}</span>
       </nav>
       <h1>{T(title)}</h1>
-      <ol className="stepper" aria-label="Steps">
+      <ol className="stepper" aria-label={T("Lesson progress", "Sabaq ki progress")}>
         {all.map((s, i) => {
           const reachable = i <= n || visited.has(i) || i <= lp.done;
+          const isDone = visited.has(i) && i !== n;
           return (
             <li key={i}>
-              <button type="button" disabled={!reachable} className={visited.has(i) && i !== n ? "done" : ""} aria-current={i === n ? "step" : undefined}
-                aria-label={`${T("Step", "Qadam")} ${i + 1}: ${T(s.title)}`} onClick={() => setStep(i)}>
-                {visited.has(i) && i !== n ? <Icon name="check" /> : i + 1}
+              <button type="button" disabled={!reachable} className={isDone ? "done" : ""} aria-current={i === n ? "step" : undefined}
+                aria-label={`${T("Step", "Qadam")} ${i + 1}: ${T(s.title)}`} title={T(s.title)} onClick={() => setStep(i)}>
+                <span className="num">{isDone ? <Icon name="check" /> : i + 1}</span>
+                <span className="t">{T(s.title)}</span>
               </button>
             </li>
           );
         })}
       </ol>
-      <Progress value={n + 1} max={total} label={T("Lesson progress", "Sabaq ki progress")} />
       <p className="caption">{T("Step", "Qadam")} {n + 1} {T("of", "/")} {total}</p>
       <h2>{n + 1}. {T(all[n].title)}</h2>
       {ready ? (
         <div className="stepin" key={n}><Boundary resetKey={n}><Cur /></Boundary></div>
       ) : null}
-      <hr />
-      <div className="footer withside">
-        <Button disabled={n === 0} onClick={() => setStep(n - 1)}><Icon name="back" /> {T("Back", "Peechay")} <Kbd>←</Kbd></Button>
+      <div className="footer">
+        <Button disabled={n === 0} title={T("Previous step (←)", "Pichla qadam (←)")} onClick={() => setStep(n - 1)}><Icon name="back" /> {T("Back", "Peechay")}</Button>
         <span className="mid">{n + 1} / {total}</span>
-        <Button kind="primary" data-next disabled={n === total - 1} onClick={() => setStep(n + 1)}>{T("Next", "Aagay")} <Icon name="next" /> <Kbd>→</Kbd></Button>
+        <Button kind="primary" data-next disabled={n === total - 1} title={T("Next step (→)", "Agla qadam (→)")} onClick={() => setStep(n + 1)}>{T("Next", "Aagay")} <Icon name="next" /></Button>
       </div>
     </div>
   );

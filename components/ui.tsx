@@ -77,11 +77,11 @@ function Part({ icon, title, children, className = "" }: { icon: IconName; title
 export function Head({ what, why, analogy }: { what: L; why: L; analogy?: L }) {
   const T = useT();
   return (
-    <>
+    <div className="textcol">
       <Part icon="target" title={T("What we are doing", "Hum kya kar rahe hain")}><p><Rich text={T(what)} /></p></Part>
       {analogy && <Part icon="bulb" className="analogy"><p className="caption"><Rich text={T(analogy)} /></p></Part>}
       <Part icon="why" title={T("Why", "Kyun zaroori hai")}><p><Rich text={T(why)} /></p></Part>
-    </>
+    </div>
   );
 }
 
@@ -106,7 +106,7 @@ export function Formula({ text }: { text: string }) {
   const before = prev.current;
   useEffect(() => { prev.current = toks; });
   return (
-    <pre className="formula">
+    <pre className="formula" tabIndex={0}>
       {toks.map((t, i) => (before && before.length === toks.length && before[i] !== t && i % 2 === 1 ? <span key={t + i} className="flash">{t}</span> : <Fragment key={i}>{t}</Fragment>))}
     </pre>
   );
@@ -205,12 +205,18 @@ export function DoIt({ k, label, children }: { k: string; label?: string; childr
     setTimeout(() => { setDone(true); setRunning(false); }, 220);
   };
   return (
-    <>
+    <div className="doit-panel">
       <Part icon="play" title={T("Do it", "Karke dekhein")}>
         {!done && !running && (
-          <button type="button" data-doit className="btn primary" onClick={press}>
-            {label ?? T("Do it", "Karo")}
-          </button>
+          <>
+            <button type="button" data-doit className="btn primary" onClick={press}>
+              {label ?? T("Do it", "Karo")}
+            </button>
+            <div className="preview" aria-hidden="true">
+              <Skeleton h={12} w="60%" /><Skeleton h={120} /><Skeleton h={12} w="40%" />
+            </div>
+            <p className="caption">{T("The result, controls and charts appear here after you press the button.", "Button dabane ke baad nateeja, controls aur charts yahan nazar aayenge.")}</p>
+          </>
         )}
       </Part>
       {running && (
@@ -220,7 +226,7 @@ export function DoIt({ k, label, children }: { k: string; label?: string; childr
         </div>
       )}
       {done && !running && <div className="stepin" key={attempt}><Boundary resetKey={attempt}>{children}</Boundary></div>}
-    </>
+    </div>
   );
 }
 
