@@ -145,8 +145,34 @@ function NextLab({ lab }: { lab: string }) {
   );
 }
 
+/** The original lab task (wording from the lab script / course screen) and the steps this app took for it. */
+export type LabTask = { name?: string; task?: L[]; todo?: string };
+
+function LabTaskCard({ info, steps, open }: { info: LabTask; steps: Step[]; open: boolean }) {
+  const T = useT();
+  return (
+    <details className="labtask" open={open} key={String(open)}>
+      <summary><Icon name="info" /> {T("Lab task: what it was and what we did", "Lab ka kaam: asal kaam kya tha aur hum ne kya kiya")}</summary>
+      <div className="labtask-grid">
+        <section>
+          <h3>{T("Actual lab task", "Asal lab ka kaam")}{info.name ? ` · ${info.name}` : ""}</h3>
+          {info.task ? (
+            <ol>{info.task.map((t, i) => <li key={i}>{T(t)}</li>)}</ol>
+          ) : (
+            <p className="caption">TODO(content): {info.todo}</p>
+          )}
+        </section>
+        <section>
+          <h3>{T("What we have done", "Hum ne kya kiya")}</h3>
+          <ol>{steps.map((s, i) => <li key={i}>{T(s.title)}</li>)}</ol>
+        </section>
+      </div>
+    </details>
+  );
+}
+
 /** steps = [{title, Comp}]. Adds Remember and Quiz steps, with Back / Next. */
-export function Lesson({ lab, title, steps, remember, quiz }: { lab: string; title: L; steps: Step[]; remember: L[]; quiz: QuizItem[] }) {
+export function Lesson({ lab, title, steps, remember, quiz, labTask }: { lab: string; title: L; steps: Step[]; remember: L[]; quiz: QuizItem[]; labTask?: LabTask }) {
   const T = useT();
   const { setVal, vals, ready } = useStore();
   const all: Step[] = useMemo(
@@ -210,6 +236,7 @@ export function Lesson({ lab, title, steps, remember, quiz }: { lab: string; tit
         })}
       </ol>
       <p className="caption">{T("Step", "Qadam")} {n + 1} {T("of", "/")} {total}</p>
+      {labTask ? <LabTaskCard info={labTask} steps={steps} open={n === 0} /> : null}
       <h2>{n + 1}. {T(all[n].title)}</h2>
       {ready ? (
         <div className="stepin" key={n}><Boundary resetKey={n}><Cur /></Boundary></div>

@@ -265,5 +265,5 @@ const QUIZ: QuizItem[] = [
 ];
 
 export default function A04() {
-  return <Lesson lab="A04" title={["A04 mu-law", "A04 mu-law"]} steps={STEPS} remember={REMEMBER} quiz={QUIZ} />;
+  return <Lesson lab="A04" title={["A04 mu-law", "A04 mu-law"]} steps={STEPS} remember={REMEMBER} quiz={QUIZ} labTask={{ name: "mu-law", task: [["numpy G.711 mu-law codec, checked against ffmpeg.", "numpy G.711 mu-law codec, checked against ffmpeg."]] }} />;
 }

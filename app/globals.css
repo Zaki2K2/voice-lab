@@ -329,3 +329,11 @@ li.extra .maprow { background: transparent; border-style: dashed; font-size: .95
 @media (max-width: 480px) { .brand { display: none; } .seg button { font-size: .75rem; padding: 0 6px; } .iconbtn { width: 38px; } .topbar { gap: 2px; } }
 @media (min-width: 1280px) { .stepin:has(> .textcol):has(> .doit-panel) > .doit-panel { max-height: none; overflow: visible; } }
 @media (min-width: 1024px) { .stepper button { max-width: 168px; padding-right: 10px; } }
+
+/* lab task card (what the original lab asked, what this app did) */
+.labtask{border:1px solid var(--border);border-radius:var(--r-2);background:var(--surface);margin:var(--s-4) 0;padding:var(--s-3) var(--s-4)}
+.labtask>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:var(--s-2)}
+.labtask-grid{display:grid;grid-template-columns:1fr;gap:var(--s-4);margin-top:var(--s-3)}
+@media (min-width:768px){.labtask-grid{grid-template-columns:1fr 1fr}}
+.labtask h3{font-size:1rem;margin:0 0 var(--s-2)}
+.labtask ol{margin:0;padding-left:1.25rem}

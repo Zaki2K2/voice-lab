@@ -181,5 +181,5 @@ const QUIZ: QuizItem[] = [
 ];
 
 export default function A01() {
-  return <Lesson lab="A01" title={["A01 System map", "A01 System ka naqsha"]} steps={STEPS} remember={REMEMBER} quiz={QUIZ} />;
+  return <Lesson lab="A01" title={["A01 System map", "A01 System ka naqsha"]} steps={STEPS} remember={REMEMBER} quiz={QUIZ} labTask={{ todo: "the original lab task for A01 is not in the repo (L1/ only holds system_map.png and test_tone_440hz.wav). Paste the task text." }} />;
 }
