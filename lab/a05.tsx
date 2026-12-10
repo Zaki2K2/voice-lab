@@ -281,5 +281,5 @@ const QUIZ: QuizItem[] = [
 ];
 
 export default function A05() {
-  return <Lesson lab="A05" title={["A05 Loudness", "A05 Loudness (awaaz ki tezi)"]} steps={STEPS} remember={REMEMBER} quiz={QUIZ} />;
+  return <Lesson lab="A05" title={["A05 Loudness", "A05 Loudness (awaaz ki tezi)"]} steps={STEPS} remember={REMEMBER} quiz={QUIZ} labTask={{ name: "Loudness", task: [["dBFS per 20 ms frame separates speech from silence; count clipping.", "dBFS per 20 ms frame separates speech from silence; count clipping."]] }} />;
 }

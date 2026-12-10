@@ -12,7 +12,7 @@ const PATHS = {
   home: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10", mic: "M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM6 11a6 6 0 0012 0M12 17v4", back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7",
   keyboard: "M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10", reset: "M4 4v6h6M4.5 15a8 8 0 100-6", trophy: "M8 4h8v5a4 4 0 01-8 0V4zM8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 13v4M8 20h8M10 17h4",
   circle: "M12 3a9 9 0 100 18 9 9 0 000-18z", upload: "M12 16V4M7 9l5-5 5 5M4 20h16", speaker: "M4 9v6h4l5 4V5L8 9H4zM17 8a5 5 0 010 8", spark: "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z",
-  chevron: "M6 9l6 6 6-6", list: "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",
+  search: "M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-4.3-4.3", chevron: "M6 9l6 6 6-6", list: "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",
 } as const;
 export type IconName = keyof typeof PATHS;
 export function Icon({ name, label }: { name: IconName; label?: string }) {
@@ -60,7 +60,7 @@ export function ProgressRing({ fraction, size = 48, label, done }: { fraction: n
         <circle className="tr" cx={size / 2} cy={size / 2} r={r} />
         <circle className="fg" cx={size / 2} cy={size / 2} r={r} strokeDasharray={c} strokeDashoffset={c * (1 - Math.min(1, fraction))} />
       </svg>
-      <span className="lbl" aria-hidden="true">{done ? "✓" : `${Math.round(fraction * 100)}%`}</span>
+      <span className="lbl" aria-hidden="true" style={{ fontSize: Math.max(9, Math.round(size * 0.27)) }}>{done ? "✓" : `${Math.round(fraction * 100)}%`}</span>
     </span>
   );
 }

@@ -1,17 +1,19 @@
-# Legacy Streamlit version (kept in the repo, not deployed)
-app.py
-lessons/
-L1/
-L2/
-L3/
-L4/
-L5/
-L6/
-L7/
-L8/
-L9/
-samples/
-src/
-pyproject.toml
-uv.lock
-.python-version
+# Legacy Streamlit version (kept in the repo, not deployed).
+# Anchored with a leading slash so only root-level folders match
+# (an unanchored "lessons/" would also delete app/lessons and content/lessons).
+/app.py
+/lessons/
+/L1/
+/L2/
+/L3/
+/L4/
+/L5/
+/L6/
+/L7/
+/L8/
+/L9/
+/samples/
+/src/
+/pyproject.toml
+/uv.lock
+/.python-version

@@ -302,5 +302,5 @@ const QUIZ: QuizItem[] = [
 ];
 
 export default function A02() {
-  return <Lesson lab="A02" title={["A02 Sampling and Nyquist", "A02 Sampling aur Nyquist"]} steps={STEPS} remember={REMEMBER} quiz={QUIZ} />;
+  return <Lesson lab="A02" title={["A02 Sampling and Nyquist", "A02 Sampling aur Nyquist"]} steps={STEPS} remember={REMEMBER} quiz={QUIZ} labTask={{ name: "Nyquist", task: [["naive downsampling aliases a 5 kHz tone to 3 kHz; ffmpeg's filter does not.", "naive downsampling aliases a 5 kHz tone to 3 kHz; ffmpeg's filter does not."]] }} />;
 }

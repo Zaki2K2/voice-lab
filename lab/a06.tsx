@@ -231,5 +231,5 @@ const QUIZ: QuizItem[] = [
 ];
 
 export default function A06() {
-  return <Lesson lab="A06" title={["A06 Resampling and wrong labels", "A06 Resampling aur ghalat label"]} steps={STEPS} remember={REMEMBER} quiz={QUIZ} />;
+  return <Lesson lab="A06" title={["A06 Resampling and wrong labels", "A06 Resampling aur ghalat label"]} steps={STEPS} remember={REMEMBER} quiz={QUIZ} labTask={{ name: "Resampling", task: [["Read an 8 kHz recording's raw samples as 16 kHz", "Read an 8 kHz recording's raw samples as 16 kHz"], ["Resample it to 16 kHz, then label the result 8 kHz", "Resample it to 16 kHz, then label the result 8 kHz"], ["Measure each duration, hear each pitch", "Measure each duration, hear each pitch"], ["Fix: one correct resample, one correct label", "Fix: one correct resample, one correct label"]] }} />;
 }

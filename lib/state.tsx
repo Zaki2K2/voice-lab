@@ -154,8 +154,8 @@ export function useLabProgress(id: string) {
   const p = vals["prog_" + id.toUpperCase()] as LabProgress | undefined;
   const total = lab?.steps ?? p?.total ?? 1;
   const done = Math.min(p?.visited.length ?? 0, total);
-  const state: "new" | "doing" | "done" = p?.finished ? "done" : done > 0 ? "doing" : "new";
-  return { state, done, total, fraction: p?.finished ? 1 : done / total, step: (vals[id.toUpperCase() + "_step"] as number | undefined) ?? 0 };
+  const state: "new" | "doing" | "done" = p?.finished || done >= total ? "done" : done > 0 ? "doing" : "new";
+  return { state, done, total, fraction: p?.finished || done >= total ? 1 : done / total, step: (vals[id.toUpperCase() + "_step"] as number | undefined) ?? 0 };
 }
 
 export function useCourseProgress() {

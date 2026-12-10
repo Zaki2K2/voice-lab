@@ -231,5 +231,5 @@ const QUIZ: QuizItem[] = [
 ];
 
 export default function A03() {
-  return <Lesson lab="A03" title={["A03 PCM and frame maths", "A03 PCM aur frame ka hisaab"]} steps={STEPS} remember={REMEMBER} quiz={QUIZ} />;
+  return <Lesson lab="A03" title={["A03 PCM and frame maths", "A03 PCM aur frame ka hisaab"]} steps={STEPS} remember={REMEMBER} quiz={QUIZ} labTask={{ name: "PCM maths", task: [["four WAV header numbers predict duration, bytes per 20 ms and file size.", "four WAV header numbers predict duration, bytes per 20 ms and file size."]] }} />;
 }
