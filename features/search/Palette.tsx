@@ -18,7 +18,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
       l.formulas.forEach((f) => items.push({ kind: "formula", title: f.label, text: f.tex, href: `/lessons/${l.id}`, lesson: l.id }));
       l.keyNumbers.forEach((k) => items.push({ kind: "number", title: k.value, text: k.meaning, href: `/lessons/${l.id}`, lesson: l.id }));
       const notes = vals["notes_" + l.id] as Record<number, string> | undefined;
-      l.chapters.forEach((c, i) => { const n = notes?.[i] ?? c.myNotes; if (n) items.push({ kind: "note", title: `${l.id} ${c.time} ${c.title}`, text: n, href: `/lessons/${l.id}`, lesson: l.id }); });
+      l.chapters.forEach((c, i) => { const n = notes?.[i] ?? c.myNotes; if (n) items.push({ kind: "note", title: `${l.id} ${c.time ? c.time + " " : ""}${c.title}`, text: n, href: `/lessons/${l.id}`, lesson: l.id }); });
       ((vals["questions_" + l.id] as string[] | undefined) ?? []).forEach((x) => items.push({ kind: "question", title: `${l.id}: ${x.slice(0, 60)}`, text: x, href: `/lessons/${l.id}`, lesson: l.id }));
     }
     for (const [name, en, ur] of TERMS) items.push({ kind: "term", title: name, text: `${en} ${ur}`, href: "/glossary" });

@@ -5,7 +5,8 @@ export const LessonId = z.string().regex(/^(O\d{2}|[A-Z]\d{2}(-yt\d)?)$/, "lesso
 export type LessonId = z.infer<typeof LessonId>;
 
 export const Chapter = z.object({
-  time: z.string().regex(/^\d+:\d{2}$/),
+  /** video timestamp; leave out when the source notes have none */
+  time: z.string().regex(/^\d+:\d{2}$/).optional(),
   title: z.string().min(1),
   myNotes: z.string().optional(),
   formula: z.string().optional(),

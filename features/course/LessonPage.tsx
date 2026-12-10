@@ -75,7 +75,7 @@ function Inner({ lesson }: { lesson: Lesson }) {
   const exportNotes = (kind: "json" | "md") => {
     const rows = lesson.chapters.map((c, i) => ({ time: c.time, title: c.title, myNotes: d.notes[i] ?? c.myNotes ?? "" }));
     if (kind === "json") download(`${lesson.id}-notes.json`, JSON.stringify(rows, null, 2));
-    else download(`${lesson.id}-notes.md`, `# ${lesson.id} ${lesson.title}\n\n` + rows.map((r) => `## ${r.time} ${r.title}\n\n${r.myNotes}\n`).join("\n"), "text/markdown");
+    else download(`${lesson.id}-notes.md`, `# ${lesson.id} ${lesson.title}\n\n` + rows.map((r) => `## ${r.time ? r.time + " " : ""}${r.title}\n\n${r.myNotes}\n`).join("\n"), "text/markdown");
   };
 
   return (
@@ -125,7 +125,7 @@ function Inner({ lesson }: { lesson: Lesson }) {
         {lesson.chapters.length === 0 && <Empty what="chapters" />}
         {lesson.chapters.map((c, i) => (
           <div className="card chapter" key={i}>
-            <span className="mono"><b>{c.time}</b></span>
+            {c.time ? <span className="mono"><b>{c.time}</b></span> : <span className="mono"><b>{i + 1}</b></span>}
             <div>
               <h3 style={{ marginTop: 0 }}>{c.title}</h3>
               <label className="caption" htmlFor={`n-${i}`}>{T("My notes", "Mere notes")}</label>

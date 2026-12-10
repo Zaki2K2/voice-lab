@@ -248,6 +248,7 @@ li.extra .maprow { background: transparent; border-style: dashed; font-size: .95
 .stategrid label { display: flex; gap: var(--s-2); align-items: center; min-height: 44px; padding: var(--s-2) var(--s-3); border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); cursor: pointer; }
 .stategrid input { width: 22px; height: 22px; }
 .stategrid label.on { border-color: var(--ok); background: var(--ok-soft); }
+.tex { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .tex .katex { font-size: 1.15em; }
 .palette { width: min(640px, 100%); }
 .palette ul { list-style: none; padding: 0; margin: var(--s-2) 0 0; max-height: 50vh; overflow: auto; }
