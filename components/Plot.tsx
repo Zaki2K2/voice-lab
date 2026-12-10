@@ -1,8 +1,23 @@
 "use client";
 import { useId, useRef, useState } from "react";
 import type { Arr } from "@/lib/audio";
+import { useT } from "@/lib/state";
 
-export const C = { blue: "var(--c-blue)", red: "var(--c-red)", green: "var(--c-green)", gray: "var(--c-gray)", orange: "var(--c-orange)", light: "var(--c-light)" };
+/** Colour-blind-safe palette: blue + orange, grey for a third series. Colour is never the only cue: lines also differ in dash, points in shape. */
+export const C = { blue: "var(--c-blue)", orange: "var(--c-orange)", gray: "var(--c-gray)", light: "var(--c-light)" };
+
+export type Marker = "circle" | "square" | "triangle";
+const MARKERS: Marker[] = ["circle", "square", "triangle"];
+const DASHES: (string | undefined)[] = [undefined, "6 4", "2 3"];
+/** Reference lines differ by dash pattern, not only by label: vertical = long dashes (then dotted, then dash-dot), horizontal = short dashes. */
+const VDASHES = ["10 4", "3 3", "10 3 2 3"];
+const HDASH = "4 3";
+
+function Mark({ shape, cx, cy, r, fill, opacity }: { shape: Marker; cx: number; cy: number; r: number; fill: string; opacity?: number }) {
+  if (shape === "square") return <rect x={cx - r * 0.9} y={cy - r * 0.9} width={r * 1.8} height={r * 1.8} fill={fill} opacity={opacity} />;
+  if (shape === "triangle") return <polygon points={`${cx},${cy - r * 1.15} ${cx + r * 1.1},${cy + r * 0.85} ${cx - r * 1.1},${cy + r * 0.85}`} fill={fill} opacity={opacity} />;
+  return <circle cx={cx} cy={cy} r={r} fill={fill} opacity={opacity} />;
+}
 
 export type Series = {
   kind?: "line" | "dots" | "stem" | "linedots";
@@ -11,12 +26,13 @@ export type Series = {
   color?: string;
   label?: string;
   dash?: string;
+  marker?: Marker;
   width?: number;
   opacity?: number;
 };
-export type VLine = { x: number; color?: string; label?: string };
+export type VLine = { x: number; color?: string; label?: string; dash?: string };
 export type HLine = { y: number; color?: string; label?: string; dash?: string };
-export type Span = { x0: number; x1: number; color: string; opacity?: number };
+export type Span = { x0: number; x1: number; color: string; opacity?: number; /** diagonal hatch on top of the fill, so the area is not colour-only */ hatch?: boolean };
 
 type Props = {
   series: Series[];
@@ -31,6 +47,8 @@ type Props = {
   legend?: boolean;
   height?: number;
   width?: number;
+  /** One-line plain description of what the plot shows. Shown under the plot and used as its accessible description. */
+  desc: string;
 };
 
 function niceTicks(lo: number, hi: number, count = 6): number[] {
@@ -51,14 +69,32 @@ const tickLabel = (v: number) => {
 };
 
 export function Plot({
-  series, title, xlabel, ylabel, xlim, ylim, vlines = [], hlines = [], spans = [], legend = true, height = 280, width = 720,
+  series, title, xlabel, ylabel, xlim, ylim, vlines = [], hlines = [], spans = [], legend = true, height = 280, width = 720, desc,
 }: Props) {
+  const T = useT();
   const id = useId().replace(/:/g, "");
   const ref = useRef<SVGSVGElement>(null);
   const [hover, setHover] = useState<{ x: number; y: number; label?: string } | null>(null);
-  const m = { l: 58, r: 14, t: title ? 30 : 12, b: 44 };
+  // legend sits in its own strip above the plot area, so it never covers data
+  const legendSrc = [
+    ...series.filter((s) => s.label).map((s) => ({ label: s.label!, w: 0 })),
+    ...hlines.filter((h) => h.label).map((h) => ({ label: h.label!, w: 0 })),
+  ];
+  const pw0 = width - 58 - 14;
+  const legendPos: { x: number; row: number }[] = [];
+  let lx = 0, lrow = 0;
+  for (const it of legendSrc) {
+    const w = 30 + it.label.length * 6.3 + 14;
+    if (lx > 0 && lx + w > pw0) { lx = 0; lrow++; }
+    legendPos.push({ x: lx, row: lrow });
+    lx += w;
+  }
+  const legendH = legend && legendSrc.length ? (lrow + 1) * 18 + 6 : 0;
+  const baseT = title ? 30 : 12;
+  const m = { l: 58, r: 14, t: baseT + legendH, b: 44 };
   const pw = width - m.l - m.r;
-  const ph = height - m.t - m.b;
+  const ph = height - baseT - m.b;
+  const totalH = height + legendH;
 
   // data limits
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
@@ -81,9 +117,24 @@ export function Plot({
   const xt = niceTicks(lx0, lx1, 7);
   const yt = niceTicks(ly0, ly1, 5);
 
-  const paths = series.map((s, si) => {
+  // default dash (solid / dashed / dotted) and marker (circle / square / triangle) by position, so colour is never the only cue
+  let nLine = 0, nMark = 0;
+  const styled = series.map((s) => {
     const kind = s.kind ?? "line";
-    const color = s.color ?? C.blue;
+    const isLine = kind === "line" || kind === "linedots";
+    const hasMark = kind !== "line";
+    return {
+      ...s,
+      kind,
+      color: s.color ?? C.blue,
+      dash: s.dash ?? (isLine ? DASHES[nLine++ % DASHES.length] : undefined),
+      marker: s.marker ?? (hasMark ? MARKERS[nMark++ % MARKERS.length] : "circle"),
+    };
+  });
+
+  const paths = styled.map((s, si) => {
+    const kind = s.kind;
+    const color = s.color;
     const n = s.x.length;
     const els: React.ReactNode[] = [];
     if (kind === "line" || kind === "linedots") {
@@ -112,12 +163,12 @@ export function Plot({
     if (kind === "dots" || kind === "linedots") {
       const step = Math.max(1, Math.floor(n / 1500));
       for (let i = 0; i < n; i += step)
-        els.push(<circle key={"d" + i} cx={sx(s.x[i])} cy={sy(s.y[i])} r={kind === "dots" ? 3.5 : 2.2} fill={color} opacity={s.opacity ?? 1} />);
+        els.push(<Mark key={"d" + i} shape={s.marker} cx={sx(s.x[i])} cy={sy(s.y[i])} r={kind === "dots" ? 3.5 : 2.4} fill={color} opacity={s.opacity ?? 1} />);
     }
     if (kind === "stem") {
       for (let i = 0; i < n; i++) {
         els.push(<line key={"s" + i} x1={sx(s.x[i])} x2={sx(s.x[i])} y1={sy(0)} y2={sy(s.y[i])} stroke={color} strokeWidth={1.3} />);
-        els.push(<circle key={"c" + i} cx={sx(s.x[i])} cy={sy(s.y[i])} r={3.2} fill={color} />);
+        els.push(<Mark key={"c" + i} shape={s.marker} cx={sx(s.x[i])} cy={sy(s.y[i])} r={3.2} fill={color} />);
       }
     }
     return <g key={si}>{els}</g>;
@@ -133,23 +184,29 @@ export function Plot({
     const i = Math.abs(s0.x[lo] - vx) <= Math.abs(s0.x[hi] - vx) ? lo : hi;
     setHover(vx < lx0 || vx > lx1 ? null : { x: s0.x[i], y: s0.y[i], label: s0.label });
   };
+  const range = (a: number, b: number) => T(`, from ${tickLabel(a)} to ${tickLabel(b)}`, `, ${tickLabel(a)} se ${tickLabel(b)} tak`);
   const summary = [
-    title, xlabel && `x axis: ${xlabel}, from ${tickLabel(lx0)} to ${tickLabel(lx1)}`, ylabel && `y axis: ${ylabel}, from ${tickLabel(ly0)} to ${tickLabel(ly1)}`,
+    title, xlabel && `${T("x axis: ", "x axis (ufuqi): ")}${xlabel}${range(lx0, lx1)}`, ylabel && `${T("y axis: ", "y axis (khari): ")}${ylabel}${range(ly0, ly1)}`,
     ...series.filter((s) => s.label).map((s) => s.label), ...vlines.filter((v) => v.label).map((v) => v.label),
   ].filter(Boolean).join(". ");
 
   const legendItems = [
-    ...series.filter((s) => s.label).map((s) => ({ label: s.label!, color: s.color ?? C.blue, dash: s.dash, dot: s.kind === "dots" })),
-    ...hlines.filter((h) => h.label).map((h) => ({ label: h.label!, color: h.color ?? C.red, dash: h.dash ?? "4 3", dot: false })),
+    ...styled.filter((s) => s.label).map((s) => ({ label: s.label!, color: s.color, dash: s.dash, dot: s.kind === "dots", marker: s.marker })),
+    ...hlines.filter((h) => h.label).map((h) => ({ label: h.label!, color: h.color ?? C.orange, dash: h.dash ?? HDASH, dot: false, marker: "circle" as Marker })),
   ];
+  const hatchId = id + "h";
+  const descId = id + "d";
 
   return (
-    <div className="plot" style={{ maxWidth: width }}>
-    <svg ref={ref} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={summary || "plot"} onPointerMove={onMove} onPointerLeave={() => setHover(null)} style={{ touchAction: "pan-y" }}>
+    <figure className="plot" style={{ maxWidth: width }}>
+    <svg ref={ref} viewBox={`0 0 ${width} ${totalH}`} role="img" aria-label={summary || T("plot", "plot")} aria-describedby={descId} onPointerMove={onMove} onPointerLeave={() => setHover(null)} style={{ touchAction: "pan-y" }}>
       <defs>
         <clipPath id={id}>
           <rect x={m.l} y={m.t} width={pw} height={ph} />
         </clipPath>
+        <pattern id={hatchId} width={7} height={7} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1={0} y1={0} x2={0} y2={7} stroke="var(--plot-hatch)" strokeWidth={2} />
+        </pattern>
       </defs>
       <rect x={m.l} y={m.t} width={pw} height={ph} fill="var(--plot-bg)" stroke="var(--line-strong)" />
       {title && <text x={m.l + pw / 2} y={18} textAnchor="middle" fontSize={13} fontWeight={600}>{title}</text>}
@@ -166,24 +223,35 @@ export function Plot({
           <text x={m.l - 7} y={sy(v) + 4} textAnchor="end" fontSize={11}>{tickLabel(v)}</text>
         </g>
       ))}
-      {xlabel && <text x={m.l + pw / 2} y={height - 6} textAnchor="middle" fontSize={12}>{xlabel}</text>}
+      {xlabel && <text x={m.l + pw / 2} y={totalH - 6} textAnchor="middle" fontSize={12}>{xlabel}</text>}
       {ylabel && <text transform={`translate(14 ${m.t + ph / 2}) rotate(-90)`} textAnchor="middle" fontSize={12}>{ylabel}</text>}
       <g clipPath={`url(#${id})`}>
         {spans.map((s, i) => (
-          <rect key={i} x={sx(s.x0)} width={Math.max(0, sx(s.x1) - sx(s.x0))} y={m.t} height={ph} fill={s.color} opacity={s.opacity ?? 0.2} />
+          <g key={i}>
+            <rect x={sx(s.x0)} width={Math.max(0, sx(s.x1) - sx(s.x0))} y={m.t} height={ph} fill={s.color} opacity={s.opacity ?? 0.2} />
+            {s.hatch && <rect x={sx(s.x0)} width={Math.max(0, sx(s.x1) - sx(s.x0))} y={m.t} height={ph} fill={`url(#${hatchId})`} />}
+          </g>
         ))}
         {hlines.map((h, i) => (
-          <line key={i} x1={m.l} x2={m.l + pw} y1={sy(h.y)} y2={sy(h.y)} stroke={h.color ?? C.red} strokeDasharray={h.dash ?? "4 3"} strokeWidth={1.3} />
-        ))}
-        {vlines.map((v, i) => (
-          <line key={i} x1={sx(v.x)} x2={sx(v.x)} y1={m.t} y2={m.t + ph} stroke={v.color ?? C.red} strokeDasharray="5 4" strokeWidth={1.3} />
+          <line key={i} x1={m.l} x2={m.l + pw} y1={sy(h.y)} y2={sy(h.y)} stroke={h.color ?? C.orange} strokeDasharray={h.dash ?? HDASH} strokeWidth={1.5} />
         ))}
         {paths}
+        {vlines.map((v, i) => (
+          <line key={i} x1={sx(v.x)} x2={sx(v.x)} y1={m.t} y2={m.t + ph} stroke={v.color ?? C.orange} strokeDasharray={v.dash ?? VDASHES[i % VDASHES.length]} strokeWidth={2.2} />
+        ))}
       </g>
-      {vlines.filter((v) => v.label).map((v, i) => (
-        <text key={i} x={Math.min(sx(v.x) + 3, m.l + pw - 4)} y={m.t + 14 + (i % 2) * 14} fontSize={11} fill={v.color ?? C.red}
-          textAnchor={sx(v.x) > m.l + pw - 90 ? "end" : "start"} dx={sx(v.x) > m.l + pw - 90 ? -6 : 0}>{v.label}</text>
-      ))}
+      {vlines.filter((v) => v.label).map((v, i) => {
+        const w = v.label!.length * 6.4 + 10;
+        const flip = sx(v.x) + 6 + w > m.l + pw;
+        const x = flip ? sx(v.x) - 6 - w : sx(v.x) + 6;
+        const y = m.t + 6 + (i % 2) * 20;
+        return (
+          <g key={i} pointerEvents="none">
+            <rect x={x} y={y} width={w} height={17} rx={3} fill="var(--plot-bg)" stroke={v.color ?? C.orange} strokeWidth={1.2} />
+            <text x={x + 5} y={y + 12.5} fontSize={11} fontWeight={600} style={{ fill: "var(--plot-text)" }}>{v.label}</text>
+          </g>
+        );
+      })}
       {hover && (
         <g pointerEvents="none">
           <line x1={sx(hover.x)} x2={sx(hover.x)} y1={m.t} y2={m.t + ph} stroke="var(--plot-axis)" strokeDasharray="2 3" />
@@ -192,31 +260,34 @@ export function Plot({
         </g>
       )}
       {legend && legendItems.length > 0 && (
-        <g transform={`translate(${m.l + pw - 8} ${m.t + 8})`}>
+        <g transform={`translate(${m.l} ${m.t - legendH + 2})`}>
           {legendItems.map((it, i) => (
-            <g key={i} transform={`translate(0 ${i * 16})`}>
-              <text x={-24} y={9} textAnchor="end" fontSize={11} stroke="var(--plot-bg)" strokeWidth={3} paintOrder="stroke">{it.label}</text>
-              {it.dot ? <circle cx={-12} cy={6} r={3.5} fill={it.color} /> : <line x1={-20} x2={-4} y1={6} y2={6} stroke={it.color} strokeWidth={2} strokeDasharray={it.dash} />}
+            <g key={i} transform={`translate(${legendPos[i]?.x ?? 0} ${(legendPos[i]?.row ?? 0) * 18})`}>
+              {it.dot ? <Mark shape={it.marker} cx={12} cy={9} r={3.5} fill={it.color} /> : <line x1={2} x2={24} y1={9} y2={9} stroke={it.color} strokeWidth={2} strokeDasharray={it.dash} />}
+              <text x={30} y={13} fontSize={11}>{it.label}</text>
             </g>
           ))}
         </g>
       )}
     </svg>
-    </div>
+    <figcaption id={descId} className="plot-desc">{desc}</figcaption>
+    </figure>
   );
 }
 
-export function Bars({ labels, values, highlight, xlabel, ylabel, height = 240, width = 520 }: {
-  labels: string[]; values: number[]; highlight: number; xlabel?: string; ylabel?: string; height?: number; width?: number;
+export function Bars({ labels, values, highlight, xlabel, ylabel, height = 240, width = 520, desc }: {
+  labels: string[]; values: number[]; highlight: number; xlabel?: string; ylabel?: string; height?: number; width?: number; desc: string;
 }) {
+  const T = useT();
+  const descId = useId().replace(/:/g, "") + "d";
   const m = { l: 52, r: 12, t: 12, b: 44 };
   const pw = width - m.l - m.r, ph = height - m.t - m.b;
   const max = Math.max(...values) * 1.08 || 1;
   const bw = pw / values.length;
   const yt = niceTicks(0, max, 4);
   return (
-    <div className="plot" style={{ maxWidth: width }}>
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={[ylabel && "y axis: " + ylabel, xlabel && "x axis: " + xlabel, labels.map((l, i) => l + " " + tickLabel(values[i]) + (i === highlight ? " (highlighted)" : "")).join(", ")].filter(Boolean).join(". ")}>
+    <figure className="plot" style={{ maxWidth: width }}>
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-describedby={descId} aria-label={[ylabel && T("y axis: ", "y axis (khari): ") + ylabel, xlabel && T("x axis: ", "x axis (ufuqi): ") + xlabel, labels.map((l, i) => l + " " + tickLabel(values[i]) + (i === highlight ? T(" (highlighted)", " (numayan)") : "")).join(", ")].filter(Boolean).join(". ")}>
       <rect x={m.l} y={m.t} width={pw} height={ph} fill="var(--plot-bg)" stroke="var(--line-strong)" />
       {yt.map((v) => (
         <g key={v}>
@@ -226,13 +297,14 @@ export function Bars({ labels, values, highlight, xlabel, ylabel, height = 240, 
       ))}
       {values.map((v, i) => (
         <g key={i}>
-          <rect x={m.l + i * bw + bw * 0.15} width={bw * 0.7} y={m.t + ph - (v / max) * ph} height={(v / max) * ph} fill={i === highlight ? C.red : C.light} />
+          <rect x={m.l + i * bw + bw * 0.15} width={bw * 0.7} y={m.t + ph - (v / max) * ph} height={(v / max) * ph} fill={i === highlight ? C.orange : C.light} stroke={i === highlight ? "var(--plot-text)" : "none"} strokeWidth={2} />
           <text x={m.l + i * bw + bw / 2} y={m.t + ph + 16} textAnchor="middle" fontSize={11}>{labels[i]}</text>
         </g>
       ))}
       {xlabel && <text x={m.l + pw / 2} y={height - 6} textAnchor="middle" fontSize={12}>{xlabel}</text>}
       {ylabel && <text transform={`translate(14 ${m.t + ph / 2}) rotate(-90)`} textAnchor="middle" fontSize={12}>{ylabel}</text>}
     </svg>
-    </div>
+    <figcaption id={descId} className="plot-desc">{desc}</figcaption>
+    </figure>
   );
 }

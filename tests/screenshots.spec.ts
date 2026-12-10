@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { PAGES, pressDoIts, setTheme } from "./helpers";
+import { PAGES, settle, setTheme } from "./helpers";
 
 const SIZES = { desktop: { width: 1440, height: 900 }, tablet: { width: 768, height: 1024 }, mobile: { width: 390, height: 844 } };
 
@@ -12,7 +12,7 @@ for (const [size, vp] of Object.entries(SIZES)) {
           await setTheme(page, theme);
           await page.goto(p);
           await page.waitForTimeout(600);
-          if (p.startsWith("/a0")) { await page.locator("main [data-next]").click(); await page.waitForTimeout(300); await pressDoIts(page); }
+          if (p.startsWith("/a0")) { await page.locator("main [data-next]").click(); await page.waitForTimeout(300); await settle(page); }
           await page.screenshot({ path: `docs/screenshots/${p === "/" ? "home" : p.slice(1)}-${size}-${theme}.png`, fullPage: false });
         });
       }

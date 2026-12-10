@@ -2,7 +2,7 @@
 import { useMemo } from "react";
 import { Lesson, type QuizItem, type Step } from "@/components/Lesson";
 import { C, Plot } from "@/components/Plot";
-import { Cols, DoIt, Formula, Good, GoToSetup, Bad, Head, Metric, Play, See, Term, Warn, useSlider } from "@/components/ui";
+import { Cols, DoIt, Formula, Good, MissingNote, Bad, Head, Metric, Play, See, Term, Warn, useSlider } from "@/components/ui";
 import { demo8k, mulawDecode, mulawDecodeOne, mulawEncode, mulawEncodeOne, mulawReferenceDecode } from "@/lib/audio";
 import { useRecording, useSticky, useT, type L } from "@/lib/state";
 import { bits, idx, linspace, nf } from "@/lib/util";
@@ -41,6 +41,7 @@ function S1() {
 }
 
 function S2Body() {
+  const T = useT();
   const [mu, el] = useSlider("a04_mu", "µ (mu)", 1, 1000, 255);
   const x = linspace(-1, 1, 1000);
   const y = x.map((v) => Math.sign(v) * Math.log1p(mu * Math.abs(v)) / Math.log1p(mu));
@@ -49,13 +50,14 @@ function S2Body() {
     <>
       {el}
       <Plot
-        series={[{ x, y: x, color: C.gray, dash: "6 4", label: "straight line (plain)" }, { x, y, color: C.red, label: `mu-law, mu = ${mu}` }]}
+        series={[{ x, y: x, color: C.gray, dash: "6 4", label: "straight line (plain)" }, { x, y, color: C.orange, label: `mu-law, mu = ${mu}` }]}
         xlabel="Input sample (-1 to 1)" ylabel="Code (-1 to 1)" height={300} width={520}
+        desc={T(`Plot of "Code (-1 to 1)" against "Input sample (-1 to 1)". Grey dashed line: straight line (plain). Orange solid line: mu-law, mu = ${mu}.`, `Plot: "Code (-1 to 1)" aur "Input sample (-1 to 1)". Grey dashed line: straight line (plain). Narangi solid line: mu-law, mu = ${mu}.`)}
       />
       <Formula text={`F(x) = sign(x) x ln(1 + mu x |x|) / ln(1 + mu)\nF(0.01) = ln(1 + ${mu} x 0.01) / ln(1 + ${mu}) = ${fq.toFixed(3)}`} />
       <See
-        en={`Look near 0: the red curve climbs steeply, much faster than the grey line. A very quiet sound of 0.01 (1% of full) lands at ${fq.toFixed(2)} of the code range, so quiet sounds get many steps. At the far ends the curve is flat, so loud sounds get few steps. Slide µ up: the bend gets stronger. µ = 1 is almost a straight line.`}
-        ur={`0 ke paas dekhein: laal curve seedhi line se bohat tezi se uthta hai. 0.01 (poori awaaz ka 1%) ki bohat halki awaaz code range ka ${fq.toFixed(2)} hissa le leti hai, yani halki awaazon ko bohat nishan milte hain. Dono siron par curve sapaat hai, yani tez awaazon ko kam nishan. µ barhayein: curve zyada jhukta hai. µ = 1 lagbhag seedhi line hai.`}
+        en={`Look near 0: the orange curve climbs steeply, much faster than the grey line. A very quiet sound of 0.01 (1% of full) lands at ${fq.toFixed(2)} of the code range, so quiet sounds get many steps. At the far ends the curve is flat, so loud sounds get few steps. Slide µ up: the bend gets stronger. µ = 1 is almost a straight line.`}
+        ur={`0 ke paas dekhein: narangi curve seedhi line se bohat tezi se uthta hai. 0.01 (poori awaaz ka 1%) ki bohat halki awaaz code range ka ${fq.toFixed(2)} hissa le leti hai, yani halki awaazon ko bohat nishan milte hain. Dono siron par curve sapaat hai, yani tez awaazon ko kam nishan. µ barhayein: curve zyada jhukta hai. µ = 1 lagbhag seedhi line hai.`}
       />
     </>
   );
@@ -172,6 +174,7 @@ function S5Body() {
       <Plot
         series={[{ x: idx(256), y: theirs, label: "G.711 reference", width: 5, opacity: 0.45 }, { x: idx(256), y: Array.from(ours), color: C.orange, dash: "6 4", label: "ours" }]}
         xlabel="Byte value (0-255)" ylabel="Decoded 16-bit value" height={260}
+        desc={T(`Plot of "Decoded 16-bit value" against "Byte value (0-255)". Thick pale blue solid line: G.711 reference. Orange dashed line: ours.`, `Plot: "Decoded 16-bit value" aur "Byte value (0-255)". Moti halki neeli solid line: G.711 reference. Narangi dashed line: ours.`)}
       />
       <See
         en="The two lines lie exactly on top of each other: the reference (thick, pale) is hidden behind ours (dashed). The picture is a jump at byte 128: bytes 0-127 are negative sounds, 128-255 are positive. The line is also steep at the ends: loud values are far apart (big steps)."
@@ -212,6 +215,7 @@ function S6Body() {
       <Plot
         series={[{ x: idx(n), y: Array.from(x.slice(0, n)), label: "original" }, { x: idx(n), y: Array.from(back.slice(0, n)), color: C.orange, dash: "6 4", label: "round trip" }]}
         xlabel="Sample number" height={250}
+        desc={T(`Plot against "Sample number". Blue solid line: original. Orange dashed line: round trip.`, `Plot: "Sample number". Neeli solid line: original. Narangi dashed line: round trip.`)}
       />
       <See
         en={`The two sounds should sound almost the same. The file is exactly half the size (ratio 0.50). The signal-to-error number ${snr.toFixed(0)} dB says the leftover error is very small compared with the sound. In the plot the two lines are nearly on top of each other.`}
@@ -230,13 +234,10 @@ function S6() {
         what={["We encode a sound to mu-law bytes and decode it back (a 'round trip'). Then we listen to both, the original and the round trip.", "Hum awaaz ko mu-law bytes mein encode karke wapas decode karte hain (ek 'round trip'). Phir dono ko sunte hain, asli aur round trip."]}
         why={["This is what a caller really hears after the phone network: the sound after 8 bits. If it sounds fine, the codec does its job.", "Phone network ke baad caller asal mein yehi sunta hai: 8 bits ke baad ki awaaz. Agar theek lagti hai to codec apna kaam kar raha hai."]}
       />
-      {!rec.voice8k && (
-        <>
-          <Warn>{T("I cannot find voice_8k, so I use a generated sound. Record your voice to hear yourself.", "Mujhe voice_8k nahi mili, is liye banayi hui awaaz use kar raha hoon. Apni awaaz sunne ke liye record karein.")}</Warn>
-          <GoToSetup id="a04s6" />
-        </>
-      )}
       <DoIt k="a04s6"><S6Body /></DoIt>
+      {!rec.voice8k && (
+        <MissingNote id="a04s6">{T("I cannot find voice_8k, so I use a generated sound. Record your voice to hear yourself.", "Mujhe voice_8k nahi mili, is liye banayi hui awaaz use kar raha hoon. Apni awaaz sunne ke liye record karein.")}</MissingNote>
+      )}
     </>
   );
 }

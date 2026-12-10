@@ -13,7 +13,8 @@ for (const lang of ["en", "ur"]) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await ctx.addInitScript((l) => { try { localStorage.setItem("voice-lab-lang", l); } catch {} }, lang);
   const page = await ctx.newPage();
-  const text = async () => (await page.locator("main").innerText()).split("\n").map(norm).filter(Boolean);
+  // collapsed <details> text is not in innerText, so open every one first
+  const text = async () => (await page.evaluate(() => document.querySelectorAll("main details").forEach((d) => { d.open = true; })), await page.locator("main").innerText()).split("\n").map(norm).filter(Boolean);
   for (const p of ["", "setup", "glossary"]) {
     await page.goto(`${BASE}/${p}`); await page.waitForTimeout(500);
     out[`${lang}:/${p}`] = [await text()];
@@ -22,9 +23,10 @@ for (const lang of ["en", "ur"]) {
     await page.goto(`${BASE}/${lab}`); await page.waitForTimeout(500);
     const steps = [];
     for (let i = 0; i < 40; i++) {
-      // press every "Do it" style button once
+      await page.waitForTimeout(450); // results show at once; no "Do it" button any more
+      // reveal buttons (A03 "Show the next formula") and slow actions, if any; never the Back/Next buttons
       for (let k = 0; k < 6; k++) {
-        const b = page.locator("main [data-doit], main button.btn.primary:not([data-check]):not([data-nextq]):not([data-next]):not([disabled])").first();
+        const b = page.locator("main [data-doit], main button.btn.primary:not([data-check]):not([data-nextq]):not([data-next]):not([data-next-top]):not([disabled])").first();
         if (await b.count() === 0) break;
         await b.click(); await page.waitForTimeout(450);
       }

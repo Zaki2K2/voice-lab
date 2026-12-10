@@ -1,6 +1,6 @@
 "use client";
 import type { Lesson } from "@/content/schema";
-import { Plot } from "@/components/Plot";
+import { C, Plot } from "@/components/Plot";
 import { Metric, useSlider } from "@/components/ui";
 import { useT } from "@/lib/state";
 
@@ -28,10 +28,11 @@ export function DbfsMeter({ lesson }: { lesson: Lesson }) {
       <p className="caption mono">{T("Peak", "Peak")}: {dbPeak.toFixed(1)} dBFS</p>
       <Plot
         title="dBFS"
+        desc={T(`dBFS (RMS) against Amplitude (% of the maximum), 1 to 100: a blue solid line. Orange dashed vertical line at ${pct}%: ${db.toFixed(1)} dBFS. Grey dashed horizontal lines: the key numbers.`, `dBFS (RMS) aur Amplitude (maximum ka %), 1 se 100: neeli solid line. ${pct}% par narangi dashed khari line: ${db.toFixed(1)} dBFS. Grey dashed ufuqi lines: key numbers.`)}
         xlabel={T("Amplitude (% of the maximum)", "Amplitude (maximum ka %)")} ylabel="dBFS (RMS)"
         series={[{ x, y }]} ylim={[-45, 0]} xlim={[1, 100]} height={240}
-        hlines={bands.flatMap((b) => b.nums.map((n) => ({ y: n, label: `${b.value} · ${b.meaning}`, color: "var(--c-green)", dash: "6 4" })))}
-        vlines={[{ x: pct, color: "var(--c-red)", label: `${db.toFixed(1)} dBFS` }]}
+        hlines={bands.flatMap((b) => b.nums.map((n) => ({ y: n, label: `${b.value} · ${b.meaning}`, color: C.gray, dash: "6 4" })))}
+        vlines={[{ x: pct, color: C.orange, label: `${db.toFixed(1)} dBFS` }]}
       />
       {hit && <p role="status"><b>{hit.value}</b> — {hit.meaning}</p>}
     </div>

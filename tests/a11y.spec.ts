@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { PAGES, pressDoIts, setTheme } from "./helpers";
+import { PAGES, settle, setTheme } from "./helpers";
 
 for (const theme of ["light", "dark"] as const) {
   for (const p of PAGES) {
@@ -8,7 +8,7 @@ for (const theme of ["light", "dark"] as const) {
       await setTheme(page, theme);
       await page.goto(p);
       await page.waitForTimeout(500);
-      if (p.startsWith("/a0")) { await page.locator("main [data-next]").click(); await pressDoIts(page); }
+      if (p.startsWith("/a0")) { await page.locator("main [data-next]").click(); await settle(page); }
       const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
       const bad = r.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
       expect(bad.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);

@@ -2,7 +2,7 @@
 import { useMemo } from "react";
 import { Lesson, type QuizItem, type Step } from "@/components/Lesson";
 import { Bars } from "@/components/Plot";
-import { Cols, DoIt, Formula, GoToSetup, Head, Metric, Play, See, Table, Term, Warn, useOptionSlider } from "@/components/ui";
+import { Cols, DoIt, Formula, MissingNote, Head, Metric, Play, See, Table, Term, Warn, useOptionSlider } from "@/components/ui";
 import { peakFreq, sine, toInt16, upsample2x } from "@/lib/audio";
 import { useRecording, useT, type L } from "@/lib/state";
 import { g, nf } from "@/lib/util";
@@ -16,15 +16,12 @@ function useSource(key: string) {
   const x = useMemo(() => (rec.voice8k ? rec.voice8k.slice(0, 8000 * 6) : tone()), [rec.voice8k]);
   const voice = !!rec.voice8k;
   const warning = voice ? null : (
-    <>
-      <Warn>
-        {T(
-          "I cannot find voice_8k, so I use a generated 440 Hz tone. Record your voice to hear yourself.",
-          "Mujhe voice_8k nahi mili, is liye banayi hui 440 Hz ki tone use kar raha hoon. Apni awaaz sunne ke liye record karein.",
-        )}
-      </Warn>
-      <GoToSetup id={key} />
-    </>
+    <MissingNote id={key}>
+      {T(
+        "I cannot find voice_8k, so I use a generated 440 Hz tone. Record your voice to hear yourself.",
+        "Mujhe voice_8k nahi mili, is liye banayi hui 440 Hz ki tone use kar raha hoon. Apni awaaz sunne ke liye record karein.",
+      )}
+    </MissingNote>
   );
   return { x, voice, warning };
 }
@@ -34,7 +31,6 @@ function S1Body() {
   const { x, warning } = useSource("a06s1");
   return (
     <>
-      {warning}
       <Cols>
         <Metric label={T("Samples (N)", "Samples (N)")} value={nf(x.length)} />
         <Metric label={T("Label (fs)", "Label (fs)")} value="8000 Hz" />
@@ -45,6 +41,7 @@ function S1Body() {
         en={`The file holds ${nf(x.length)} samples and the label says 8000 per second, so it plays for ${(x.length / 8000).toFixed(2)} seconds, at normal speed and pitch. Everything that follows changes only the label or the samples. Remember this sound: it is the correct one.`}
         ur={`File mein ${nf(x.length)} samples hain aur label kehta hai har second 8000, is liye ye ${(x.length / 8000).toFixed(2)} second chalti hai, normal raftaar aur sur par. Aage jo bhi hota hai wo sirf label ya samples badalta hai. Is awaaz ko yaad rakhein: ye sahi wali hai.`}
       />
+      {warning}
     </>
   );
 }
@@ -69,13 +66,13 @@ function S2Body() {
   const p = peakFreq(t, 16000);
   return (
     <>
-      {warning}
       <Play x={x} rate={16000} label="Bug 1: 8k samples, label 16000" />
       <Formula text={`duration = N / fs = ${x.length} / 16000 = ${(x.length / 16000).toFixed(2)} s   (was ${(x.length / 8000).toFixed(2)} s)\npitch of a 440 Hz tone = 440 x (16000 / 8000) = ${p.toFixed(0)} Hz   (measured with the label 16000)`} />
       <See
         en={`Half as long (${(x.length / 16000).toFixed(2)} s instead of ${(x.length / 8000).toFixed(2)} s) and twice as high: a 440 Hz tone reads as ${p.toFixed(0)} Hz. That is the chipmunk effect. We measure pitch with a 440 Hz tone because a voice contains many frequencies at once.`}
         ur={`Aadhi lambi (${(x.length / 16000).toFixed(2)} s, ${(x.length / 8000).toFixed(2)} s ki jagah) aur do guna oonchi: 440 Hz ki tone ${p.toFixed(0)} Hz parhi jati hai. Ye chuhe jaisi awaaz ka asar hai. Hum pitch 440 Hz ki tone se naapte hain kyunki awaaz mein ek saath bohat si frequencies hoti hain.`}
       />
+      {warning}
     </>
   );
 }
@@ -102,13 +99,13 @@ function S3Body() {
   const p = peakFreq(tUp, 8000);
   return (
     <>
-      {warning}
       <Play x={up} rate={8000} label="Bug 2: 16k samples, label 8000" />
       <Formula text={`samples after resampling N = ${x.length} x 2 = ${up.length}\nduration = N / fs = ${up.length} / 8000 = ${(up.length / 8000).toFixed(2)} s   (was ${(x.length / 8000).toFixed(2)} s)\npitch of a 440 Hz tone = 440 x (8000 / 16000) = ${p.toFixed(0)} Hz   (measured with the label 8000)`} />
       <See
         en={`Twice as long (${(up.length / 8000).toFixed(2)} s) and half as high: the 440 Hz tone reads as ${p.toFixed(0)} Hz. This is slow motion. Bug 1 and Bug 2 are opposites: one has the label too big, the other too small.`}
         ur={`Do guna lambi (${(up.length / 8000).toFixed(2)} s) aur aadhi oonchi: 440 Hz ki tone ${p.toFixed(0)} Hz parhi jati hai. Ye slow motion hai. Bug 1 aur Bug 2 ek doosre ke ulte hain: ek mein label bohat bara, doosre mein bohat chhota.`}
       />
+      {warning}
     </>
   );
 }
@@ -140,7 +137,6 @@ function S4Body() {
   ];
   return (
     <>
-      {warning}
       <Table
         head={["File", T("Rate label", "Rate label"), T("Duration", "Duration"), T("Tone reads as", "Tone ye parhi jati hai"), T("What you should hear", "Aap ko kya sunayi dena chahiye")]}
         rows={rows.map((r) => [r[0], `${r[2]} Hz`, `${(r[1].length / r[2]).toFixed(2)} s`, `${peakFreq(r[3], r[4]).toFixed(0)} Hz`, T(r[5])])}
@@ -150,6 +146,7 @@ function S4Body() {
         en="Original, Fix 1 and Fix 2 sound the same and have the same duration and pitch (440 Hz). Bug 1 and Bug 2 are wrong in opposite ways. Fix 1 and Fix 2 end as the same file, they are just two different roads to it. The lab passes when the tone reads 440 / 880 / 220 / 440 / 440 Hz."
         ur="Original, Fix 1 aur Fix 2 ek jaisi sunayi dete hain aur unka duration aur pitch (440 Hz) ek jaisa hai. Bug 1 aur Bug 2 ulte tareeqon se ghalat hain. Fix 1 aur Fix 2 aakhir mein ek hi file ban jate hain, bas do alag raaste hain. Lab tab pass hota hai jab tone 440 / 880 / 220 / 440 / 440 Hz parhe."
       />
+      {warning}
     </>
   );
 }
@@ -175,11 +172,11 @@ function S5Body() {
   const speed = label / 8000;
   return (
     <>
-      {warning}
       {lEl}
       <Play x={x} rate={label} label={T(`8k samples labelled ${label}`, `8k samples ka label ${label}`)} />
       <Formula text={`speed = label / true rate = ${label} / 8000 = ${g(speed)} x\nduration = ${x.length} / ${label} = ${(x.length / label).toFixed(2)} s\npitch of a 440 Hz tone = 440 x ${g(speed)} = ${(440 * speed).toFixed(0)} Hz`} />
-      <Bars labels={LABELS.map(String)} values={LABELS.map((v) => x.length / v)} highlight={LABELS.indexOf(label)} xlabel="Label (Hz)" ylabel="Duration (s)" height={230} />
+      <Bars labels={LABELS.map(String)} values={LABELS.map((v) => x.length / v)} highlight={LABELS.indexOf(label)} xlabel="Label (Hz)" ylabel="Duration (s)" height={230}
+        desc={T(`Bar chart of "Duration (s)" for each "Label (Hz)": ${LABELS.join(", ")}. Orange outlined bar: ${label}.`, `Bar chart: "Duration (s)" har "Label (Hz)" ke liye: ${LABELS.join(", ")}. Narangi outline wali bar: ${label}.`)} />
       {label === 8000 ? (
         <See en="The label matches the samples, so it plays normally. This is the right setting." ur="Label samples se mel khata hai, is liye normal bajta hai. Ye sahi setting hai." />
       ) : label > 8000 ? (
@@ -193,6 +190,7 @@ function S5Body() {
           ur={`Label asli rate ka sirf ${g(speed)} hai: dheema, lamba (${(x.length / label).toFixed(2)} s) aur neecha bajta hai. Slow motion. (Kuch browsers bohat kam rates theek se nahi bajate.)`}
         />
       )}
+      {warning}
     </>
   );
 }

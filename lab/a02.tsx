@@ -38,13 +38,14 @@ function S1Body() {
     <>
       {el}
       <Plot
-        series={[{ x: t, y: wave, label: "real wave" }, { kind: "dots", x: dt, y: dy, color: C.red, label: "samples (dots)" }]}
+        series={[{ x: t, y: wave, label: "real wave" }, { kind: "dots", x: dt, y: dy, color: C.orange, label: "samples (dots)" }]}
         xlabel="Time (s)" ylabel="Height" height={250}
+        desc={T(`Plot of "Height" against "Time (s)". Blue solid line: real wave. Orange circles: samples (dots), ${fs} in 1 second.`, `Plot: "Height" aur "Time (s)". Neeli solid line: real wave. Narangi circle: samples (dots), 1 second mein ${fs}.`)}
       />
       <Formula text={`fs = ${fs} samples per second  ->  one dot every 1 / ${fs} = ${(1 / fs).toFixed(3)} s`} />
       <See
-        en={`The blue line is the real wave. The red dots are the samples: ${fs} dots in 1 second. The computer keeps ONLY the dots. With more dots, the dots follow the wave better. Try a small fs and a big fs.`}
-        ur={`Neeli line asli wave hai. Laal nuqte (dots) samples hain: 1 second mein ${fs} dots. Computer SIRF dots yaad rakhta hai. Zyada dots hon to wo wave ko behtar follow karte hain. Chhota aur bara fs try karein.`}
+        en={`The blue line is the real wave. The orange dots are the samples: ${fs} dots in 1 second. The computer keeps ONLY the dots. With more dots, the dots follow the wave better. Try a small fs and a big fs.`}
+        ur={`Neeli line asli wave hai. Narangi nuqte (dots) samples hain: 1 second mein ${fs} dots. Computer SIRF dots yaad rakhta hai. Zyada dots hon to wo wave ko behtar follow karte hain. Chhota aur bara fs try karein.`}
       />
     </>
   );
@@ -74,21 +75,22 @@ function S2Body() {
   const dots = arange(0.003, 1 / fs);
   const series = [
     { x: t, y: t.map((v) => Math.sin(2 * Math.PI * f * v)), label: `real tone ${f} Hz` },
-    { kind: "dots" as const, x: dots, y: dots.map((v) => Math.sin(2 * Math.PI * f * v)), color: C.red, label: "samples" },
-    ...(f > limit ? [{ x: t, y: t.map((v) => Math.sin(2 * Math.PI * eff * v)), color: C.green, dash: "6 4", label: `fake tone ${Math.abs(eff).toFixed(0)} Hz` }] : []),
+    { kind: "dots" as const, x: dots, y: dots.map((v) => Math.sin(2 * Math.PI * f * v)), color: C.orange, label: "samples" },
+    ...(f > limit ? [{ x: t, y: t.map((v) => Math.sin(2 * Math.PI * eff * v)), color: C.gray, dash: "6 4", label: `fake tone ${Math.abs(eff).toFixed(0)} Hz` }] : []),
   ];
   return (
     <>
       {fsEl}
       {fEl}
       <Formula text={`Nyquist limit = fs / 2 = ${fs} / 2 = ${limit.toFixed(0)} Hz`} />
-      <Plot series={series} xlabel="Time (s)  (only 3 thousandths of a second)" ylim={[-1.3, 1.3]} height={260} />
+      <Plot series={series} xlabel="Time (s)  (only 3 thousandths of a second)" ylim={[-1.3, 1.3]} height={260}
+        desc={T(`Plot against "Time (s)". Blue solid line: real tone ${f} Hz. Orange circles: samples.` + (f > limit ? ` Grey dashed line: fake tone ${Math.abs(eff).toFixed(0)} Hz.` : ""), `Plot: "Time (s)". Neeli solid line: real tone ${f} Hz. Narangi circle: samples.` + (f > limit ? ` Grey dashed line: fake tone ${Math.abs(eff).toFixed(0)} Hz.` : ""))} />
       {f > limit ? (
         <>
           <Warn>{T(`⚠ f = ${f} Hz is ABOVE the limit ${limit.toFixed(0)} Hz. The samples will pretend to be a ${Math.abs(eff).toFixed(0)} Hz tone!`, `⚠ f = ${f} Hz limit ${limit.toFixed(0)} Hz se UPAR hai. Samples ${Math.abs(eff).toFixed(0)} Hz ki nakli tone ban jayenge!`)}</Warn>
           <See
-            en={`The red dots also sit exactly on the green dashed wave of ${Math.abs(eff).toFixed(0)} Hz. The computer cannot tell the two waves apart. It will play the fake one.`}
-            ur={`Laal dots ${Math.abs(eff).toFixed(0)} Hz ki hari dashed wave par bhi bilkul baithte hain. Computer dono waves mein farq nahi kar sakta. Wo nakli wali bajayega.`}
+            en={`The orange dots also sit exactly on the grey dashed wave of ${Math.abs(eff).toFixed(0)} Hz. The computer cannot tell the two waves apart. It will play the fake one.`}
+            ur={`Narangi dots ${Math.abs(eff).toFixed(0)} Hz ki grey dashed wave par bhi bilkul baithte hain. Computer dono waves mein farq nahi kar sakta. Wo nakli wali bajayega.`}
           />
         </>
       ) : (
@@ -124,9 +126,11 @@ function S3Body() {
   return (
     <>
       <Play x={x} rate={BIG_RATE} label={T("5000 Hz tone", "5000 Hz ki tone")} />
-      <Plot series={[{ kind: "linedots", x: idx(n).map((i) => (i / BIG_RATE) * 1000), y: Array.from(x.slice(0, n)) }]} xlabel="Time (ms)" ylabel="Sample value" height={230} />
+      <Plot series={[{ kind: "linedots", x: idx(n).map((i) => (i / BIG_RATE) * 1000), y: Array.from(x.slice(0, n)) }]} xlabel="Time (ms)" ylabel="Sample value" height={230}
+        desc={T(`Plot of "Sample value" against "Time (ms)". Blue solid line with circle markers: the 5000 Hz tone over 1 millisecond.`, `Plot: "Sample value" aur "Time (ms)". Neeli solid line, circle markers ke saath: 1 millisecond mein 5000 Hz ki tone.`)} />
       <See en="In just 1 millisecond there are 5 full waves. 5000 waves per second = 5000 Hz. You hear a high, thin beep." ur="Sirf 1 millisecond mein 5 poori waves hain. Ek second mein 5000 waves = 5000 Hz. Aap ko oonchi, patli beep sunayi degi." />
-      <SpecPlot x={x} rate={BIG_RATE} title="Spectrum of the original" xmax={24000} marks={[{ x: 5000, label: "5000 Hz", color: C.green }]} />
+      <SpecPlot x={x} rate={BIG_RATE} title="Spectrum of the original" xmax={24000} marks={[{ x: 5000, label: "5000 Hz", color: C.gray }]}
+        desc={T(`Spectrum of the original: "Level (dB)" against "Frequency (Hz)", 0 to 24000 Hz. Grey dashed vertical line: 5000 Hz.`, `Spectrum of the original: "Level (dB)" aur "Frequency (Hz)", 0 se 24000 Hz. Grey dashed khari line: 5000 Hz.`)} />
       <See en="A spectrum shows WHICH frequencies are in a sound. One tall spike at 5000 Hz means: only a 5000 Hz tone is there. Nothing else." ur="Spectrum batata hai ke awaaz mein KAUN si frequencies hain. 5000 Hz par ek lamba spike matlab: sirf 5000 Hz ki tone hai. Aur kuch nahi." />
     </>
   );
@@ -152,14 +156,15 @@ function S4Body() {
   const rate = Math.floor(BIG_RATE / n);
   const { k, eff } = aliasOf(TONE_HZ, rate);
   const marks: { x: number; label: string; color: string }[] = [];
-  if (TONE_HZ < rate / 2) marks.push({ x: TONE_HZ, label: "5000 (original)", color: C.green });
-  if (Math.abs(eff) !== TONE_HZ) marks.push({ x: Math.abs(eff), label: `alias ${Math.abs(eff).toFixed(0)} Hz`, color: C.red });
+  if (TONE_HZ < rate / 2) marks.push({ x: TONE_HZ, label: "5000 (original)", color: C.gray });
+  if (Math.abs(eff) !== TONE_HZ) marks.push({ x: Math.abs(eff), label: `alias ${Math.abs(eff).toFixed(0)} Hz`, color: C.orange });
   return (
     <>
       {nEl}
       <Formula text={`new fs = ${BIG_RATE} / ${n} = ${rate} Hz      limit = fs / 2 = ${(rate / 2).toFixed(0)} Hz`} />
       <Play x={y} rate={rate} label={T(`naive, every ${n}th sample`, `naive, har ${n}-wa sample`)} />
-      <SpecPlot x={y} rate={rate} title={`Naive spectrum (fs = ${rate} Hz)`} marks={marks} />
+      <SpecPlot x={y} rate={rate} title={`Naive spectrum (fs = ${rate} Hz)`} marks={marks}
+        desc={T(`Naive spectrum (fs = ${rate} Hz): "Level (dB)" against "Frequency (Hz)".` + (marks.length ? ` Dashed vertical lines: ${marks.map((m) => m.label).join("; ")}.` : ""), `Naive spectrum (fs = ${rate} Hz): "Level (dB)" aur "Frequency (Hz)".` + (marks.length ? ` Dashed khari lines: ${marks.map((m) => m.label).join("; ")}.` : ""))} />
       {TONE_HZ > rate / 2 ? (
         <>
           <Formula text={`alias = |f - k x fs| = |${TONE_HZ} - ${k} x ${rate}| = |${eff.toFixed(0)}| = ${Math.abs(eff).toFixed(0)} Hz`} />
@@ -199,7 +204,8 @@ function S5Body() {
   return (
     <>
       <Play x={y} rate={8000} label={T("filtered", "filter ke saath")} />
-      <SpecPlot x={y} rate={8000} title="Filtered spectrum (fs = 8000 Hz)" marks={[{ x: 3000, label: "3000 Hz", color: C.red }]} />
+      <SpecPlot x={y} rate={8000} title="Filtered spectrum (fs = 8000 Hz)" marks={[{ x: 3000, label: "3000 Hz", color: C.orange }]}
+        desc={T(`Filtered spectrum (fs = 8000 Hz): "Level (dB)" against "Frequency (Hz)". Orange dashed vertical line: 3000 Hz.`, `Filtered spectrum (fs = 8000 Hz): "Level (dB)" aur "Frequency (Hz)". Narangi dashed khari line: 3000 Hz.`)} />
       <Formula text={`level at 3000 Hz = ${db.toFixed(1)} dB`} />
       <See
         en={`There is no spike at 3000 Hz: the level is only ${db.toFixed(0)} dB, which is silence for our ears. The 5000 Hz tone was removed by the filter, so no fake tone can appear. You hear (almost) nothing, which is the honest answer.`}
@@ -235,11 +241,13 @@ function S6Body() {
     <>
       <Cols>
         <div>
-          <SpecPlot x={naive} rate={8000} title="naive x[::6]" marks={[{ x: 3000, label: "alias", color: C.red }]} />
+          <SpecPlot x={naive} rate={8000} title="naive x[::6]" marks={[{ x: 3000, label: "alias", color: C.orange }]}
+            desc={T(`naive x[::6] spectrum: "Level (dB)" against "Frequency (Hz)". Orange dashed vertical line: alias at 3000 Hz.`, `naive x[::6] spectrum: "Level (dB)" aur "Frequency (Hz)". Narangi dashed khari line: alias, 3000 Hz par.`)} />
           <Play x={naive} rate={8000} label="naive" />
         </div>
         <div>
-          <SpecPlot x={filt} rate={8000} title="filtered, then every 6th" marks={[{ x: 3000, label: "alias?", color: C.red }]} />
+          <SpecPlot x={filt} rate={8000} title="filtered, then every 6th" marks={[{ x: 3000, label: "alias?", color: C.orange }]}
+            desc={T(`Filtered, then every 6th, spectrum: "Level (dB)" against "Frequency (Hz)". Orange dashed vertical line: alias? at 3000 Hz.`, `Filtered, then every 6th, spectrum: "Level (dB)" aur "Frequency (Hz)". Narangi dashed khari line: alias?, 3000 Hz par.`)} />
           <Play x={filt} rate={8000} label="filtered" />
         </div>
       </Cols>

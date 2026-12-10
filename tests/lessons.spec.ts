@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { LABS, PAGES, pressDoIts, watchErrors } from "./helpers";
+import { LABS, PAGES, settle, watchErrors } from "./helpers";
 
 test.describe("every page loads without console errors", () => {
   for (const p of PAGES) {
@@ -20,7 +20,7 @@ test.describe("every lesson: all steps, sliders, buttons, quiz", () => {
       let steps = 0;
       for (let i = 0; i < 30; i++) {
         steps++;
-        await pressDoIts(page);
+        await settle(page);
         // touch each slider once with the keyboard
         const sliders = page.locator("main .slider input[type=range]");
         for (let s = 0; s < (await sliders.count()); s++) {
@@ -47,6 +47,37 @@ test.describe("every lesson: all steps, sliders, buttons, quiz", () => {
       expect(errors).toEqual([]);
     });
   }
+});
+
+test("step navigation: top and bottom buttons, numbered dots, step text in both languages", async ({ page }) => {
+  await page.goto("/a02");
+  await expect(page.locator("main [data-next]")).toHaveCount(1);
+  await expect(page.locator("main [data-next-top]")).toHaveCount(1);
+  await expect(page.locator("main [data-back-top]")).toBeDisabled();
+  await expect(page.getByText(/^Step 1 of 8 · What is a sample\?$/)).toBeVisible();
+  await page.locator("main [data-next-top]").click();
+  await expect(page.getByText(/^Step 2 of 8 · Nyquist/)).toBeVisible();
+  await page.locator("main [data-next]").click();
+  await expect(page.getByText(/^Step 3 of 8/)).toBeVisible();
+  await page.locator("main [data-back-top]").click();
+  await expect(page.getByText(/^Step 2 of 8/)).toBeVisible();
+  const dots = page.locator("main .dots button");
+  await expect(dots).toHaveCount(8);
+  await expect(dots.nth(2)).toHaveAttribute("aria-label", /^Step 3: /);
+  await dots.nth(0).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(/^Step 1 of 8/)).toBeVisible();
+  await page.getByRole("button", { name: "Roman Urdu" }).click();
+  await expect(page.getByText(/^Qadam 1 \/ 8 · Sample kya hota hai\?$/)).toBeVisible();
+  await expect(dots.nth(2)).toHaveAttribute("aria-label", /^Qadam 3: /);
+});
+
+test("results show at once: no Do it button, plots have a visible description", async ({ page }) => {
+  await page.goto("/a02");
+  await expect(page.locator("main [data-doit]")).toHaveCount(0);
+  await expect(page.locator("main .slider input[type=range]")).toHaveCount(1);
+  await expect(page.locator("main figure.plot figcaption")).toHaveCount(1);
+  await expect(page.locator("main figure.plot svg")).toHaveAttribute("aria-describedby", /.+/);
 });
 
 test("keyboard shortcuts, language toggle, theme toggle, progress persists, reset", async ({ page }) => {

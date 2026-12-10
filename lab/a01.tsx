@@ -152,7 +152,7 @@ function S4() {
       />
       {url ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt="your system map" style={{ maxWidth: "100%", marginTop: 12, border: "1px solid #ddd" }} />
+        <img src={url} alt="your system map" style={{ maxWidth: "100%", marginTop: 12, border: "1px solid var(--line)" }} />
       ) : (
         <div className="box info">{T("No map chosen yet.", "Abhi tak koi naqsha nahi chuna.")}</div>
       )}

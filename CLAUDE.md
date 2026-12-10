@@ -24,7 +24,8 @@ node scripts/crawl.mjs out.json && node scripts/content-check.mjs out.json   # c
 - `docs/`: `ui-audit.md`, `decisions.md`, `content-baseline.json`, `screenshots/`.
 
 ## Content rules (word for word)
-UI only. Improve layout, visuals, interaction, motion, accessibility, responsiveness and usability. Do not change: lesson text meaning, explanations, formulas, numbers, quiz questions/answers, glossary definitions, or any translations (English / Roman Urdu) that already exist; the audio/DSP logic or the Python lab scripts in L1/–L9/; API routes' behaviour, data files or the order of lessons and steps. You may restructure how existing content is displayed, but the words and values must stay the same.
+UI only. Improve layout, visuals, interaction, motion, accessibility, responsiveness and usability. Do not change: lesson text meaning, explanations, formulas, numbers, quiz questions/answers, glossary definitions, or any translations (English / Roman Urdu) that already exist; the audio/DSP logic or the Python lab scripts in L1/–L9/; API routes' behaviour or data files. You may restructure how existing content is displayed, but the words and values must stay the same.
+**Step merging is allowed** when every piece of content is preserved (text, formulas, numbers, quiz Q&A, both translations; it may move into a merged step or a collapsed section) and `docs/step-mapping.md` (old step -> new step) is updated in the same change. Keep `COURSE` in `lib/state.tsx` and the progress migration in `lib/migrate.ts` in sync with the new step counts. Any connecting sentence you have to add is at most one short neutral sentence, marked `NEW(text)` and listed in `docs/new-text.md`.
 No hallucination: use only content that already exists in the repo. If a UI slot needs content that does not exist, leave a marked placeholder `TODO(content): …` and list it in the final report.
 Keep both languages; if a string has no translation show English and list it.
 

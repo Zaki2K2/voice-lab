@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useMemo, useState, type ComponentType } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { Boundary, Button, Callout, Icon, Kbd } from "@/components/ds";
 import { Bad, Good, Metric } from "@/components/ui";
 import { COURSE, useLabProgress, useSticky, useStore, useT, type L, type LabProgress } from "@/lib/state";
@@ -21,7 +21,7 @@ function Remember({ points }: { points: L[] }) {
 }
 
 function Confetti() {
-  const colors = ["var(--c-blue)", "var(--c-red)", "var(--c-green)", "var(--c-orange)"];
+  const colors = ["var(--c-blue)", "var(--c-orange)", "var(--c-gray)", "var(--accent)"];
   return (
     <div className="confetti" aria-hidden="true">
       {Array.from({ length: 24 }, (_, i) => (
@@ -148,20 +148,23 @@ function NextLab({ lab }: { lab: string }) {
 /** The original lab task (wording from the lab script / course screen) and the steps this app took for it. */
 export type LabTask = { name?: string; task?: L[]; todo?: string };
 
-function LabTaskCard({ info, steps, open }: { info: LabTask; steps: Step[]; open: boolean }) {
+function LabTaskCard({ info, steps }: { info: LabTask; steps: Step[] }) {
   const T = useT();
+  // No task text yet: info.todo is only a developer note (docs/todo-content.md) and is never shown; that half (heading included) is left out.
   return (
-    <details className="labtask" open={open} key={String(open)}>
-      <summary><Icon name="info" /> {T("Lab task: what it was and what we did", "Lab ka kaam: asal kaam kya tha aur hum ne kya kiya")}</summary>
-      <div className="labtask-grid">
-        <section>
-          <h3>{T("Actual lab task", "Asal lab ka kaam")}{info.name ? ` · ${info.name}` : ""}</h3>
-          {info.task ? (
+    <details className="labtask">
+      <summary>
+        <Icon name="info" />
+        <span className="labtask-title">{T("Lab task: what it was and what we did", "Lab ka kaam: asal kaam kya tha aur hum ne kya kiya")}</span>
+        <span className="chev" aria-hidden="true"><Icon name="chevron" /></span>
+      </summary>
+      <div className={`labtask-grid${info.task ? "" : " single"}`}>
+        {info.task && (
+          <section>
+            <h3>{T("Actual lab task", "Asal lab ka kaam")}{info.name ? ` · ${info.name}` : ""}</h3>
             <ol>{info.task.map((t, i) => <li key={i}>{T(t)}</li>)}</ol>
-          ) : (
-            <p className="caption">TODO(content): {info.todo}</p>
-          )}
-        </section>
+          </section>
+        )}
         <section>
           <h3>{T("What we have done", "Hum ne kya kiya")}</h3>
           <ol>{steps.map((s, i) => <li key={i}>{T(s.title)}</li>)}</ol>
@@ -187,6 +190,23 @@ export function Lesson({ lab, title, steps, remember, quiz, labTask }: { lab: st
   const [stored, setStep] = useSticky<number>(`${lab}_step`, 0);
   const n = Math.min(stored, total - 1);
   const Cur = all[n].Comp;
+  const headRef = useRef<HTMLHeadingElement>(null);
+  const dotsRef = useRef<HTMLOListElement>(null);
+  const userNav = useRef(false);
+  const go = useCallback((i: number) => { userNav.current = true; setStep(i); }, [setStep]);
+  // after Back / Next / a dot / an arrow key, move focus to the new step heading (never on first load)
+  useEffect(() => {
+    if (!userNav.current) return;
+    userNav.current = false;
+    headRef.current?.focus();
+  }, [n]);
+  // keep the current dot in view when the dots scroll sideways (narrow screens)
+  useEffect(() => {
+    const box = dotsRef.current;
+    const cur = box?.querySelector<HTMLElement>("[aria-current=step]");
+    if (!box || !cur || box.scrollWidth <= box.clientWidth) return;
+    box.scrollLeft = cur.offsetLeft - (box.clientWidth - cur.offsetWidth) / 2;
+  }, [n]);
   const lp = useLabProgress(lab);
   const prog = vals["prog_" + lab] as LabProgress | undefined;
   const answers = (vals[`quizv2_${lab}`] as (number | null)[] | undefined) ?? [];
@@ -205,8 +225,8 @@ export function Lesson({ lab, title, steps, remember, quiz, labTask }: { lab: st
     const k = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (t.closest("input, textarea, select, [role=slider], [role=tablist]") || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "ArrowRight" && n < total - 1) setStep(n + 1);
-      if (e.key === "ArrowLeft" && n > 0) setStep(n - 1);
+      if (e.key === "ArrowRight" && n < total - 1) go(n + 1);
+      if (e.key === "ArrowLeft" && n > 0) go(n - 1);
     };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
@@ -220,31 +240,34 @@ export function Lesson({ lab, title, steps, remember, quiz, labTask }: { lab: st
         <span className="cur" aria-current="page">{lab.toUpperCase()}</span>
       </nav>
       <h1>{T(title)}</h1>
-      <ol className="stepper" aria-label={T("Lesson progress", "Sabaq ki progress")}>
-        {all.map((s, i) => {
-          const reachable = i <= n || visited.has(i) || i <= lp.done;
-          const isDone = visited.has(i) && i !== n;
-          return (
-            <li key={i}>
-              <button type="button" disabled={!reachable} className={isDone ? "done" : ""} aria-current={i === n ? "step" : undefined}
-                aria-label={`${T("Step", "Qadam")} ${i + 1}: ${T(s.title)}`} title={T(s.title)} onClick={() => setStep(i)}>
-                <span className="num">{isDone ? <Icon name="check" /> : i + 1}</span>
-                <span className="t">{T(s.title)}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-      <p className="caption">{T("Step", "Qadam")} {n + 1} {T("of", "/")} {total}</p>
-      {labTask ? <LabTaskCard info={labTask} steps={steps} open={n === 0} /> : null}
-      <h2>{n + 1}. {T(all[n].title)}</h2>
+      <p className="stepof" aria-live="polite">{T(`Step ${n + 1} of ${total} · ${T(all[n].title)}`, `Qadam ${n + 1} / ${total} · ${T(all[n].title)}`)}</p>
+      <div className="stepnav">
+        <Button data-back-top disabled={n === 0} title={T("Previous step (←)", "Pichla qadam (←)")} onClick={() => go(n - 1)}><Icon name="back" /> <span className="lbl">{T("Back", "Peechay")}</span></Button>
+        <ol className="dots" ref={dotsRef} aria-label={T("Lesson progress", "Sabaq ki progress")}>
+          {all.map((s, i) => {
+            const reachable = i <= n || visited.has(i) || i <= lp.done;
+            const isDone = visited.has(i) && i !== n;
+            return (
+              <li key={i}>
+                <button type="button" disabled={!reachable} className={isDone ? "done" : ""} aria-current={i === n ? "step" : undefined}
+                  aria-label={`${T("Step", "Qadam")} ${i + 1}: ${T(s.title)}${isDone ? ` (${T("done", "mukammal")})` : ""}`} title={T(s.title)} onClick={() => { if (i !== n) go(i); }}>
+                  <span className="num" aria-hidden="true">{isDone ? <Icon name="check" /> : i + 1}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        <Button kind="primary" data-next-top disabled={n === total - 1} title={T("Next step (→)", "Agla qadam (→)")} onClick={() => go(n + 1)}><span className="lbl">{T("Next", "Aagay")}</span> <Icon name="next" /></Button>
+      </div>
+      {labTask ? <LabTaskCard info={labTask} steps={steps} /> : null}
+      <h2 ref={headRef} tabIndex={-1} className="stephead">{n + 1}. {T(all[n].title)}</h2>
       {ready ? (
         <div className="stepin" key={n}><Boundary resetKey={n}><Cur /></Boundary></div>
       ) : null}
       <div className="footer">
-        <Button disabled={n === 0} title={T("Previous step (←)", "Pichla qadam (←)")} onClick={() => setStep(n - 1)}><Icon name="back" /> {T("Back", "Peechay")}</Button>
+        <Button disabled={n === 0} title={T("Previous step (←)", "Pichla qadam (←)")} onClick={() => go(n - 1)}><Icon name="back" /> {T("Back", "Peechay")}</Button>
         <span className="mid">{n + 1} / {total}</span>
-        <Button kind="primary" data-next disabled={n === total - 1} title={T("Next step (→)", "Agla qadam (→)")} onClick={() => setStep(n + 1)}>{T("Next", "Aagay")} <Icon name="next" /></Button>
+        <Button kind="primary" data-next disabled={n === total - 1} title={T("Next step (→)", "Agla qadam (→)")} onClick={() => go(n + 1)}>{T("Next", "Aagay")} <Icon name="next" /></Button>
       </div>
     </div>
   );

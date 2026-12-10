@@ -41,3 +41,9 @@ next-env.d.ts
 
 test-results/
 playwright-report/
+
+# Iteration screenshots (beginner-ui): only a curated subset is tracked; the rest stays on disk, regenerate with scripts/shots.mjs
+docs/screenshots/phase1/iter1/*
+!docs/screenshots/phase1/iter1/a0[1-6]-1440-en-light.jpg
+!docs/screenshots/phase1/iter1/a0[1-6]-s2-1440-en-light.jpg
+!docs/screenshots/phase1/iter1/a0[1-6]-390-ur-dark.jpg

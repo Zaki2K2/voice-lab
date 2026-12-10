@@ -2,7 +2,7 @@
 import { useMemo } from "react";
 import { Lesson, type QuizItem, type Step } from "@/components/Lesson";
 import { C, Plot, type Span } from "@/components/Plot";
-import { DoIt, Formula, GoToSetup, Head, Play, See, Term, Warn, useSlider } from "@/components/ui";
+import { DoIt, Formula, MissingNote, Head, Play, See, Term, Warn, useSlider } from "@/components/ui";
 import { demoVoice, percentile, toFloat } from "@/lib/audio";
 import { useRecording, useT, type L } from "@/lib/state";
 import { idx, linspace } from "@/lib/util";
@@ -19,10 +19,7 @@ function Missing({ real }: { real: boolean }) {
   const T = useT();
   if (real) return null;
   return (
-    <>
-      <Warn>{T("I cannot find test_call. Please record your voice first. Until then this step uses a generated sound, so you can still learn.", "Mujhe test_call nahi mili. Pehle apni awaaz record karein. Tab tak ye step banayi hui awaaz use karta hai, taake aap seekh sakein.")}</Warn>
-      <GoToSetup id="a05" />
-    </>
+    <MissingNote id="a05">{T("I cannot find test_call. Please record your voice first. Until then this step uses a generated sound, so you can still learn.", "Mujhe test_call nahi mili. Pehle apni awaaz record karein. Tab tak ye step banayi hui awaaz use karta hai, taake aap seekh sakein.")}</MissingNote>
   );
 }
 
@@ -49,7 +46,7 @@ function speechSpans(speech: boolean[]): Span[] {
     if (i < speech.length && speech[i]) {
       if (start < 0) start = i;
     } else if (start >= 0) {
-      out.push({ x0: start * FRAME_S, x1: i * FRAME_S, color: C.green, opacity: 0.2 });
+      out.push({ x0: start * FRAME_S, x1: i * FRAME_S, color: C.gray, opacity: 0.35, hatch: true });
       start = -1;
     }
   }
@@ -67,11 +64,12 @@ function S1Body() {
   return (
     <>
       {el}
-      <Plot series={[{ x: t.map((v) => v * 1000), y: wave }]} hlines={[{ y: 1, dash: "2 3" }, { y: -1, dash: "2 3" }]} ylim={[-1.1, 1.1]} xlabel="Time (ms)" ylabel="Height (max = 1)" height={240} legend={false} />
+      <Plot series={[{ x: t.map((v) => v * 1000), y: wave }]} hlines={[{ y: 1, dash: "2 3" }, { y: -1, dash: "2 3" }]} ylim={[-1.1, 1.1]} xlabel="Time (ms)" ylabel="Height (max = 1)" height={240} legend={false}
+        desc={T(`Plot of "Height (max = 1)" against "Time (ms)". Blue solid line: the wave, amplitude ${a.toFixed(2)}. Orange dotted lines: the maximum (1.0).`, `Plot: "Height (max = 1)" aur "Time (ms)". Neeli solid line: wave, amplitude ${a.toFixed(2)}. Narangi dotted lines: maximum (1.0).`)} />
       <Formula text={`amplitude = ${a.toFixed(2)}\nRMS = amplitude / sqrt(2) = ${a.toFixed(2)} / 1.414 = ${(a / 2 ** 0.5).toFixed(3)}   (measured: ${rms.toFixed(3)})\ndBFS = 20 x log10(RMS) = 20 x log10(${rms.toFixed(3)}) = ${db.toFixed(1)} dBFS`} />
       <See
-        en={`The wave reaches height ${a.toFixed(2)}; the red dotted lines are the maximum (1.0). Its loudness is ${db.toFixed(1)} dBFS. Halve the amplitude and the number drops by about 6 dB. Quiet = more negative. (A full-size sine reads −3 dBFS, because RMS is about 0.7 of its peak.)`}
-        ur={`Wave ${a.toFixed(2)} ki unchai tak jati hai; laal dotted lines maximum (1.0) hain. Is ki loudness ${db.toFixed(1)} dBFS hai. Amplitude aadhi karein to number taqreeban 6 dB gir jata hai. Halki = zyada manfi. (Poore size ki sine −3 dBFS parhti hai, kyunki RMS uski chotii ka lagbhag 0.7 hota hai.)`}
+        en={`The wave reaches height ${a.toFixed(2)}; the orange dotted lines are the maximum (1.0). Its loudness is ${db.toFixed(1)} dBFS. Halve the amplitude and the number drops by about 6 dB. Quiet = more negative. (A full-size sine reads −3 dBFS, because RMS is about 0.7 of its peak.)`}
+        ur={`Wave ${a.toFixed(2)} ki unchai tak jati hai; narangi dotted lines maximum (1.0) hain. Is ki loudness ${db.toFixed(1)} dBFS hai. Amplitude aadhi karein to number taqreeban 6 dB gir jata hai. Halki = zyada manfi. (Poore size ki sine −3 dBFS parhti hai, kyunki RMS uski chotii ka lagbhag 0.7 hota hai.)`}
       />
     </>
   );
@@ -104,16 +102,18 @@ function S2Body() {
   const time = useMemo(() => idx(x.length).map((k) => k / rate), [x, rate]);
   return (
     <>
-      <Missing real={real} />
       <Formula text={`samples per frame = rate x 0.02 = ${rate} x 0.02 = ${flen}\nnumber of frames  = ${x.length} // ${flen} = ${n}  (the last partial frame is dropped)`} />
       {el}
-      <Plot title="Whole recording (the red bar is your frame)" series={[{ x: time, y: whole, width: 1 }]} spans={[{ x0: i * FRAME_S, x1: (i + 1) * FRAME_S, color: C.red, opacity: 0.4 }]} xlabel="Time (s)" height={200} legend={false} />
-      <Plot title={`Frame ${i} (${flen} samples)`} series={[{ kind: "linedots", x: idx(fr.length), y: fr }]} xlabel="Sample inside the frame" height={200} legend={false} />
+      <Plot title="Whole recording (the orange bar is your frame)" series={[{ x: time, y: whole, width: 1 }]} spans={[{ x0: i * FRAME_S, x1: (i + 1) * FRAME_S, color: C.orange, opacity: 0.4 }]} xlabel="Time (s)" height={200} legend={false}
+        desc={T(`Whole recording against "Time (s)": blue solid line. Orange bar: your frame, a 20 ms slice.`, `Whole recording aur "Time (s)": neeli solid line. Narangi patti: aap ka frame, 20 ms ka ek tukra.`)} />
+      <Plot title={`Frame ${i} (${flen} samples)`} series={[{ kind: "linedots", x: idx(fr.length), y: fr }]} xlabel="Sample inside the frame" height={200} legend={false}
+        desc={T(`Frame ${i} (${flen} samples) against "Sample inside the frame": blue solid line with circle markers.`, `Frame ${i} (${flen} samples) aur "Sample inside the frame": neeli solid line, circle markers ke saath.`)} />
       <Formula text={`RMS  = sqrt(mean(sample^2)) = ${rms.toFixed(5)}\ndBFS = 20 x log10(${rms.toFixed(5)}) = ${db[i].toFixed(1)} dBFS`} />
       <See
-        en={`The red bar on the top picture is a 20 ms slice. The bottom picture zooms into it. Its loudness is ${db[i].toFixed(1)} dBFS. Slide to a talking part and the wave gets bigger and the number rises towards 0; slide to a pause and it falls to about −50 or lower.`}
-        ur={`Upar ki tasveer mein laal patti 20 ms ka ek tukra hai. Neeche ki tasveer us ko bara karke dikhati hai. Us ki loudness ${db[i].toFixed(1)} dBFS hai. Slider ko bolne wale hisse par le jayein to wave barh jati hai aur number 0 ki taraf barhta hai; khamoshi par wo −50 ya us se neeche gir jata hai.`}
+        en={`The orange bar on the top picture is a 20 ms slice. The bottom picture zooms into it. Its loudness is ${db[i].toFixed(1)} dBFS. Slide to a talking part and the wave gets bigger and the number rises towards 0; slide to a pause and it falls to about −50 or lower.`}
+        ur={`Upar ki tasveer mein narangi patti 20 ms ka ek tukra hai. Neeche ki tasveer us ko bara karke dikhati hai. Us ki loudness ${db[i].toFixed(1)} dBFS hai. Slider ko bolne wale hisse par le jayein to wave barh jati hai aur number 0 ki taraf barhta hai; khamoshi par wo −50 ya us se neeche gir jata hai.`}
       />
+      <Missing real={real} />
     </>
   );
 }
@@ -141,15 +141,16 @@ function S3Body() {
   const t = idx(n).map((i) => i * FRAME_S);
   return (
     <>
-      <Missing real={real} />
       {el}
-      <Plot series={[{ x: t, y: db, width: 1 }]} hlines={[{ y: th, label: `threshold ${th} dBFS` }]} spans={speechSpans(speech)} xlabel="Time (s)" ylabel="dBFS" height={260} />
+      <Plot series={[{ x: t, y: db, width: 1 }]} hlines={[{ y: th, label: `threshold ${th} dBFS` }]} spans={speechSpans(speech)} xlabel="Time (s)" ylabel="dBFS" height={260}
+        desc={T(`Plot of "dBFS" against "Time (s)". Blue solid line: loudness of each 20 ms frame. Orange dashed line: threshold ${th} dBFS. Grey shaded area: where the line is above the threshold ('speech').`, `Plot: "dBFS" aur "Time (s)". Neeli solid line: har 20 ms frame ki loudness. Narangi dashed line: threshold ${th} dBFS. Grey shaded hissa: jahan line threshold se upar hai ('speech').`)} />
       <Formula text={`speech frames = ${count} of ${n}  ->  ${count} x 0.02 = ${sp.toFixed(2)} s of speech\nsilence time  = ${(n * FRAME_S).toFixed(2)} - ${sp.toFixed(2)} = ${(n * FRAME_S - sp).toFixed(2)} s`} />
       <See
-        en="The blue line is the loudness of each 20 ms frame. The green area is where it is above the red threshold line = 'speech'. Drag the threshold up: you lose quiet words. Drag it down: background noise turns green too. A good threshold sits in the gap between the two levels."
-        ur="Neeli line har 20 ms frame ki loudness hai. Hara hissa wo jagah hai jahan wo laal threshold line se upar hai = 'speech'. Threshold ko upar karein: halke alfaaz kho jate hain. Neeche karein: background shor bhi hara ho jata hai. Achha threshold dono levels ke darmiyan khali jagah mein hota hai."
+        en="The blue line is the loudness of each 20 ms frame. The grey area is where it is above the orange threshold line = 'speech'. Drag the threshold up: you lose quiet words. Drag it down: background noise turns grey too. A good threshold sits in the gap between the two levels."
+        ur="Neeli line har 20 ms frame ki loudness hai. Grey hissa wo jagah hai jahan wo narangi threshold line se upar hai = 'speech'. Threshold ko upar karein: halke alfaaz kho jate hain. Neeche karein: background shor bhi grey ho jata hai. Achha threshold dono levels ke darmiyan khali jagah mein hota hai."
       />
       {real && <Play x={x} rate={rate} label={T("your recording", "aap ki recording")} />}
+      <Missing real={real} />
     </>
   );
 }
@@ -187,21 +188,22 @@ function S4Body() {
   return (
     <>
       {el}
-      <Plot series={[{ kind: "linedots", x: idx(80).map((i) => (i / rate) * 1000), y: Array.from(y.slice(0, 80)) }]} hlines={[{ y: 32767, dash: "2 3" }, { y: -32768, dash: "2 3" }]} ylim={[-36000, 36000]} xlabel="Time (ms)" ylabel="Sample value" height={240} legend={false} />
+      <Plot series={[{ kind: "linedots", x: idx(80).map((i) => (i / rate) * 1000), y: Array.from(y.slice(0, 80)) }]} hlines={[{ y: 32767, dash: "2 3" }, { y: -32768, dash: "2 3" }]} ylim={[-36000, 36000]} xlabel="Time (ms)" ylabel="Sample value" height={240} legend={false}
+        desc={T(`Plot of "Sample value" against "Time (ms)". Blue solid line with circle markers: the wave. Orange dotted lines: the limits of the 16-bit ruler (32767 and -32768).`, `Plot: "Sample value" aur "Time (ms)". Neeli solid line, circle markers ke saath: wave. Narangi dotted lines: 16-bit ruler ki hadden (32767 aur -32768).`)} />
       <Formula text={`peak wanted = ${gain.toFixed(1)} x 0.5 = ${(gain * 0.5).toFixed(2)} of full scale\nclipped samples = ${clipped} of ${y.length} = ${((100 * clipped) / y.length).toFixed(1)} %`} />
       {clipped > 0 ? (
-        <See en="The red dotted lines are the limits of the 16-bit ruler. The wave wanted to go higher, but it is cut flat on top and bottom. That flat part is distortion; you hear a harsh buzz." ur="Laal dotted lines 16-bit ruler ki hadden hain. Wave aur upar jana chahti thi, lekin upar neeche se sapaat kat gayi. Wo sapaat hissa bigar (distortion) hai; aap ko kharkharahat sunayi deti hai." />
+        <See en="The orange dotted lines are the limits of the 16-bit ruler. The wave wanted to go higher, but it is cut flat on top and bottom. That flat part is distortion; you hear a harsh buzz." ur="Narangi dotted lines 16-bit ruler ki hadden hain. Wave aur upar jana chahti thi, lekin upar neeche se sapaat kat gayi. Wo sapaat hissa bigar (distortion) hai; aap ko kharkharahat sunayi deti hai." />
       ) : (
-        <See en="The wave stays inside the red limits, so nothing is cut. Raise the gain above 2.0 to see clipping begin." ur="Wave laal hadon ke andar rehti hai, is liye kuch nahi katta. Clipping dekhne ke liye gain 2.0 se upar karein." />
+        <See en="The wave stays inside the orange limits, so nothing is cut. Raise the gain above 2.0 to see clipping begin." ur="Wave narangi hadon ke andar rehti hai, is liye kuch nahi katta. Clipping dekhne ke liye gain 2.0 se upar karein." />
       )}
       <Play x={y} rate={rate} label={T("test tone with this gain", "is gain ke saath test tone")} />
       <h5>{T("Your recording", "Aap ki recording")}</h5>
-      <Missing real={rec.real} />
       <Formula text={`clipped samples in ${rec.real ? "your recording" : "the generated sound"} = ${c} of ${rec.x.length} = ${((100 * c) / rec.x.length).toFixed(3)} %`} />
       <See
         en={(c === 0 ? "No sample touches the limits, so the recording is clean. " : `${c} samples touch the limits. Move the microphone away or speak softer. `) + "Aim to have 0 clipped samples."}
         ur={(c === 0 ? "Koi sample hadd ko nahi chhoota, is liye recording saaf hai. " : `${c} samples hadd ko chhoote hain. Microphone door karein ya halka bolen. `) + "Koshish karein ke clipped samples 0 hon."}
       />
+      <Missing real={rec.real} />
     </>
   );
 }
@@ -233,14 +235,15 @@ function S5Body() {
   for (const v of db) if (v > peak) peak = v;
   return (
     <>
-      <Missing real={real} />
       {el}
-      <Plot series={[{ x: t, y: db, width: 1 }]} hlines={[{ y: floor, color: C.gray, dash: "2 3", label: `noise floor ${floor.toFixed(1)}` }, { y: th, label: `threshold ${th.toFixed(1)}` }]} spans={speechSpans(speech)} xlabel="Time (s)" ylabel="dBFS" height={260} />
+      <Plot series={[{ x: t, y: db, width: 1 }]} hlines={[{ y: floor, color: C.gray, dash: "2 3", label: `noise floor ${floor.toFixed(1)}` }, { y: th, label: `threshold ${th.toFixed(1)}` }]} spans={speechSpans(speech)} xlabel="Time (s)" ylabel="dBFS" height={260}
+        desc={T(`Plot of "dBFS" against "Time (s)". Blue solid line: loudness of each 20 ms frame. Grey dotted line: noise floor ${floor.toFixed(1)}. Orange dashed line: threshold ${th.toFixed(1)}. Grey shaded area: frames above the threshold ('speech').`, `Plot: "dBFS" aur "Time (s)". Neeli solid line: har 20 ms frame ki loudness. Grey dotted line: noise floor ${floor.toFixed(1)}. Narangi dashed line: threshold ${th.toFixed(1)}. Grey shaded hissa: threshold se upar ke frames ('speech').`)} />
       <Formula text={`noise floor = 10th percentile of all frame levels = ${floor.toFixed(1)} dBFS\nthreshold = floor + margin = ${floor.toFixed(1)} + ${margin} = ${th.toFixed(1)} dBFS\nspeech = ${(speech.filter(Boolean).length * FRAME_S).toFixed(2)} s,  peak frame = ${peak.toFixed(1)} dBFS`} />
       <See
-        en={`The grey dotted line is the noise floor (${floor.toFixed(1)} dBFS): the hiss of the room. The red line sits ${margin} dB above it. Frames above the red line are speech. If the room gets noisier, the floor rises and the threshold follows it automatically.`}
-        ur={`Grey dotted line noise floor (${floor.toFixed(1)} dBFS) hai: kamre ki sansanahat. Laal line us se ${margin} dB upar hai. Laal line se upar ke frames speech hain. Kamra zyada shor wala ho to floor upar jata hai aur threshold khud us ke saath upar chala jata hai.`}
+        en={`The grey dotted line is the noise floor (${floor.toFixed(1)} dBFS): the hiss of the room. The orange line sits ${margin} dB above it. Frames above the orange line are speech. If the room gets noisier, the floor rises and the threshold follows it automatically.`}
+        ur={`Grey dotted line noise floor (${floor.toFixed(1)} dBFS) hai: kamre ki sansanahat. Narangi line us se ${margin} dB upar hai. Narangi line se upar ke frames speech hain. Kamra zyada shor wala ho to floor upar jata hai aur threshold khud us ke saath upar chala jata hai.`}
       />
+      <Missing real={real} />
     </>
   );
 }

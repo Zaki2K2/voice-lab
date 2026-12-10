@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { LABS, pressDoIts, setTheme } from "./helpers";
+import { LABS, settle, setTheme } from "./helpers";
 
 const WIDTHS = [1920, 1440, 1280, 1024, 768, 390];
 const H = (w: number) => (w >= 1280 ? 1000 : w >= 768 ? 1000 : 844);
@@ -14,7 +14,7 @@ for (const theme of ["light", "dark"] as const) {
           await page.goto("/" + lab);
           await page.waitForTimeout(600);
           await page.screenshot({ path: `docs/screenshots/layout-fix/${lab}-${w}-${theme}-step1.png` });
-          await pressDoIts(page);
+          await settle(page);
           await page.waitForTimeout(400);
           await page.screenshot({ path: `docs/screenshots/layout-fix/${lab}-${w}-${theme}-doit.png` });
           // no sideways scroll, footer fully visible and inside the viewport
@@ -22,7 +22,7 @@ for (const theme of ["light", "dark"] as const) {
           expect(over).toBeLessThanOrEqual(1);
           const box = await page.locator(".footer").boundingBox();
           expect(box!.y + box!.height).toBeLessThanOrEqual(H(w) + 1);
-          const back = await page.getByRole("button", { name: /Back|Peechay/ }).boundingBox();
+          const back = await page.locator(".footer").getByRole("button", { name: /Back|Peechay/ }).boundingBox();
           expect(back!.x).toBeGreaterThanOrEqual(0);
         });
       }

@@ -12,7 +12,8 @@ const langs = opt("langs", "en,ur").split(",");
 const themes = opt("themes", "light").split(",");
 const steps = opt("steps", "first");
 const BASE = opt("base", "http://localhost:3100");
-const PAGES = opt("pages", "/,/setup,/glossary,/lessons,/numbers,/formulas,/review,/a01,/a02,/a03,/a04,/a05,/a06").split(",");
+// page names work with or without a leading slash ("a02,home" also works under Git Bash, which rewrites "/a02" into a Windows path)
+const PAGES = opt("pages", "/,/setup,/glossary,/lessons,/numbers,/formulas,/review,/a01,/a02,/a03,/a04,/a05,/a06").split(",").map((p) => (p === "home" || p === "" ? "/" : p.startsWith("/") ? p : "/" + p));
 mkdirSync(out, { recursive: true });
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });
@@ -25,15 +26,16 @@ for (const width of widths) for (const lang of langs) for (const theme of themes
     const name = p === "/" ? "home" : p.slice(1).replace(/\//g, "_");
     await page.goto(BASE + p); await page.waitForTimeout(700);
     const shot = async (suffix) => { await page.screenshot({ path: `${out}/${name}${suffix}-${width}-${lang}-${theme}.jpg`, type: "jpeg", quality: 72 }); n++; };
-    await shot("");
-    if (/^\/a0\d$/.test(p)) {
-      const doit = async () => { for (let k = 0; k < 4; k++) { const b = page.locator("main [data-doit]").first(); if (!(await b.count())) break; await b.click(); await page.waitForTimeout(450); } };
-      await doit(); await page.evaluate(() => window.scrollTo(0, 0)); await shot("-s1-active");
+    const isLab = /^\/a0\d$/.test(p);
+    if (isLab) await page.waitForTimeout(450); else await shot("");
+    if (isLab) {
+      const doit = async () => { await page.waitForTimeout(450); };
+      await page.evaluate(() => window.scrollTo(0, 0)); await shot("-s1");
       if (steps === "all") {
         for (let i = 2; i <= 12; i++) {
           const nx = page.locator("main [data-next]").first();
           if (!(await nx.count()) || (await nx.isDisabled())) break;
-          await nx.click(); await page.waitForTimeout(400); await doit(); await shot(`-s${i}`);
+          await nx.click(); await page.waitForTimeout(400); await doit(); await page.evaluate(() => window.scrollTo(0, 0)); await shot(`-s${i}`);
         }
       }
     }

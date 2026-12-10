@@ -193,39 +193,34 @@ export function Play({ x, rate, label }: { x: Int16Array; rate: number; label: s
   );
 }
 
-/* ---------------------------------------------------------------- Do it */
-/** The 'Do it' button. It stays pressed so the controls below keep working. Shows a short loading state and catches errors. */
-export function DoIt({ k, label, children }: { k: string; label?: string; children: ReactNode }) {
-  const T = useT();
-  const [done, setDone] = useSticky("done_" + k, false);
-  const [running, setRunning] = useState(false);
-  const attempt = 0;
-  const press = () => {
-    setRunning(true);
-    setTimeout(() => { setDone(true); setRunning(false); }, 220);
-  };
+/* ---------------------------------------------------------------- interactive part of a step */
+/** The interactive part of a step (controls, results, plots). It is shown at once with the defaults; `k` is kept so the lab files need no change. Errors inside are caught. */
+export function DoIt({ children }: { k: string; label?: string; children: ReactNode }) {
   return (
     <div className="doit-panel">
-      <Part icon="play" title={T("Do it", "Karke dekhein")}>
-        {!done && !running && (
-          <>
-            <button type="button" data-doit className="btn primary" onClick={press}>
-              {label ?? T("Do it", "Karo")}
-            </button>
-            <div className="preview" aria-hidden="true">
-              <Skeleton h={12} w="60%" /><Skeleton h={120} /><Skeleton h={12} w="40%" />
-            </div>
-            <p className="caption">{T("The result, controls and charts appear here after you press the button.", "Button dabane ke baad nateeja, controls aur charts yahan nazar aayenge.")}</p>
-          </>
-        )}
-      </Part>
-      {running && (
-        <div className="running" role="status" aria-live="polite">
-          <span className="caption">{T("Running…", "Chal raha hai…")}</span>
-          <Skeleton h={14} w="70%" /><Skeleton h={140} />
-        </div>
-      )}
-      {done && !running && <div className="stepin" key={attempt}><Boundary resetKey={attempt}>{children}</Boundary></div>}
+      <Boundary resetKey={0}>{children}</Boundary>
+    </div>
+  );
+}
+
+/** For genuinely slow work only: a button that runs `work`, shows a running state, the time it took, and a re-run button. Not used by the fast DSP steps. */
+export function SlowAction({ label, work, children }: { label: string; work: () => void | Promise<void>; children?: ReactNode }) {
+  const T = useT();
+  const [running, setRunning] = useState(false);
+  const [ms, setMs] = useState<number | null>(null);
+  const run = async () => {
+    setRunning(true);
+    const t0 = performance.now();
+    try { await work(); } finally { setMs(Math.round(performance.now() - t0)); setRunning(false); }
+  };
+  return (
+    <div className="slow-action">
+      <button type="button" data-doit className="btn primary" aria-disabled={running || undefined} onClick={() => { if (!running) void run(); }}>
+        {running ? T("Running…", "Chal raha hai…") : ms === null ? label : T("Run again", "Dobara chalayein")}
+      </button>
+      {running && <div className="running" role="status" aria-live="polite"><Skeleton h={14} w="70%" /></div>}
+      {ms !== null && !running && <span className="caption" role="status">{T("Done in", "Mukammal, waqt")} {ms} ms</span>}
+      {ms !== null && !running && children}
     </div>
   );
 }
@@ -296,17 +291,25 @@ export function useVoice(which: "test16k" | "voice8k") {
   return rec[which];
 }
 
+/** Compact one-line notice (text + 'go to the recording page' link inline). Place it AFTER the activity of a step. */
+export function MissingNote({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <div className="notice" role="note" data-missing-note>
+      <Icon name="warn" />
+      <span className="notice-text">{children}</span>
+      <GoToSetup id={id} />
+    </div>
+  );
+}
+
 export function MissingRecording({ name, needed = false }: { name: string; needed?: boolean }) {
   const T = useT();
   return (
-    <>
-      <Warn>
-        {T(
-          `I cannot find ${name}. Please record your voice first. ` + (needed ? "" : "Until then this step uses a generated sound, so you can still learn."),
-          `Mujhe ${name} nahi mili. Pehle apni awaaz record karein. ` + (needed ? "" : "Tab tak ye step banayi hui awaaz use karta hai, taake aap seekh sakein."),
-        )}
-      </Warn>
-      <GoToSetup id={name} />
-    </>
+    <MissingNote id={name}>
+      {T(
+        `I cannot find ${name}. Please record your voice first. ` + (needed ? "" : "Until then this step uses a generated sound, so you can still learn."),
+        `Mujhe ${name} nahi mili. Pehle apni awaaz record karein. ` + (needed ? "" : "Tab tak ye step banayi hui awaaz use karta hai, taake aap seekh sakein."),
+      )}
+    </MissingNote>
   );
 }

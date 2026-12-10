@@ -11,14 +11,9 @@ export function watchErrors(page: Page) {
   return errors;
 }
 
-/** Presses every "Do it" button on the current step. */
-export async function pressDoIts(page: Page) {
-  for (let k = 0; k < 6; k++) {
-    const b = page.locator("main [data-doit], main button.btn.primary:not([data-check]):not([data-nextq]):not([data-next]):not([disabled])").first();
-    if ((await b.count()) === 0) break;
-    await b.click();
-    await page.waitForTimeout(400);
-  }
+/** Results show at once (no "Do it" button any more): just let the step render. */
+export async function settle(page: Page) {
+  await page.waitForTimeout(400);
 }
 
 export async function setTheme(page: Page, theme: "light" | "dark") {

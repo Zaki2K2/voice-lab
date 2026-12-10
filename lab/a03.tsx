@@ -1,7 +1,7 @@
 "use client";
 import { useMemo } from "react";
 import { Lesson, type QuizItem, type Step } from "@/components/Lesson";
-import { Plot } from "@/components/Plot";
+import { C, Plot } from "@/components/Plot";
 import { Cols, DoIt, Formula, Good, Head, Metric, See, Table, Term, Warn, useOptionSlider, useSlider } from "@/components/ui";
 import { sine, toInt16, wavBytes, wavChunks } from "@/lib/audio";
 import { useRecording, useSticky, useT, type L } from "@/lib/state";
@@ -42,7 +42,8 @@ function S1Body() {
       <FileNote name={d.name} demo={d.demo} />
       {startEl}
       <Table head={[T("sample number", "sample number"), T("value", "value")]} rows={part.map((v, i) => [nums[i], v])} />
-      <Plot series={[{ kind: "stem", x: nums, y: part }]} hlines={[{ y: 0, color: "#999", dash: "" }]} xlabel="Sample number" ylabel="Value" height={240} legend={false} />
+      <Plot series={[{ kind: "stem", x: nums, y: part }]} hlines={[{ y: 0, color: C.gray, dash: "" }]} xlabel="Sample number" ylabel="Value" height={240} legend={false}
+        desc={T(`Plot of "Value" against "Sample number": stems with circle markers, one per number in the table, from ${mn} to ${mx}.`, `Plot: "Value" aur "Sample number": circle markers wali khari lakeerein, table ke har number ke liye, ${mn} se ${mx} tak.`)} />
       <See
         en={`Each number is the height of the sound wave at one moment. Here they go from ${mn} to ${mx}. Positive = air pushed forward, negative = air pulled back, 0 = rest. Move the slider to a loud part and the numbers get big.`}
         ur={`Har number ek lamhe par awaaz ki wave ki unchai hai. Yahan ye ${mn} se ${mx} tak jaate hain. Positive = hawa aage dhakeli, negative = hawa peechay khichi, 0 = aaram. Slider ko tez awaaz par le jayein to numbers bare ho jate hain.`}

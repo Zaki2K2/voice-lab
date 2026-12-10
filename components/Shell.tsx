@@ -64,6 +64,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const [help, setHelp] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [search, setSearch] = useState(false);
+  useEffect(() => { document.documentElement.lang = lang === "ur" ? "ur-Latn" : "en"; }, [lang]);
   const { vals } = useStore();
   const [now, setNow] = useState(0);
   useEffect(() => setNow(Date.now()), [vals]);

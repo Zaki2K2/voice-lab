@@ -27,3 +27,69 @@ tests/          Playwright (*.spec.ts) and unit tests (tests/unit, vitest)
 
 ## Existing labs
 `/a01`…`/a06` keep their own step player and content. Each course lesson links to its lab via `interactiveRoute`; A05 also embeds the `dbfs-meter` widget (`widget: "dbfs-meter"`).
+
+## Target structure (beginner-ui)
+Built over phases 2-5 (see docs/loop-log.md). Items marked (now) already exist.
+
+### Routes (one file per page, real URLs)
+| Route | Page | Notes |
+|---|---|---|
+| `/` | Learn: roadmap cards, Continue, "Study tools" row | links to `/lessons`, `/numbers`, `/formulas`, `/review` (companion pages stay at their URLs and in Ctrl+K; no extra sidebar items; decisions.md 19) |
+| `/a01`...`/a06` | labs | unchanged URLs; each page only renders `lab/aNN.tsx` |
+| `/my-voice` | recording wizard (Record/upload -> Listen back -> Done) | `/setup` becomes a redirect to `/my-voice` (`redirects()` in next.config, permanent) so old links and tests keep working |
+| `/glossary` | searchable glossary | (now) |
+| `/developers` | "For developers", collapsed entry at the bottom of the sidebar | the Streamlit script table and "Run all real lab scripts" have no Next.js equivalent (no API routes, no script runner); the page holds only what exists (repo/run commands from README, content-check/test commands). No invented tools. |
+| `/lessons`, `/lessons/[id]`, `/numbers`, `/formulas`, `/review`, `/stage-check/[stage]` | course companion | (now) |
+
+Sidebar = Learn / My voice / Glossary, then "For developers". Language toggle on top, theme next to it.
+
+### Splitting `components/ui.tsx` (312 lines, 5 responsibilities)
+```
+components/lab-ui/            lesson building blocks used by lab/aNN.tsx (barrel: index.ts)
+  text.tsx        Rich (glossary popovers), See, Term/WordHelp item, Warn/Good/Bad, H4
+  formula.tsx     Formula (flash on change), FormulaExpander
+  layout.tsx      Cols, Table (stacked cards on mobile), Metric
+  controls.tsx    SliderView, SliderOpt, useSlider, useOptionSlider, RunButton (slow work only)
+  Play.tsx        audio player (wavBytes -> blob URL)
+  voice.tsx       useVoice, MissingRecording, link to /my-voice
+components/lesson/            from Lesson.tsx (251 lines)
+  LessonPlayer.tsx  step state, keyboard arrows, progress recording
+  Stepper.tsx       numbered dots (buttons), "Step x of N"
+  StepNav.tsx       Back/Next (top: data-back-top/data-next-top; bottom: data-back/data-next)
+  StepFrame.tsx     Goal, activity slot, "Why does this matter?", "Word help"
+  FinishPage.tsx    Remember -> Quiz -> Done -> Next lesson
+  Quiz.tsx, LabTaskCard.tsx
+```
+`DoIt` is deleted in phase 1 (nothing imports it afterwards). `components/ds.tsx` and `Plot.tsx` stay; `Plot` gets palette tokens and the description line.
+
+### Splitting `lib/state.tsx` (171 lines)
+```
+lib/store/storage.ts      safeStorage (never throws)
+lib/store/StoreProvider.tsx   Providers: lang, theme, vals, toasts
+lib/store/hooks.ts        useStore, useSticky, useLang
+lib/progress.ts           PURE: LabProgress type, labState(vals, lab), courseFraction, continueTarget; no React
+lib/course.ts             COURSE derived from content/labs/* (steps = content steps + 1); no hand-kept counts
+lib/i18n.ts               useT (kept for the transition), useUi(key, vars), resolve Txt/Dyn (lib/content.ts)
+lib/recording.tsx         in-memory Rec context (never persisted), separate provider so slider writes do not re-render players
+lib/audio.ts, lib/util.ts unchanged (DSP identical)
+features/my-voice/        wizard UI + conversion calls (convertToSamples stays in lib/audio.ts)
+```
+Script-runner equivalent: none in the Next app; `/developers` is static (see Routes).
+
+### Progress store versioning (`lib/migrate.ts`)
+localStorage `voice-lab-progress` is one JSON object with `__v`. Current `STORE_VERSION = 2` (v1 had no marker, same shape).
+- **v3** (phase 3, with step merging; also covers Reset/Continue):
+  - `<LAB>_step` and `prog_<LAB>.visited` remapped with the old->new index tables in docs/step-mapping.md; `prog_<LAB>.total` rewritten to the new step count.
+  - `done_*` (old "Do it" flags) deleted.
+  - Kept as is: `v_*` slider values, `quizv2_<LAB>`, `p4_/notes_/sc_/questions_/review_cards`.
+  - New keys: `prog_<LAB>.completed: boolean` (Done button pressed), `last_lab` (id of last opened lab, for Continue).
+- `migrate()` runs v1 -> v2 -> v3 in order, never throws, leaves objects with `__v` greater than the current version untouched, and has unit tests with fixture objects for v1, v2 and a corrupt value. "Reset progress" (with confirmation) clears the key; `voice-lab-lang` and `voice-lab-theme` are separate keys and survive it.
+
+### Lint boundary rules to add (eslint.config.mjs)
+1. `content/labs/**`: imports nothing except `./types` (type imports). Patterns: forbid `**` except `./types`; plus the existing `content/**` rule (no `@/*`, `react`, `next/*`).
+2. `content/ui.ts`: same rule.
+3. `lib/progress.ts`, `lib/course.ts`, `lib/content.ts`, `lib/migrate.ts`: no `react`, `next/*`, `@/components/*`, `@/app/*` (pure, unit-testable).
+4. `components/lab-ui/**` and `components/lesson/**` may not import `@/app/*` or `@/features/*`.
+5. `lab/*.tsx` may import `@/content/labs/*` and `@/components/lab-ui`, not each other. After phase 4, a grep check forbids `T("` / `T(["` string literals in `lab/`.
+6. `npm run lint` script gets `content` and `features` (already) and `scripts`-free scope unchanged.
+Unit tests (vitest): content shape (docs/content-format.md rule 6), migrate fixtures, progress selectors.
