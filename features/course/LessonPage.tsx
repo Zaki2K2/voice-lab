@@ -11,6 +11,7 @@ import { useReview } from "@/features/review/useReview";
 import { useT } from "@/lib/state";
 import { useLessonData } from "./data";
 import { Chip, Empty, SourceBadge, StateBar, download, useStateLabels } from "./parts";
+import { Overview } from "./Overview";
 import { Tex } from "./Tex";
 
 const DbfsMeter = dynamic(() => import("./DbfsMeter").then((m) => m.DbfsMeter), { loading: () => <p className="caption">…</p> });
@@ -75,7 +76,7 @@ function Inner({ lesson }: { lesson: Lesson }) {
   const exportNotes = (kind: "json" | "md") => {
     const rows = lesson.chapters.map((c, i) => ({ time: c.time, title: c.title, myNotes: d.notes[i] ?? c.myNotes ?? "" }));
     if (kind === "json") download(`${lesson.id}-notes.json`, JSON.stringify(rows, null, 2));
-    else download(`${lesson.id}-notes.md`, `# ${lesson.id} ${lesson.title}\n\n` + rows.map((r) => `## ${r.time} ${r.title}\n\n${r.myNotes}\n`).join("\n"), "text/markdown");
+    else download(`${lesson.id}-notes.md`, `# ${lesson.id} ${lesson.title}\n\n` + rows.map((r) => `## ${r.time ? r.time + " " : ""}${r.title}\n\n${r.myNotes}\n`).join("\n"), "text/markdown");
   };
 
   return (
@@ -115,17 +116,15 @@ function Inner({ lesson }: { lesson: Lesson }) {
         {lesson.keyNumbers.length > 0 && <div aria-label={T("Key numbers", "Ahem numbers")}>{lesson.keyNumbers.map((k) => <Chip key={k.value}>{k.value} <small>{k.meaning}</small></Chip>)}</div>}
       </Section>
 
-      <Section id="map" title={T("System map", "System ka naqsha")} icon="list">
-        {(LESSON_BY_ID.get("A01")?.hops?.length ?? 0) > 0 ? (
-          <ol className="flow">{LESSON_BY_ID.get("A01")!.hops!.map((h) => <li key={h}>{h}</li>)}</ol>
-        ) : <p className="caption">TODO(content): {T("enter the ten hops and seven formats of the A01 system map in content/lessons/A01.ts — this strip will highlight this lesson's hop.", "A01 ke system map ke das hops aur saat formats content/lessons/A01.ts mein likhein.")}</p>}
+      <Section id="map" title={T("Architecture overview", "Architecture ka jaiza")} icon="list">
+        <Overview lesson={lesson} />
       </Section>
 
       <Section id="chapters" title={T("Chapter notes", "Chapter notes")} icon="list">
         {lesson.chapters.length === 0 && <Empty what="chapters" />}
         {lesson.chapters.map((c, i) => (
           <div className="card chapter" key={i}>
-            <span className="mono"><b>{c.time}</b></span>
+            {c.time ? <span className="mono"><b>{c.time}</b></span> : <span className="mono"><b>{i + 1}</b></span>}
             <div>
               <h3 style={{ marginTop: 0 }}>{c.title}</h3>
               <label className="caption" htmlFor={`n-${i}`}>{T("My notes", "Mere notes")}</label>
