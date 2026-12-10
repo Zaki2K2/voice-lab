@@ -2,7 +2,9 @@ import { expect, test } from "@playwright/test";
 
 test("audio plays on first visit, after changing samples, and after returning", async ({ page }) => {
   await page.goto("/a02");
-  await page.locator("main .dots button").nth(3).click();
+  for (let step = 0; step < 3; step++) {
+    await page.locator("main [data-next]").click();
+  }
   const player = page.locator("main .player").first();
   const audio = player.locator("audio");
   const play = async () => {
