@@ -158,9 +158,21 @@ const mmss = (s: number) => (isFinite(s) ? s.toFixed(2) : "0.00");
 /** Audio player: play/pause, scrubber, time. The caption keeps the rate, length and sample count. */
 export function Play({ x, rate, label }: { x: Int16Array; rate: number; label: string }) {
   const T = useT();
-  const url = useMemo(() => URL.createObjectURL(new Blob([wavBytes(x, rate) as BlobPart], { type: "audio/wav" })), [x, rate]);
-  useEffect(() => () => URL.revokeObjectURL(url), [url]);
   const el = useRef<HTMLAudioElement>(null);
+  useEffect(() => {
+    const audio = el.current;
+    if (!audio) return;
+    // Create a fresh URL on every setup, including Strict Mode's effect replay.
+    const url = URL.createObjectURL(new Blob([wavBytes(x, rate) as BlobPart], { type: "audio/wav" }));
+    audio.src = url;
+    audio.load();
+    return () => {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      URL.revokeObjectURL(url);
+    };
+  }, [x, rate]);
   const [playing, setPlaying] = useState(false);
   const [t, setT] = useState(0);
   const dur = x.length / rate;
@@ -176,7 +188,8 @@ export function Play({ x, rate, label }: { x: Int16Array; rate: number; label: s
         🔊 {label} — {Math.round(rate)} Hz, {(x.length / rate).toFixed(2)} s, {x.length} samples
       </div>
       <audio
-        ref={el} src={url} preload="metadata"
+        ref={el} preload="metadata"
+        onEmptied={() => { setPlaying(false); setT(0); }}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => { setPlaying(false); setT(0); }}
         onTimeUpdate={(e) => setT(e.currentTarget.currentTime)}
       />
