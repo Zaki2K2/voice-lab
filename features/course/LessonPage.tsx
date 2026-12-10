@@ -11,6 +11,7 @@ import { useReview } from "@/features/review/useReview";
 import { useT } from "@/lib/state";
 import { useLessonData } from "./data";
 import { Chip, Empty, SourceBadge, StateBar, download, useStateLabels } from "./parts";
+import { Overview } from "./Overview";
 import { Tex } from "./Tex";
 
 const DbfsMeter = dynamic(() => import("./DbfsMeter").then((m) => m.DbfsMeter), { loading: () => <p className="caption">…</p> });
@@ -115,10 +116,8 @@ function Inner({ lesson }: { lesson: Lesson }) {
         {lesson.keyNumbers.length > 0 && <div aria-label={T("Key numbers", "Ahem numbers")}>{lesson.keyNumbers.map((k) => <Chip key={k.value}>{k.value} <small>{k.meaning}</small></Chip>)}</div>}
       </Section>
 
-      <Section id="map" title={T("System map", "System ka naqsha")} icon="list">
-        {(LESSON_BY_ID.get("A01")?.hops?.length ?? 0) > 0 ? (
-          <ol className="flow">{LESSON_BY_ID.get("A01")!.hops!.map((h) => <li key={h}>{h}</li>)}</ol>
-        ) : <p className="caption">TODO(content): {T("enter the ten hops and seven formats of the A01 system map in content/lessons/A01.ts — this strip will highlight this lesson's hop.", "A01 ke system map ke das hops aur saat formats content/lessons/A01.ts mein likhein.")}</p>}
+      <Section id="map" title={T("Architecture overview", "Architecture ka jaiza")} icon="list">
+        <Overview lesson={lesson} />
       </Section>
 
       <Section id="chapters" title={T("Chapter notes", "Chapter notes")} icon="list">
