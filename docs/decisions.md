@@ -17,3 +17,12 @@
 13. The A05 widget is a new small dBFS meter (dBFS = 20·log10(RMS/full scale), sine RMS = peak/√2), with bands parsed from the lesson's key numbers. Existing labs stay at `/a01`–`/a06`, linked by `interactiveRoute`.
 14. New UI labels have English + Roman Urdu text that I drafted; they should be reviewed by the owner.
 15. Not done: A/B toggle players for comparisons inside the existing labs and the A01 system-map strip highlight (needs the A01 hops/formats, not entered).
+
+## beginner-ui (PRD: docs/IMPROVEMENT_PROMPT.md)
+16. **Which app**: the **Next.js app** is current (CLAUDE.md, ARCHITECTURE.md, Vercel deploy, all recent commits). The Streamlit app (`app.py`, `lessons/`) is legacy and is not touched. Streamlit-specific findings map to Next.js: `st.navigation` -> App Router routes; `common.py` -> split of `components/ui.tsx` + `lib/` + feature folders; inline `("en","ur")` tuples -> content files in `content/labs/`; `v_`/`w_` slider keys -> `useSticky("v_<key>")` (documented in CLAUDE.md).
+17. **Branch**: `beginner-ui` from `setup/voice-lab` (8490a78). One commit per phase, no force-push.
+18. **PRD overrides CLAUDE.md where they conflict**: CLAUDE.md forbids changing "the order of lessons and steps" and moving content; the PRD (newer, explicit) requires step merging, moving text into collapsed sections and into content files. Words, numbers, formulas, quiz Q&A, glossary and translations stay identical; CLAUDE.md is updated at the end of phase 4.
+19. **Two content systems**: the interactive labs `/a01`-`/a06` (the lessons the PRD talks about) and the course companion (`/lessons`, `/numbers`, `/formulas`, `/review`, `/stage-check`). Navigation becomes Learn / My voice / Glossary + "For developers". The companion pages stay reachable and keep working: they appear as a "Study tools" row inside Learn and in the Ctrl+K search, not as extra sidebar items.
+20. **Baselines**: `docs/screenshots/00-baseline/` (JPEG, 1440 + 390 px, EN + UR, light; 1440 dark) from `scripts/shots.mjs`; `docs/content-baseline.json` re-crawled from the current build (the older file is kept as `content-baseline.v1-pre-ui-upgrade.json`). Content check from phase 3 on is **lesson-level** (every baseline line must appear somewhere in the lesson, with collapsed sections expanded) because steps are merged and text moves.
+21. **Screenshots are JPEG** (quality 72) to keep the repo small.
+22. **Subagents**: project agents live in `.claude/agents/`. Reviewers never edit code; builders never review their own phase.
