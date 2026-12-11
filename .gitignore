@@ -35,6 +35,8 @@ captures/
 
 # Next.js
 node_modules/
+public/vendor/
+labs/**/.runs/
 .next/
 next-env.d.ts
 *.tsbuildinfo
@@ -47,3 +49,14 @@ docs/screenshots/phase1/iter1/*
 !docs/screenshots/phase1/iter1/a0[1-6]-1440-en-light.jpg
 !docs/screenshots/phase1/iter1/a0[1-6]-s2-1440-en-light.jpg
 !docs/screenshots/phase1/iter1/a0[1-6]-390-ur-dark.jpg
+
+# Workbook inputs and results are explicitly generated stand-ins (never recordings).
+!labs/**/*.wav
+!labs/**/*.pcap
+!labs/**/*.raw
+!labs/**/*.ogg
+!public/lab-results/**/*.wav
+!public/lab-results/**/*.pcap
+!public/lab-results/**/*.raw
+!public/lab-results/**/*.ogg
+labs/**/.runs/
