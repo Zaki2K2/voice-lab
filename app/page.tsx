@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Badge, Callout, Icon, ProgressRing } from "@/components/ds";
 import { COURSE, useCourseProgress, useLabProgress, useRecording, useT } from "@/lib/state";
+import { WorkbookHome } from "@/features/workbook/navigation";
 
 function LabCard({ c }: { c: (typeof COURSE)[number] }) {
   const T = useT();
@@ -62,6 +63,7 @@ export default function Home() {
         )}
       </Callout>
       <h2>{T("Lessons", "Sabaq")}</h2>
+      <WorkbookHome />
       <div className="grid">
         {COURSE.map((c) => <LabCard key={c.id} c={c} />)}
       </div>

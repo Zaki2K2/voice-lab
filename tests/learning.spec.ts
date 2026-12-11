@@ -55,7 +55,7 @@ test("A05: full reference lesson, notes gate 'understood', meter, review, questi
 test("empty lesson A07 shows friendly empty states", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/lessons/A07");
-  await expect(page.getByText("RTP: audio as packets").first()).toBeVisible();
+  await expect(page.locator("main").getByText("RTP: audio as packets").first()).toBeVisible();
   await expect(page.getByText("Not written yet:").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "Open in course" })).toHaveCount(0);
   expect(errors).toEqual([]);
