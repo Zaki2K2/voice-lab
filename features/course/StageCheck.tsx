@@ -31,8 +31,10 @@ export function StageCheck({ stageId }: { stageId: string }) {
   const pct = qs.length ? Math.round((correct / qs.length) * 100) : 0;
   const revisit = [...new Set(qs.filter((q, i) => answers[i] !== undefined && answers[i] !== q.answer).map((q) => q.lesson))];
   return (
-    <div>
-      <h1>{T("Stage check practice", "Stage check ki mashq")}</h1>
+    <div className="bento-page">
+      <header className="hero">
+        <h1>{T("Stage check practice", "Stage check ki mashq")}</h1>
+      </header>
       <p>{stage.title} · {T("pass mark", "pass ka nishan")} {pass}%</p>
       {qs.length === 0 && (
         <EmptyState title={T("No self-check questions yet", "Abhi koi self-check sawal nahi")}>

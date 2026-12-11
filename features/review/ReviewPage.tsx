@@ -19,9 +19,11 @@ export function ReviewPage() {
   const card = due[0];
   const isFormula = card?.id.startsWith("formula:");
   return (
-    <div>
-      <h1>{T("Review", "Review")}</h1>
-      <p>{dueCount(r.cards, now)} {T("due today", "aaj due")} · {r.cards.length} {T("cards", "cards")}</p>
+    <div className="bento-page">
+      <header className="hero">
+        <h1>{T("Review", "Review")}</h1>
+        <p>{dueCount(r.cards, now)} {T("due today", "aaj due")} · {r.cards.length} {T("cards", "cards")}</p>
+      </header>
       {card ? (
         <div className="card flashcard" role="group" aria-label={T("Flashcard", "Flashcard")}>
           <div>
@@ -41,18 +43,24 @@ export function ReviewPage() {
           <p className="caption">{T("Add formulas and key numbers from a lesson page, or glossary terms below.", "Lesson page se formule aur ahem numbers, ya neeche se glossary terms shamil karein.")}</p>
         </EmptyState>
       )}
-      <h2>{T("Add glossary terms", "Glossary terms shamil karein")}</h2>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
-        {TERMS.map(([name, en, , ex]) => (
-          <Button key={name} disabled={r.has("term:" + name)} onClick={() => r.add({ id: "term:" + name, front: name, back: `${en} (${ex})`, from: "glossary" }, T("Added to review", "Review mein shamil"))}>{name}</Button>
-        ))}
+      <div className="bento-grid bento-grid-asymmetric">
+        <section className="card">
+          <h2>{T("Add glossary terms", "Glossary terms shamil karein")}</h2>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+            {TERMS.map(([name, en, , ex]) => (
+              <Button key={name} disabled={r.has("term:" + name)} onClick={() => r.add({ id: "term:" + name, front: name, back: `${en} (${ex})`, from: "glossary" }, T("Added to review", "Review mein shamil"))}>{name}</Button>
+            ))}
+          </div>
+        </section>
+        <section className="card bento-feature">
+          <h2>{T("Backup", "Backup")}</h2>
+          <Button onClick={() => download("voice-lab-review.json", JSON.stringify(r.cards, null, 2))}>{T("Export JSON", "JSON export karein")}</Button>
+          <Button onClick={() => file.current?.click()}><Icon name="upload" /> {T("Import JSON", "JSON import karein")}</Button>
+          <input ref={file} type="file" accept="application/json" hidden aria-label={T("Import JSON", "JSON import karein")} onChange={async (e) => {
+            try { r.setCards(parseCards(await e.target.files![0].text())); toast(T("Imported", "Import ho gaya")); } catch (err) { toast((err as Error).message); }
+          }} />
+        </section>
       </div>
-      <h2>{T("Backup", "Backup")}</h2>
-      <Button onClick={() => download("voice-lab-review.json", JSON.stringify(r.cards, null, 2))}>{T("Export JSON", "JSON export karein")}</Button>
-      <Button onClick={() => file.current?.click()}><Icon name="upload" /> {T("Import JSON", "JSON import karein")}</Button>
-      <input ref={file} type="file" accept="application/json" hidden aria-label={T("Import JSON", "JSON import karein")} onChange={async (e) => {
-        try { r.setCards(parseCards(await e.target.files![0].text())); toast(T("Imported", "Import ho gaya")); } catch (err) { toast((err as Error).message); }
-      }} />
     </div>
   );
 }

@@ -18,7 +18,7 @@ const DbfsMeter = dynamic(() => import("./DbfsMeter").then((m) => m.DbfsMeter), 
 
 function Section({ id, title, icon, children }: { id: string; title: string; icon: Parameters<typeof Icon>[0]["name"]; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} style={{ marginTop: 32 }}>
+    <section className="card lesson-section" aria-labelledby={id} style={{ marginTop: 32 }}>
       <h2 id={id} style={{ display: "flex", gap: 8, alignItems: "center" }}><Icon name={icon} /> {title}</h2>
       {children}
     </section>
@@ -80,9 +80,9 @@ function Inner({ lesson }: { lesson: Lesson }) {
   };
 
   return (
-    <div>
+    <div className="bento-page">
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/lessons">{T("Course map", "Course ka naqsha")}</Link><span aria-hidden="true">/</span><span className="cur" aria-current="page">{lesson.id}</span></nav>
-      <header>
+      <header className="hero">
         <p className="caption">{stage.title}</p>
         <h1><span className="mono">{lesson.id}</span> {lesson.title}</h1>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>

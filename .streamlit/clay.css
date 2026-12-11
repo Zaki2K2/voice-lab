@@ -1,0 +1,22 @@
+.st-key-voice-lab-page {
+  --clay-rim: color-mix(in srgb, currentColor 13%, transparent);
+  --clay-shadow: 0 8px 16px -10px rgb(19 9 33 / .45),
+    inset 0 2px 5px rgb(255 255 255 / .21), inset 0 -4px 9px rgb(27 11 47 / .09);
+  padding: clamp(14px, 3vw, 36px);
+  border: 1px solid var(--clay-rim);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgb(180 126 239 / .12), rgb(255 172 154 / .07) 45%, rgb(124 196 171 / .08));
+  box-shadow: var(--clay-shadow);
+}
+
+.st-key-voice-lab-page h1 { letter-spacing: -.045em; }
+
+.st-key-voice-lab-page :is(button, details, table) {
+  box-shadow: var(--clay-shadow);
+}
+
+.st-key-voice-lab-page details { border-radius: 20px; }
+
+@media (max-width: 600px) {
+  .st-key-voice-lab-page { border-radius: 22px; }
+}
