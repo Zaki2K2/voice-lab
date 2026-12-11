@@ -1,0 +1,186 @@
+[
+  {
+    "code": "a02",
+    "filename": "sampling_lab.py",
+    "page": 5,
+    "pages": [
+      5
+    ],
+    "fixes": []
+  },
+  {
+    "code": "a03",
+    "filename": "wav_lab.py",
+    "page": 7,
+    "pages": [
+      7
+    ],
+    "fixes": []
+  },
+  {
+    "code": "a05",
+    "filename": "loudness_lab.py",
+    "page": 9,
+    "pages": [
+      9
+    ],
+    "fixes": []
+  },
+  {
+    "code": "a06",
+    "filename": "resample_lab.py",
+    "page": 11,
+    "pages": [
+      11
+    ],
+    "fixes": []
+  },
+  {
+    "code": "a07",
+    "filename": "rtp_lab.py",
+    "page": 12,
+    "pages": [
+      12
+    ],
+    "fixes": []
+  },
+  {
+    "code": "a10",
+    "filename": "sip_headers_lab.py",
+    "page": 20,
+    "pages": [
+      20,
+      21
+    ],
+    "fixes": [
+      "p. 21: rejoined wrapped continuation ':'",
+      "p. 21: rejoined wrapped continuation ' Exist\")'"
+    ]
+  },
+  {
+    "code": "sip-lesson-1",
+    "filename": "sip_retransmit_lab.py",
+    "page": 23,
+    "pages": [
+      23
+    ],
+    "fixes": []
+  },
+  {
+    "code": "a11",
+    "filename": "sip_codes_lab.py",
+    "page": 24,
+    "pages": [
+      24,
+      25
+    ],
+    "fixes": [
+      "p. 24: rejoined wrapped continuation ' 6: \"global failure\"}'",
+      "p. 24: rejoined wrapped continuation ','"
+    ]
+  },
+  {
+    "code": "a12",
+    "filename": "sdp_lab.py",
+    "page": 27,
+    "pages": [
+      27,
+      28
+    ],
+    "fixes": [
+      "p. 27: rejoined wrapped continuation 'nactive\"}'",
+      "p. 28: rejoined wrapped continuation 'ames[voice[0]]})\"'",
+      "p. 28: rejoined wrapped continuation 'ndonly\"))'"
+    ]
+  },
+  {
+    "code": "a13",
+    "filename": "analyze.py",
+    "page": 29,
+    "pages": [
+      29,
+      30
+    ],
+    "fixes": [
+      "p. 29: rejoined wrapped continuation 's voice)'",
+      "p. 29: rejoined wrapped continuation ', \"frame.time_relative\",'",
+      "p. 30: rejoined wrapped continuation 'etup-frame\"],'",
+      "p. 30: rejoined wrapped continuation 'into the stream)\")'",
+      "p. 30: rejoined wrapped continuation 'nt(prev[3])}, marker {cur[4]}\")'"
+    ]
+  },
+  {
+    "code": "a14",
+    "filename": "jitter_lab.py",
+    "page": 31,
+    "pages": [
+      31
+    ],
+    "fixes": [
+      "p. 31: rejoined wrapped continuation 'f} ms)\")'"
+    ]
+  },
+  {
+    "code": "a14",
+    "filename": "buffer_sim.py",
+    "page": 32,
+    "pages": [
+      32
+    ],
+    "fixes": [
+      "p. 32: rejoined wrapped continuation 'andom() < spikes else 0) for _ in range(N)]'",
+      "p. 32: rejoined wrapped continuation '0 arrives'",
+      "p. 32: rejoined wrapped continuation 'twork + buffer ~{sum(d) / N + buf:.0f} ms\")'"
+    ]
+  },
+  {
+    "code": "a15",
+    "filename": "ice_lab.py",
+    "page": 34,
+    "pages": [
+      34
+    ],
+    "fixes": [
+      "p. 34: rejoined wrapped continuation '.5:61000\")]'",
+      "p. 34: rejoined wrapped continuation 'checks do this)'"
+    ]
+  },
+  {
+    "code": "a16",
+    "filename": "ws_lab.py",
+    "page": 36,
+    "pages": [
+      36
+    ],
+    "fixes": [
+      "p. 36: rejoined wrapped continuation 'k)'"
+    ]
+  },
+  {
+    "code": "a16",
+    "filename": "decode.py",
+    "page": 37,
+    "pages": [
+      37
+    ],
+    "fixes": [
+      "p. 37: rejoined wrapped continuation 'yUiLx8cQFw=)\")'",
+      "p. 37: rejoined wrapped continuation 'tes'",
+      "p. 37: rejoined wrapped continuation 'os:pos + length]'",
+      "p. 37: rejoined wrapped continuation 'r}\")'"
+    ]
+  },
+  {
+    "code": "a17",
+    "filename": "a17_lab.py",
+    "page": 39,
+    "pages": [
+      39
+    ],
+    "fixes": [
+      "p. 39: rejoined wrapped continuation 'e exact Telnyx schema'",
+      "p. 39: rejoined wrapped continuation '0f}%), JSON message: {len(msg)} B\")'",
+      "p. 39: rejoined wrapped continuation 'n(msg) * 8 / 1000:.1f} kbps\")'"
+    ]
+  }
+]

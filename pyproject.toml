@@ -10,8 +10,11 @@ requires-python = ">=3.12"
 dependencies = [
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",
+    "scapy>=2.8.0",
     "scipy>=1.18.1",
+    "soxr>=1.2.0",
     "streamlit>=1.68.0",
+    "websockets>=17.4",
 ]
 
 [project.scripts]

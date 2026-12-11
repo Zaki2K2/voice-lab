@@ -1,0 +1,13 @@
+$ uv run python generate_input.py
+Stand-in: generated, not the course file: test_call.wav
+
+
+$ uv run python loudness_lab.py
+
+
+$ uv run python measure_recording.py
+Stand-in: generated, not the course file
+Silence (quiet room): overall -66.2 dBFS; median frame -66.2; max peak -52.6; full-scale samples/runs (0, 0)
+Clear talker: overall -19.0 dBFS; median frame -23.5; max peak -9.6; full-scale samples/runs (0, 0)
+Quiet talker: overall -35.0 dBFS; median frame -39.5; max peak -25.6; full-scale samples/runs (0, 0)
+Clipped talker: overall -14.3 dBFS; median frame -20.4; max peak 0.0; full-scale samples/runs (344, 20)

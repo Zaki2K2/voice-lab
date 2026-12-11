@@ -1,0 +1,16 @@
+[
+  {
+    "file": "generate_input.py",
+    "command": "uv run python generate_input.py",
+    "exitCode": 0,
+    "stdout": "Stand-in: generated, not the course file: test.wav (2 s, 8 kHz, mono PCM16)\n",
+    "stderr": ""
+  },
+  {
+    "file": "wav_lab.py",
+    "command": "uv run python wav_lab.py",
+    "exitCode": 0,
+    "stdout": "rate 8000 channels 1 width 2 frames 16000\nduration (s): 2.0\nbytes per 20 ms: 320\ndata + 44 header = 32044 | real size = 32044\n",
+    "stderr": ""
+  }
+]

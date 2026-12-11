@@ -1,0 +1,51 @@
+{
+  "status": "yes",
+  "console": "$ uv run python a17_lab.py\nraw audio: 160 B, base64: 216 B (+35%), JSON message: 260 B\nper second (50 msgs): raw 64 kbps, as JSON text 104.0 kbps\nanswer words: 127 (limit 150)\n",
+  "artifacts": [],
+  "comparisons": [
+    {
+      "label": "Overhead / words (p.39)",
+      "workbook": "160 B",
+      "actual": "160 B",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Overhead / words (p.39)",
+      "workbook": "216 B (+35%)",
+      "actual": "216 B (+35%)",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Overhead / words (p.39)",
+      "workbook": "260 B",
+      "actual": "260 B",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Overhead / words (p.39)",
+      "workbook": "raw 64 kbps",
+      "actual": "raw 64 kbps",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Overhead / words (p.39)",
+      "workbook": "104.0 kbps",
+      "actual": "104.0 kbps",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Overhead / words (p.39)",
+      "workbook": "127 (limit 150)",
+      "actual": "127 (limit 150)",
+      "match": true,
+      "reason": ""
+    }
+  ],
+  "blockers": [],
+  "recordedAt": "2026-12-11T13:56:18.346036+00:00"
+}

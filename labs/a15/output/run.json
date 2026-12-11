@@ -1,0 +1,51 @@
+{
+  "status": "yes",
+  "console": "$ uv run python ice_lab.py\nCandidates, best first:\n  a=candidate:1 1 UDP 2130706431 192.168.1.20 40000 typ host\n  a=candidate:1 1 UDP 1694498815 203.0.113.5 61000 typ srflx\n  a=candidate:1 1 UDP 16777215 198.51.100.7 50000 typ relay\n\nFar side sends to Maya's STUN (srflx) address during ICE checks:\n  full cone  -> works\n  restricted -> works\n  symmetric  -> dropped -> needs TURN relay\n",
+  "artifacts": [],
+  "comparisons": [
+    {
+      "label": "Priority (p.34)",
+      "workbook": "2130706431",
+      "actual": "2130706431",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Priority (p.34)",
+      "workbook": "1694498815",
+      "actual": "1694498815",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Priority (p.34)",
+      "workbook": "16777215",
+      "actual": "16777215",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "NAT model (p.34)",
+      "workbook": "full cone  -> works",
+      "actual": "full cone  -> works",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "NAT model (p.34)",
+      "workbook": "restricted -> works",
+      "actual": "restricted -> works",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "NAT model (p.34)",
+      "workbook": "symmetric  -> dropped -> needs TURN relay",
+      "actual": "symmetric  -> dropped -> needs TURN relay",
+      "match": true,
+      "reason": ""
+    }
+  ],
+  "blockers": [],
+  "recordedAt": "2026-12-11T13:56:16.227503+00:00"
+}

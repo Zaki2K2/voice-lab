@@ -1,0 +1,11 @@
+$ uv run python generate_input.py
+Stand-in: generated, not the course file: test_call.pcap (29 received / 30 planned)
+
+
+$ uv run python rtp_lab.py
+seq gap: 412 -> 414 (1 missing)
+timestamp step 320 at seq 414 (marker=0)
+timestamp step 4160 at seq 420 (marker=1)
+seq 425: arrived 35 ms after previous, expected 20
+seq 426: arrived 5 ms after previous, expected 20
+expected 30, received 29, lost 1

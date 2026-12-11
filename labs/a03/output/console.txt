@@ -1,0 +1,9 @@
+$ uv run python generate_input.py
+Stand-in: generated, not the course file: test.wav (2 s, 8 kHz, mono PCM16)
+
+
+$ uv run python wav_lab.py
+rate 8000 channels 1 width 2 frames 16000
+duration (s): 2.0
+bytes per 20 ms: 320
+data + 44 header = 32044 | real size = 32044

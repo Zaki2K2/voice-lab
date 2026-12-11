@@ -1,0 +1,44 @@
+{
+  "status": "yes",
+  "console": "$ uv run python sdp_lab.py\nLesson:   m=audio 30000 RTP/AVP 0 101  a=sendrecv  (codec PCMU)\nMismatch: 488 Not Acceptable Here\nPuzzle 1: m=audio 30000 RTP/AVP 8 0 101  a=sendrecv  (codec PCMA)\nPuzzle 2: m=audio 30000 RTP/AVP 9 0  a=sendrecv  (codec G722)\nPuzzle 3: m=audio 30000 RTP/AVP 0 8 101  a=recvonly  (codec PCMU)\nkey 5 -> event 5\n05 0a 00 a0 E=0 duration=160 samples (20 ms)\n05 0a 01 40 E=0 duration=320 samples (40 ms)\n05 0a 01 e0 E=0 duration=480 samples (60 ms)\n05 8a 02 80 E=1 duration=640 samples (80 ms)\n05 8a 02 80 E=1 duration=640 samples (80 ms)\n05 8a 02 80 E=1 duration=640 samples (80 ms)\n",
+  "artifacts": [],
+  "comparisons": [
+    {
+      "label": "Negotiation / DTMF (pp.27–28)",
+      "workbook": "m=audio 30000 RTP/AVP 8 0 101  a=sendrecv  (codec PCMA)",
+      "actual": "m=audio 30000 RTP/AVP 8 0 101  a=sendrecv  (codec PCMA)",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Negotiation / DTMF (pp.27–28)",
+      "workbook": "m=audio 30000 RTP/AVP 9 0  a=sendrecv  (codec G722)",
+      "actual": "m=audio 30000 RTP/AVP 9 0  a=sendrecv  (codec G722)",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Negotiation / DTMF (pp.27–28)",
+      "workbook": "m=audio 30000 RTP/AVP 0 8 101  a=recvonly  (codec PCMU)",
+      "actual": "m=audio 30000 RTP/AVP 0 8 101  a=recvonly  (codec PCMU)",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Negotiation / DTMF (pp.27–28)",
+      "workbook": "488 Not Acceptable Here",
+      "actual": "488 Not Acceptable Here",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Negotiation / DTMF (pp.27–28)",
+      "workbook": "05 8a 02 80 E=1 duration=640 samples (80 ms)",
+      "actual": "05 8a 02 80 E=1 duration=640 samples (80 ms)",
+      "match": true,
+      "reason": ""
+    }
+  ],
+  "blockers": [],
+  "recordedAt": "2026-12-11T13:55:54.362760+00:00"
+}

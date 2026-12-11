@@ -1,0 +1,29 @@
+$ uv run python generate_input.py
+Stand-in: generated, not the course file: test_call.pcap (29 received / 30 planned)
+
+
+$ uv run python jitter_lab.py
+seq 425: D = +120 units (+15.0 ms) -> J = 7.5 units (0.94 ms)
+seq 426: D = -120 units (-15.0 ms) -> J = 14.5 units (1.82 ms)
+final jitter: 12.0 timestamp units = 1.50 ms
+
+
+$ uv run python buffer_sim.py
+steady long link (200 ms, low jitter): avg delay 201 ms, RFC 3550 jitter 0.7 ms
+   buffer   0 ms ->  87.2% late (concealed), network + buffer ~201 ms
+   buffer   5 ms ->   0.6% late (concealed), network + buffer ~206 ms
+   buffer  10 ms ->   0.0% late (concealed), network + buffer ~211 ms
+   buffer  20 ms ->   0.0% late (concealed), network + buffer ~221 ms
+   buffer  40 ms ->   0.0% late (concealed), network + buffer ~241 ms
+   buffer  60 ms ->   0.0% late (concealed), network + buffer ~261 ms
+   buffer 100 ms ->   0.0% late (concealed), network + buffer ~301 ms
+   buffer 200 ms ->   0.0% late (concealed), network + buffer ~401 ms
+coffee-shop Wi-Fi (20 ms, wild jitter): avg delay 34 ms, RFC 3550 jitter 16.7 ms
+   buffer   0 ms ->  83.1% late (concealed), network + buffer ~34 ms
+   buffer   5 ms ->  55.5% late (concealed), network + buffer ~39 ms
+   buffer  10 ms ->  37.6% late (concealed), network + buffer ~44 ms
+   buffer  20 ms ->  17.9% late (concealed), network + buffer ~54 ms
+   buffer  40 ms ->   5.4% late (concealed), network + buffer ~74 ms
+   buffer  60 ms ->   2.4% late (concealed), network + buffer ~94 ms
+   buffer 100 ms ->   0.8% late (concealed), network + buffer ~134 ms
+   buffer 200 ms ->   0.0% late (concealed), network + buffer ~234 ms

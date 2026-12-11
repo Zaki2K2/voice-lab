@@ -1,0 +1,9 @@
+[
+  {
+    "file": "ice_lab.py",
+    "command": "uv run python ice_lab.py",
+    "exitCode": 0,
+    "stdout": "Candidates, best first:\n  a=candidate:1 1 UDP 2130706431 192.168.1.20 40000 typ host\n  a=candidate:1 1 UDP 1694498815 203.0.113.5 61000 typ srflx\n  a=candidate:1 1 UDP 16777215 198.51.100.7 50000 typ relay\n\nFar side sends to Maya's STUN (srflx) address during ICE checks:\n  full cone  -> works\n  restricted -> works\n  symmetric  -> dropped -> needs TURN relay\n",
+    "stderr": ""
+  }
+]

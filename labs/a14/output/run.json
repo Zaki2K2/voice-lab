@@ -1,0 +1,37 @@
+{
+  "status": "stand-in",
+  "console": "$ uv run python generate_input.py\nStand-in: generated, not the course file: test_call.pcap (29 received / 30 planned)\n\n\n$ uv run python jitter_lab.py\nseq 425: D = +120 units (+15.0 ms) -> J = 7.5 units (0.94 ms)\nseq 426: D = -120 units (-15.0 ms) -> J = 14.5 units (1.82 ms)\nfinal jitter: 12.0 timestamp units = 1.50 ms\n\n\n$ uv run python buffer_sim.py\nsteady long link (200 ms, low jitter): avg delay 201 ms, RFC 3550 jitter 0.7 ms\n   buffer   0 ms ->  87.2% late (concealed), network + buffer ~201 ms\n   buffer   5 ms ->   0.6% late (concealed), network + buffer ~206 ms\n   buffer  10 ms ->   0.0% late (concealed), network + buffer ~211 ms\n   buffer  20 ms ->   0.0% late (concealed), network + buffer ~221 ms\n   buffer  40 ms ->   0.0% late (concealed), network + buffer ~241 ms\n   buffer  60 ms ->   0.0% late (concealed), network + buffer ~261 ms\n   buffer 100 ms ->   0.0% late (concealed), network + buffer ~301 ms\n   buffer 200 ms ->   0.0% late (concealed), network + buffer ~401 ms\ncoffee-shop Wi-Fi (20 ms, wild jitter): avg delay 34 ms, RFC 3550 jitter 16.7 ms\n   buffer   0 ms ->  83.1% late (concealed), network + buffer ~34 ms\n   buffer   5 ms ->  55.5% late (concealed), network + buffer ~39 ms\n   buffer  10 ms ->  37.6% late (concealed), network + buffer ~44 ms\n   buffer  20 ms ->  17.9% late (concealed), network + buffer ~54 ms\n   buffer  40 ms ->   5.4% late (concealed), network + buffer ~74 ms\n   buffer  60 ms ->   2.4% late (concealed), network + buffer ~94 ms\n   buffer 100 ms ->   0.8% late (concealed), network + buffer ~134 ms\n   buffer 200 ms ->   0.0% late (concealed), network + buffer ~234 ms\n",
+  "artifacts": [
+    {
+      "name": "test_call.pcap",
+      "path": "/lab-results/a14/test_call.pcap",
+      "description": "Stand-in: generated, not the course file. Generated lab output: test_call.pcap"
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "RFC 3550 (p.31)",
+      "workbook": "D = +120 units (+15.0 ms) -> J = 7.5 units (0.94 ms)",
+      "actual": "D = +120 units (+15.0 ms) -> J = 7.5 units (0.94 ms)",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "RFC 3550 (p.31)",
+      "workbook": "D = -120 units (-15.0 ms) -> J = 14.5 units (1.82 ms)",
+      "actual": "D = -120 units (-15.0 ms) -> J = 14.5 units (1.82 ms)",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "RFC 3550 (p.31)",
+      "workbook": "final jitter: 12.0 timestamp units = 1.50 ms",
+      "actual": "final jitter: 12.0 timestamp units = 1.50 ms",
+      "match": true,
+      "reason": ""
+    }
+  ],
+  "blockers": [],
+  "recordedAt": "2026-12-11T13:56:15.957576+00:00",
+  "standIn": "Stand-in: generated, not the course file"
+}

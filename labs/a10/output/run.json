@@ -1,0 +1,44 @@
+{
+  "status": "yes",
+  "console": "$ uv run python sip_headers_lab.py\nRequest line: INVITE sip:+15555550123@pbx.example.com SIP/2.0\nVia            | path so far; responses retrace it. branch = this transaction\nMax-Forwards   | hops left; at 0 -> 483 Too Many Hops (loop guard)\nFrom           | logical caller; its tag = caller's half of the dialog\nTo             | logical callee; no tag yet - callee adds it in 180/200\nCall-ID        | one unique string for the whole call\nCSeq           | order of requests; matches each response to its request\nContact        | direct address for later requests in this call (e.g. BYE)\nContent-Type   | what the body is (here an SDP offer)\nContent-Length | body size in bytes; marks message end over TCP\nbranch has magic cookie: True\nContent-Length ok: True\nTo tag in INVITE: None\nBYE with To from INVITE -> 481 Call/Transaction Does Not Exist\nBYE with To from 200 OK -> 200 OK\n",
+  "artifacts": [],
+  "comparisons": [
+    {
+      "label": "Magic cookie (pp.21–22)",
+      "workbook": "True",
+      "actual": "True",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Content-Length check (pp.21–22)",
+      "workbook": "True",
+      "actual": "True",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "INVITE To tag (pp.21–22)",
+      "workbook": "None",
+      "actual": "None",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Wrong BYE (pp.21–22)",
+      "workbook": "481",
+      "actual": "481",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Correct BYE (pp.21–22)",
+      "workbook": "200 OK",
+      "actual": "200 OK",
+      "match": true,
+      "reason": ""
+    }
+  ],
+  "blockers": [],
+  "recordedAt": "2026-12-11T13:55:53.756949+00:00"
+}

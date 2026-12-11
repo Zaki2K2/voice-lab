@@ -1,0 +1,105 @@
+{
+  "status": "stand-in",
+  "console": "$ uv run python generate_input.py\nStand-in: generated, not the course file: test_call.wav\n\n\n$ uv run python loudness_lab.py\n\n\n$ uv run python measure_recording.py\nStand-in: generated, not the course file\nSilence (quiet room): overall -66.2 dBFS; median frame -66.2; max peak -52.6; full-scale samples/runs (0, 0)\nClear talker: overall -19.0 dBFS; median frame -23.5; max peak -9.6; full-scale samples/runs (0, 0)\nQuiet talker: overall -35.0 dBFS; median frame -39.5; max peak -25.6; full-scale samples/runs (0, 0)\nClipped talker: overall -14.3 dBFS; median frame -20.4; max peak 0.0; full-scale samples/runs (344, 20)\n",
+  "artifacts": [
+    {
+      "name": "loudness.png",
+      "path": "/lab-results/a05/loudness.png",
+      "description": "Stand-in: generated, not the course file. Per-20 ms RMS and peak across room, clear, quiet and clipped sections."
+    },
+    {
+      "name": "test_call.wav",
+      "path": "/lab-results/a05/test_call.wav",
+      "description": "Stand-in: generated, not the course file. Generated lab output: test_call.wav"
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "Room overall (pp.9–10)",
+      "workbook": "−66 dBFS",
+      "actual": "−66.2 dBFS",
+      "match": false,
+      "reason": "The PDF specifies section levels, but not the waveform, seed, envelope or burst timing; this labelled stand-in is a different realization. Quiet integer PCM also quantises the room level."
+    },
+    {
+      "label": "Clear overall (pp.9–10)",
+      "workbook": "−19 dBFS",
+      "actual": "−19.0 dBFS",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Quiet overall (pp.9–10)",
+      "workbook": "−35 dBFS",
+      "actual": "−35.0 dBFS",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Clear median (pp.9–10)",
+      "workbook": "−24 dBFS",
+      "actual": "−23.5 dBFS",
+      "match": false,
+      "reason": "The PDF specifies section levels, but not the waveform, seed, envelope or burst timing; this labelled stand-in is a different realization. Quiet integer PCM also quantises the room level."
+    },
+    {
+      "label": "Quiet median (pp.9–10)",
+      "workbook": "−40 dBFS",
+      "actual": "−39.5 dBFS",
+      "match": false,
+      "reason": "The PDF specifies section levels, but not the waveform, seed, envelope or burst timing; this labelled stand-in is a different realization. Quiet integer PCM also quantises the room level."
+    },
+    {
+      "label": "Clipped median (pp.9–10)",
+      "workbook": "−23.5 dBFS",
+      "actual": "−20.4 dBFS",
+      "match": false,
+      "reason": "The PDF specifies section levels, but not the waveform, seed, envelope or burst timing; this labelled stand-in is a different realization. Quiet integer PCM also quantises the room level."
+    },
+    {
+      "label": "Room peak (pp.9–10)",
+      "workbook": "≈−54 dBFS",
+      "actual": "−52.6 dBFS",
+      "match": false,
+      "reason": "The PDF specifies section levels, but not the waveform, seed, envelope or burst timing; this labelled stand-in is a different realization. Quiet integer PCM also quantises the room level."
+    },
+    {
+      "label": "Clear peak (pp.9–10)",
+      "workbook": "≈−6 dBFS",
+      "actual": "−9.6 dBFS",
+      "match": false,
+      "reason": "The PDF specifies section levels, but not the waveform, seed, envelope or burst timing; this labelled stand-in is a different realization. Quiet integer PCM also quantises the room level."
+    },
+    {
+      "label": "Quiet peak (pp.9–10)",
+      "workbook": "≈−22 dBFS",
+      "actual": "−25.6 dBFS",
+      "match": false,
+      "reason": "The PDF specifies section levels, but not the waveform, seed, envelope or burst timing; this labelled stand-in is a different realization. Quiet integer PCM also quantises the room level."
+    },
+    {
+      "label": "Clipped peak (pp.9–10)",
+      "workbook": "0.0 dBFS",
+      "actual": "0.0 dBFS",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Clipped samples (pp.9–10)",
+      "workbook": "676",
+      "actual": "344",
+      "match": false,
+      "reason": "The PDF specifies section levels, but not the waveform, seed, envelope or burst timing; this labelled stand-in is a different realization. Quiet integer PCM also quantises the room level."
+    },
+    {
+      "label": "Clip runs (pp.9–10)",
+      "workbook": "132",
+      "actual": "20",
+      "match": false,
+      "reason": "The PDF specifies section levels, but not the waveform, seed, envelope or burst timing; this labelled stand-in is a different realization. Quiet integer PCM also quantises the room level."
+    }
+  ],
+  "blockers": [],
+  "recordedAt": "2026-12-11T13:57:44.655912+00:00",
+  "standIn": "Stand-in: generated, not the course file"
+}

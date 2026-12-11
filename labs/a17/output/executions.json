@@ -1,0 +1,9 @@
+[
+  {
+    "file": "a17_lab.py",
+    "command": "uv run python a17_lab.py",
+    "exitCode": 0,
+    "stdout": "raw audio: 160 B, base64: 216 B (+35%), JSON message: 260 B\nper second (50 msgs): raw 64 kbps, as JSON text 104.0 kbps\nanswer words: 127 (limit 150)\n",
+    "stderr": ""
+  }
+]

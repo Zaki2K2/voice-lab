@@ -1,0 +1,8 @@
+$ uv run python tool_checks.py
+PASS Python + numpy: 2.5.5
+PASS ffmpeg: ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+PASS SoX: sox:      SoX v14.4.2
+PASS tshark: TShark (Wireshark) 5.0.0 (v5.0.0-0-gf4f95f36ce2f).
+FAIL sngrep: [WinError 2] The system cannot find the file specified
+  Install tip: Linux/macOS or WSL only
+PASS git check-ignore .env: .env

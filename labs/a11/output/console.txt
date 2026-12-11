@@ -1,0 +1,12 @@
+$ uv run python sip_codes_lab.py
+100 Trying: provisional (not final, more coming)
+183 Session Progress: provisional (not final, more coming)
+200 OK: success (final)
+407 Proxy Authentication Required: client error (final)
+486 Busy Here: client error (final)
+487 Request Terminated: client error (final)
+488 Not Acceptable Here: client error (final)
+603 Decline: global failure (final)
+Proxy-Authorization: Digest username="alice", realm="sip.example.com",
+  nonce="84a4cc6f3082121f32b42a2187831a9e", uri="sip:bob@example.com", response="917a4fa131f0ee5e9cadea6b7d01b7b0"
+password appears in header: False

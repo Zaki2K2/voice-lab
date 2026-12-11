@@ -1,0 +1,58 @@
+{
+  "status": "yes",
+  "console": "$ uv run python resample_lab.py\n\n\n$ uv run python measure_files.py\nbug1_chipmunk.wav: rate 16000, samples 16000, duration 1.00 s, main tone 880 Hz\nbug2_slow.wav: rate 8000, samples 32000, duration 4.00 s, main tone 220 Hz\nfix1_label.wav: rate 8000, samples 16000, duration 2.00 s, main tone 440 Hz\nfix2_resample.wav: rate 16000, samples 32000, duration 2.00 s, main tone 440 Hz\n",
+  "artifacts": [
+    {
+      "name": "bug1_chipmunk.wav",
+      "path": "/lab-results/a06/bug1_chipmunk.wav",
+      "description": "Generated lab output: bug1_chipmunk.wav"
+    },
+    {
+      "name": "bug2_slow.wav",
+      "path": "/lab-results/a06/bug2_slow.wav",
+      "description": "Generated lab output: bug2_slow.wav"
+    },
+    {
+      "name": "fix1_label.wav",
+      "path": "/lab-results/a06/fix1_label.wav",
+      "description": "Generated lab output: fix1_label.wav"
+    },
+    {
+      "name": "fix2_resample.wav",
+      "path": "/lab-results/a06/fix2_resample.wav",
+      "description": "Generated lab output: fix2_resample.wav"
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "bug1_chipmunk.wav (p.11)",
+      "workbook": "16000 Hz; 16000 samples; 1.00 s; 880 Hz",
+      "actual": "16000 Hz; 16000 samples; 1.00 s; 880 Hz",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "bug2_slow.wav (p.11)",
+      "workbook": "8000 Hz; 32000 samples; 4.00 s; 220 Hz",
+      "actual": "8000 Hz; 32000 samples; 4.00 s; 220 Hz",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "fix1_label.wav (p.11)",
+      "workbook": "8000 Hz; 16000 samples; 2.00 s; 440 Hz",
+      "actual": "8000 Hz; 16000 samples; 2.00 s; 440 Hz",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "fix2_resample.wav (p.11)",
+      "workbook": "16000 Hz; 32000 samples; 2.00 s; 440 Hz",
+      "actual": "16000 Hz; 32000 samples; 2.00 s; 440 Hz",
+      "match": true,
+      "reason": ""
+    }
+  ],
+  "blockers": [],
+  "recordedAt": "2026-12-11T13:57:45.962287+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "status": "yes",
+  "console": "$ uv run python sip_retransmit_lab.py\nINVITE: 7 sends at [0.0, 0.5, 1.5, 3.5, 7.5, 15.5, 31.5] s, gives up at 32 s\nnon-INVITE (e.g. CANCEL): 11 sends at [0.0, 0.5, 1.5, 3.5, 7.5, 11.5, 15.5, 19.5, 23.5, 27.5, 31.5] s, gives up at 32 s\nC0A800D2 -> 192.168.0.210\n",
+  "artifacts": [],
+  "comparisons": [
+    {
+      "label": "INVITE sends (p.23)",
+      "workbook": "7",
+      "actual": "7",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Non-INVITE sends (p.23)",
+      "workbook": "11",
+      "actual": "11",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Give-up (p.23)",
+      "workbook": "32 s",
+      "actual": "32 s",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Decoded IP (p.23)",
+      "workbook": "192.168.0.210",
+      "actual": "192.168.0.210",
+      "match": true,
+      "reason": ""
+    }
+  ],
+  "blockers": [],
+  "recordedAt": "2026-12-11T13:55:53.939690+00:00"
+}
