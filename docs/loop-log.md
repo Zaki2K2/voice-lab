@@ -75,3 +75,24 @@ Builder: P1-1..P1-4 implemented; lint/typecheck/build/196 Playwright/content-che
 Reviewers: visual-qa 0 blockers / 3 majors; beginner-critic 0 / 5; a11y-reviewer 0 / 2; content-guardian 0 / 0 (5 minors).
 Majors found (merged): (1) "Lab task" card is expanded + tall on step 1, looks like a heading with no body, pushes the activity below the fold; (2) A01 card shows a developer `TODO(content)` placeholder to learners; (3) formula/code boxes clipped on the right with no scroll cue; (4) missing-recording warning is the first thing in the activity; (5) step-dot "done" state has no accessible name; (6) focus does not move to the new step after Next/Back; (7) mobile/desktop first screen shows only text, activity below the fold -> **deferred to Phase 3** (Why/analogy collapse + side-by-side layout); added as acceptance check P3-viewport.
 Minors queued: new aria strings missing in docs/new-text.md; #999 hard-coded in a03; dot border contrast; html lang; SlowAction disabled-vs-aria-disabled; spectrum alias marker barely visible; plot description size/spacing; dark-mode speech band contrast; "Step x of N" squeezed against Back; shots.mjs step-1 naming; crawl must open <details>.
+
+
+## Labs ? source recovery / extraction phase
+### Iteration 1
+PLAN: 19 workbook labs, exact code/results and page citations. BUILD: pdf-extractor general-purpose agent followed `.claude/agents/pdf-extractor.md`; master supplement p.127 identified by independent content-guardian. VERIFY: full40 pages extracted, figures6/10/13/15 opened by root; metadata19 checked; 3?6 cited knowledge points per lab. Screenshot source folder: `docs/screenshots/labs/extract/1/` (PDF figure renders copied from source). CRITIQUE: independent guardian found3majors: answer reveal bypass, drawing output label, helper source drift. FIX: output reveal gate, no drawing execution claim, source regenerated with attributed master supplement.
+### Iteration 2
+VERIFY: guardian matched23 editor scripts to runnable files and closed3majors; no invented educational facts. Screenshot folder `docs/screenshots/labs/extract/2/` (source review renders). EXIT:0blockers/0majors. Minor Optional SIP checklist repeats expected output; queued polish.
+
+## Labs ? runner phase
+### Iteration 1
+PLAN/BUILD: runner-engineer general-purpose agent definition `.claude/agents/runner-engineer.md`. Monaco local assets, streaming uv process, per-lab temp copies and Pyodide worker. VERIFY: real edited API run, A03 browser fallback. CRITIQUE: independent security-reviewer role (content-guardian agent) checked ingress, origin, traversal, output cap and timeout.0blockers/0majors; Unicode header/noHost edge cases fixed. Screenshots `docs/screenshots/labs/runner/1/`.
+### Iteration 2
+VERIFY: security unit tests4/4; actual HTTP invalid requests rejected403/400/404/413; >1MiB stdout killed; sleep90 killed at60s. Screenshots `docs/screenshots/labs/runner/2/`; fallback matrix in progress. Optional abort-during-copy minor being fixed.
+
+## Labs ? run phase
+### Iteration 1
+PLAN/BUILD: lab-runner general-purpose agent definition `.claude/agents/lab-runner.md`; exact workbook scripts plus explicitly marked helpers, generators and readmes. VERIFY: all16 workbook scripts ran, master mulaw supplement ran; outputs and comparisons at `labs/<code>/output/`. Source/environment limitations in `docs/blockers.md` do not stop remaining work. Screenshots `docs/screenshots/labs/run/1/` (artifact views to follow UI). Independent guardian audited provenance and generated capture design.
+
+## Labs ? UI phase
+### Iteration 1
+PLAN/BUILD: root followed `.claude/agents/ux-builder-labs.md`, with content schema available. Separate /labs overview and19 URLs, Labs sidebar group, special activities, persisted progress. VERIFY: initial build/typecheck/lint succeeded, first desktop screenshots inspected by root; full240 screenshot matrix in `docs/screenshots/labs/ui/1/` underway. CRITIQUE: independent visual-qa/beginner-critic/a11y-reviewer roles via pdf-extractor (reviews only UI, not its content). Found solution-bearing Knowledge and fact-card reveal bypass; fixed by explicit reveal gates. Duplicate A12 self-check block removed. Existing regression test's broad text locator matched new collapsed sidebar item; scoped it to main, preserving the intended assertion.
