@@ -32,13 +32,18 @@ Zero blockers and zero majors. Two minor robustness findings were sent to the ru
 - Spawn uses argument arrays with `shell: false`. Execution has a 60-second timer, 1 MiB console cap, concurrent-run cap and process-tree termination on Windows; no shell command interpolation.
 - Artifacts are restricted to PNG/WAV/pcap/txt, bounded to 64 MiB each, realpath checked, sent with no-sniff and sandbox CSP. Text is rendered through React text content rather than HTML interpretation.
 - Process environment is allowlisted so application ingress credentials and general service secrets are not inherited by learner Python.
+- Windows discovery variables `ProgramFiles`, `ProgramFiles(x86)` and `ProgramW6432` are explicitly preserved so Scapy can locate installed tools. These are OS installation paths; application credentials remain excluded. A regression unit test checks both preservation and secret removal.
 
 ### Remaining minor
 
-An AbortSignal cancelled during asynchronous input copying can become aborted before the event listener is installed. In that narrow case the already-authorized run may still start and continue until its 60-second timer; the timeout/output caps still apply. An additional `signal.aborted` check immediately before spawn would improve Stop responsiveness. This does not enable remote execution or escape the runner's intended privileges.
+The input-copy cancellation timing issue was fixed: `signal.aborted` is checked again after asynchronous input preparation and before stream creation/spawn. No security minor remains from this review.
 
 The local runner intentionally executes owner-edited Python with the owner's filesystem and network permissions. It is not an OS sandbox. This limitation is shown in the UI; locality/origin controls prevent remote web pages from invoking it, while code trust remains the owner's responsibility.
 
 ### Follow-up regression check
 
 The unit-suite rerun after the Host-origin robustness change caught a rejection of synthetic Requests without a Host header (1/4 tests failed). The live localhost/127.0.0.1 HTTP checks passed. The engineer repaired the fallback to use `new URL(url.origin)`. Independent rerun at 19:06:28: all 4 security tests passed, including the added non-ASCII rejection assertion. Final security acceptance: zero blockers/majors; the input-copy cancellation timing issue above remains minor.
+
+### Final environment delta review
+
+Independently reviewed extraction of `runnerEnvironment` and the explicit addition of Windows installation-path variables `ProgramFiles`, `ProgramFiles(x86)`, and `ProgramW6432`. The helper uses a case-insensitive anchored name allowlist; no wildcard credential variables were introduced. Runner execution consumes this filtered environment and adds only fixed development/Python plotting settings. The added test proves Windows tool paths survive while fixture `TELNYX_API_KEY` and `VOICE_LAB_INGRESS_SECRET` are removed. Independent targeted rerun at 19:19:15: **5/5 tests pass**. This delta does not weaken ingress, production, path, shell, timeout or output controls. Final security acceptance: **zero blockers, zero majors, zero remaining minors**.

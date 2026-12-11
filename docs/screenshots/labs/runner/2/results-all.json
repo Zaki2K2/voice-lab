@@ -1,0 +1,82 @@
+[
+  {
+    "code": "a03",
+    "filename": "wav_lab.py",
+    "success": true,
+    "output": "rate 8000 channels 1 width 2 frames 16000\nduration (s): 2.0\nbytes per 20 ms: 320\ndata + 44 header = 32044 | real size = 32044\n",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "code": "a05",
+    "filename": "measure_recording.py",
+    "success": true,
+    "output": "Loading Pillow, contourpy, cycler, fonttools, kiwisolver, matplotlib, numpy, packaging, pyparsing, python-dateutil, pytz, six\nLoaded Pillow, contourpy, cycler, fonttools, kiwisolver, matplotlib, numpy, packaging, pyparsing, python-dateutil, pytz, six\nStand-in: generated, not the course file\nSilence (quiet room): overall -66.2 dBFS; median frame -66.2; max peak -52.6; full-scale samples/runs (0, 0)\nClear talker: overall -19.0 dBFS; median frame -23.5; max peak -9.6; full-scale samples/runs (0, 0)\nQuiet talker: overall -35.0 dBFS; median frame -39.5; max peak -25.6; full-scale samples/runs (0, 0)\nClipped talker: overall -14.3 dBFS; median frame -20.4; max peak 0.0; full-scale samples/runs (344, 20)\nmeasure_recording.py:13: MatplotlibDeprecationWarning: The x parameter as float was deprecated in Matplotlib 3.10 and will be removed in 3.12. Use int(x) instead.\n  plt.xlabel('Seconds');plt.ylabel('dBFS');plt.legend();plt.tight_layout();plt.savefig('loudness.png')\nmeasure_recording.py:13: MatplotlibDeprecationWarning: The y parameter as float was deprecated in Matplotlib 3.10 and will be removed in 3.12. Use int(y) instead.\n  plt.xlabel('Seconds');plt.ylabel('dBFS');plt.legend();plt.tight_layout();plt.savefig('loudness.png')\n<exec>:5: MatplotlibDeprecationWarning: The x parameter as float was deprecated in Matplotlib 3.10 and will be removed in 3.12. Use int(x) instead.\n<exec>:5: MatplotlibDeprecationWarning: The y parameter as float was deprecated in Matplotlib 3.10 and will be removed in 3.12. Use int(y) instead.\n",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "code": "a10",
+    "filename": "sip_headers_lab.py",
+    "success": true,
+    "output": "Request line: INVITE sip:+15555550123@pbx.example.com SIP/2.0\nVia            | path so far; responses retrace it. branch = this transaction\nMax-Forwards   | hops left; at 0 -> 483 Too Many Hops (loop guard)\nFrom           | logical caller; its tag = caller's half of the dialog\nTo             | logical callee; no tag yet - callee adds it in 180/200\nCall-ID        | one unique string for the whole call\nCSeq           | order of requests; matches each response to its request\nContact        | direct address for later requests in this call (e.g. BYE)\nContent-Type   | what the body is (here an SDP offer)\nContent-Length | body size in bytes; marks message end over TCP\nbranch has magic cookie: True\nContent-Length ok: True\nTo tag in INVITE: None\nBYE with To from INVITE -> 481 Call/Transaction Does Not Exist\nBYE with To from 200 OK -> 200 OK\n",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "code": "sip-lesson-1",
+    "filename": "sip_retransmit_lab.py",
+    "success": true,
+    "output": "INVITE: 7 sends at [0.0, 0.5, 1.5, 3.5, 7.5, 15.5, 31.5] s, gives up at 32 s\nnon-INVITE (e.g. CANCEL): 11 sends at [0.0, 0.5, 1.5, 3.5, 7.5, 11.5, 15.5, 19.5, 23.5, 27.5, 31.5] s, gives up at 32 s\nC0A800D2 -> 192.168.0.210\n",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "code": "a11",
+    "filename": "sip_codes_lab.py",
+    "success": true,
+    "output": "100 Trying: provisional (not final, more coming)\n183 Session Progress: provisional (not final, more coming)\n200 OK: success (final)\n407 Proxy Authentication Required: client error (final)\n486 Busy Here: client error (final)\n487 Request Terminated: client error (final)\n488 Not Acceptable Here: client error (final)\n603 Decline: global failure (final)\nProxy-Authorization: Digest username=\"alice\", realm=\"sip.example.com\",\n  nonce=\"84a4cc6f3082121f32b42a2187831a9e\", uri=\"sip:bob@example.com\", response=\"917a4fa131f0ee5e9cadea6b7d01b7b0\"\npassword appears in header: False\n",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "code": "a12",
+    "filename": "sdp_lab.py",
+    "success": true,
+    "output": "Lesson:   m=audio 30000 RTP/AVP 0 101  a=sendrecv  (codec PCMU)\nMismatch: 488 Not Acceptable Here\nPuzzle 1: m=audio 30000 RTP/AVP 8 0 101  a=sendrecv  (codec PCMA)\nPuzzle 2: m=audio 30000 RTP/AVP 9 0  a=sendrecv  (codec G722)\nPuzzle 3: m=audio 30000 RTP/AVP 0 8 101  a=recvonly  (codec PCMU)\nkey 5 -> event 5\n05 0a 00 a0 E=0 duration=160 samples (20 ms)\n05 0a 01 40 E=0 duration=320 samples (40 ms)\n05 0a 01 e0 E=0 duration=480 samples (60 ms)\n05 8a 02 80 E=1 duration=640 samples (80 ms)\n05 8a 02 80 E=1 duration=640 samples (80 ms)\n05 8a 02 80 E=1 duration=640 samples (80 ms)\n",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "code": "a14",
+    "filename": "buffer_sim.py",
+    "success": true,
+    "output": "steady long link (200 ms, low jitter): avg delay 201 ms, RFC 3550 jitter 0.7 ms\n   buffer   0 ms ->  87.2% late (concealed), network + buffer ~201 ms\n   buffer   5 ms ->   0.6% late (concealed), network + buffer ~206 ms\n   buffer  10 ms ->   0.0% late (concealed), network + buffer ~211 ms\n   buffer  20 ms ->   0.0% late (concealed), network + buffer ~221 ms\n   buffer  40 ms ->   0.0% late (concealed), network + buffer ~241 ms\n   buffer  60 ms ->   0.0% late (concealed), network + buffer ~261 ms\n   buffer 100 ms ->   0.0% late (concealed), network + buffer ~301 ms\n   buffer 200 ms ->   0.0% late (concealed), network + buffer ~401 ms\ncoffee-shop Wi-Fi (20 ms, wild jitter): avg delay 34 ms, RFC 3550 jitter 16.7 ms\n   buffer   0 ms ->  83.1% late (concealed), network + buffer ~34 ms\n   buffer   5 ms ->  55.5% late (concealed), network + buffer ~39 ms\n   buffer  10 ms ->  37.6% late (concealed), network + buffer ~44 ms\n   buffer  20 ms ->  17.9% late (concealed), network + buffer ~54 ms\n   buffer  40 ms ->   5.4% late (concealed), network + buffer ~74 ms\n   buffer  60 ms ->   2.4% late (concealed), network + buffer ~94 ms\n   buffer 100 ms ->   0.8% late (concealed), network + buffer ~134 ms\n   buffer 200 ms ->   0.0% late (concealed), network + buffer ~234 ms\n",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "code": "a15",
+    "filename": "ice_lab.py",
+    "success": true,
+    "output": "Candidates, best first:\n  a=candidate:1 1 UDP 2130706431 192.168.1.20 40000 typ host\n  a=candidate:1 1 UDP 1694498815 203.0.113.5 61000 typ srflx\n  a=candidate:1 1 UDP 16777215 198.51.100.7 50000 typ relay\n\nFar side sends to Maya's STUN (srflx) address during ICE checks:\n  full cone  -> works\n  restricted -> works\n  symmetric  -> dropped -> needs TURN relay\n",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "code": "a16",
+    "filename": "decode.py",
+    "success": true,
+    "output": "RFC 6455 example: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nmy capture      : PG/9ywJfV4CJo3OKjyUiLx8cQFw= (server sent PG/9ywJfV4CJo3OKjyUiLx8cQFw=)\nframe 8: 818567a2c1c42fc7ada808 -> FIN=1 opcode=1 masked=1 key=67a2c1c4 payload=b'Hello'\nframe 9: 810548656c6c6f -> FIN=1 opcode=1 masked=0 key=- payload=b'Hello'\nframe 13: 88829d95196c9e7d -> FIN=1 opcode=8 masked=1 key=9d95196c payload=b'\\x03\\xe8'\nframe 16: 880203e8 -> FIN=1 opcode=8 masked=0 key=- payload=b'\\x03\\xe8'\nlesson's masking key: 37 fa 21 3d 37\n",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "code": "a17",
+    "filename": "a17_lab.py",
+    "success": true,
+    "output": "raw audio: 160 B, base64: 216 B (+35%), JSON message: 260 B\nper second (50 msgs): raw 64 kbps, as JSON text 104.0 kbps\nanswer words: 0 (limit 150)\n",
+    "errors": [],
+    "overflow": false
+  }
+]

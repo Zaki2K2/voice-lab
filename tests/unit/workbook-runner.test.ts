@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
 import path from "node:path";
-import { isInside, runnerAllowed, safeLabCode, safeScriptName } from "@/features/workbook/runner-security";
+import { isInside, runnerAllowed, runnerEnvironment, safeLabCode, safeScriptName } from "@/features/workbook/runner-security";
 
 const env = { NODE_ENV: "development", VOICE_LAB_INGRESS_SECRET: "test-secret" } as NodeJS.ProcessEnv;
 function request(url = "http://localhost:3000/api/labs/a03/run", headers: Record<string, string> = {}, method = "POST") {
   return new Request(url, { method, headers: { "x-voice-lab-ingress": "test-secret", origin: "http://localhost:3000", ...headers } });
 }
 describe("local runner security", () => {
+  it("preserves Windows tool discovery paths while removing application secrets", () => {
+    expect(runnerEnvironment({ Path: "tools", ProgramFiles: "programs", "ProgramFiles(x86)": "programs32", ProgramW6432: "programs64", SYSTEMROOT: "windows", TELNYX_API_KEY: "secret", VOICE_LAB_INGRESS_SECRET: "secret" })).toEqual({ Path: "tools", ProgramFiles: "programs", "ProgramFiles(x86)": "programs32", ProgramW6432: "programs64", SYSTEMROOT: "windows" });
+  });
   it("requires authenticated loopback ingress even when host is localhost", () => {
     expect(runnerAllowed(request(), env)).toBe(true);
     expect(runnerAllowed(request(undefined, { "x-voice-lab-ingress": "" }), env)).toBe(false);

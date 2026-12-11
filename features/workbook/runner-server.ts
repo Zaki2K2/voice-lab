@@ -2,7 +2,7 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isInside, safeLabCode, safeScriptName } from "./runner-security";
+import { isInside, runnerEnvironment, safeLabCode, safeScriptName } from "./runner-security";
 
 export const OUTPUT_LIMIT = 1024 * 1024;
 export const RUN_TIMEOUT = 60_000;
@@ -108,7 +108,7 @@ export async function executeLab(code: string, body: unknown, signal: AbortSigna
         output += text;
         emit({ type, text });
       };
-      const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => /^(PATH|PATHEXT|SYSTEMROOT|WINDIR|TEMP|TMP|HOME|USERPROFILE|APPDATA|LOCALAPPDATA|UV_CACHE_DIR)$/i.test(key)));
+      const env = runnerEnvironment();
       const launched = spawn("uv", ["run", "--project", process.cwd(), "python", path.join(runFolder, "_runner_bootstrap.py"), path.join(runFolder, filename)], {
         cwd: runFolder, shell: false, windowsHide: true, detached: process.platform !== "win32",
         env: { ...env, NODE_ENV: "development", PYTHONUNBUFFERED: "1", PYTHONIOENCODING: "utf-8", MPLBACKEND: "Agg" },

@@ -2,6 +2,10 @@ import path from "node:path";
 import { timingSafeEqual } from "node:crypto";
 
 export const RUNNER_DISABLED = "Local runner only works on your own computer. Start with npm run dev.";
+/** Keep OS/tool-discovery paths; do not pass application credentials to Python. */
+export function runnerEnvironment(environment: Record<string, string | undefined> = process.env) {
+  return Object.fromEntries(Object.entries(environment).filter(([key]) => /^(PATH|PATHEXT|SYSTEMROOT|WINDIR|TEMP|TMP|HOME|USERPROFILE|APPDATA|LOCALAPPDATA|UV_CACHE_DIR|PROGRAMFILES(?:\(X86\))?|PROGRAMW6432)$/i.test(key)));
+}
 export function runnerAllowed(request: Request, environment = process.env): boolean {
   if (environment.NODE_ENV === "production" || !environment.VOICE_LAB_INGRESS_SECRET) return false;
   const received = request.headers.get("x-voice-lab-ingress") ?? "";

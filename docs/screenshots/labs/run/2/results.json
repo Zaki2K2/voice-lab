@@ -1,0 +1,139 @@
+[
+  {
+    "code": "setup",
+    "filename": "tool_checks.py",
+    "success": true,
+    "output": "PASS Python + numpy: 2.5.5\r\nPASS ffmpeg: ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers\r\nPASS SoX: sox:      SoX v14.4.2\r\nPASS tshark: TShark (Wireshark) 5.0.0 (v5.0.0-0-gf4f95f36ce2f).\r\nFAIL sngrep: [WinError 2] The system cannot find the file specified\r\n  Install tip: Linux/macOS or WSL only\r\nPASS git check-ignore .env: .env\r\n",
+    "errors": [
+      "Property description must be an object: undefined"
+    ]
+  },
+  {
+    "code": "a02",
+    "filename": "sampling_lab.py",
+    "success": true,
+    "output": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers\r\n  built with gcc 16.2.0 (Rev6, Built by MSYS2 project)\r\n  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-libcurl --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-vapoursynth --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-liblcevc-dec --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-libastcenc --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libsvtjpegxs --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libopencolorio --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-openal --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-liblc3 --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint --enable-whisper\r\n  libavutil      61. 19.100 / 61. 19.100\r\n  libavcodec     63. 24.100 / 63. 24.100\r\n  libavformat    63. 16.100 / 63. 16.100\r\n  libavdevice    63.  5.100 / 63.  5.100\r\n  libavfilter    12.  8.100 / 12.  8.100\r\n  libswscale     10.  5.100 / 10.  5.100\r\n  libswresample   7.  6.100 /  7.  6.100\r\n[aist#0:0/pcm_s16le @ 0000024dfae8cfc0] Guessed Channel Layout: mono\r\nInput #0, wav, from 'tone_48k.wav':\r\n  Duration: 00:00:01.00, bitrate: 768 kb/s\r\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\r\nStream mapping:\r\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\r\nPress [q] to stop, [?] for help\r\nOutput #0, wav, to 'ffmpeg_8k.wav':\r\n  Metadata:\r\n    ISFT            : Lavf63.16.100\r\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 8000 Hz, mono, s16, 128 kb/s\r\n    Metadata:\r\n      encoder         : Lavc63.24.100 pcm_s16le\r\n[out#0/wav @ 0000024dfadee300] video:0KiB audio:16KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.487500%\r\nsize=      16KiB time=00:00:01.00 bitrate= 128.6kbits/s speed=10.1x elapsed=0:00:00.09    \r\n",
+    "errors": [
+      "Property description must be an object: undefined"
+    ]
+  },
+  {
+    "code": "a03",
+    "filename": "wav_lab.py",
+    "success": true,
+    "output": "rate 8000 channels 1 width 2 frames 16000\r\nduration (s): 2.0\r\nbytes per 20 ms: 320\r\ndata + 44 header = 32044 | real size = 32044\r\n",
+    "errors": [
+      "Property description must be an object: undefined"
+    ]
+  },
+  {
+    "code": "a04",
+    "filename": "measure_decoder.py",
+    "success": true,
+    "output": "ffmpeg decoded bytes: 256 range: -32124 32124\r\nDecoded step sizes: 8 1024\r\nLevels inside +/-1%: 57\r\nEncoded 3-second PCMU size: 24000 B\r\nMaster decoder vs ffmpeg all 256 bytes identical: True\r\nEncoder identical: 100.00%; 0 bytes differ; largest step 0\r\nencode(0): 0xFF\r\n",
+    "errors": [
+      "Property description must be an object: undefined"
+    ]
+  },
+  {
+    "code": "a05",
+    "filename": "measure_recording.py",
+    "success": true,
+    "output": "Stand-in: generated, not the course file\r\nSilence (quiet room): overall -66.2 dBFS; median frame -66.2; max peak -52.6; full-scale samples/runs (0, 0)\r\nClear talker: overall -19.0 dBFS; median frame -23.5; max peak -9.6; full-scale samples/runs (0, 0)\r\nQuiet talker: overall -35.0 dBFS; median frame -39.5; max peak -25.6; full-scale samples/runs (0, 0)\r\nClipped talker: overall -14.3 dBFS; median frame -20.4; max peak 0.0; full-scale samples/runs (344, 20)\r\n",
+    "errors": [
+      "Property description must be an object: undefined"
+    ]
+  },
+  {
+    "code": "a06",
+    "filename": "resample_lab.py",
+    "success": false,
+    "error": "TimeoutError: locator.waitFor: Timeout 65000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.workbook-runner').getByText('✓ Run completed', { exact: true }) to be visible\u001b[22m\n\u001b[2m    - waiting for \"http://localhost:3200/labs/a06\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://localhost:3200/labs/a06\"\u001b[22m\n",
+    "errors": [
+      "Illegal value for token color: fff"
+    ]
+  },
+  {
+    "code": "a07",
+    "filename": "rtp_lab.py",
+    "success": false,
+    "error": "TimeoutError: locator.waitFor: Timeout 65000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.workbook-runner').getByText('✓ Run completed', { exact: true }) to be visible\u001b[22m\n\u001b[2m    - waiting for \"http://localhost:3200/labs/a07\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://localhost:3200/labs/a07\"\u001b[22m\n",
+    "errors": [
+      "InstantiationService has been disposed",
+      "Cannot read properties of undefined (reading 'setClassName')\n\nTypeError: Cannot read properties of undefined (reading 'setClassName')",
+      "Cannot read properties of undefined (reading 'domNode')\n\nTypeError: Cannot read properties of undefined (reading 'domNode')",
+      "Cannot read properties of undefined (reading 'domNode')\n\nTypeError: Cannot read properties of undefined (reading 'domNode')",
+      "Cannot read properties of undefined (reading 'domNode')\n\nTypeError: Cannot read properties of undefined (reading 'domNode')"
+    ]
+  },
+  {
+    "code": "a08",
+    "filename": "measure_codecs.py",
+    "success": true,
+    "output": "Original: decoded 5.000 s; 99.9% energy below 14.0 kHz\r\nG.711: decoded 5.000 s; 99.9% energy below 0.3 kHz\r\nG.722: decoded 5.000 s; 99.9% energy below 7.7 kHz\r\nOpus: decoded 5.000 s; 99.9% energy below 15.1 kHz\r\nclip_48k.wav 480044 B\r\ng711.ul 40000 B\r\ng722.g722 40000 B\r\nopus.ogg 28896 B\r\nG.729: blocked; course sample absent, ffmpeg cannot encode G.729 (workbook p.14).\r\n",
+    "errors": []
+  },
+  {
+    "code": "a10",
+    "filename": "sip_headers_lab.py",
+    "success": true,
+    "output": "Request line: INVITE sip:+15555550123@pbx.example.com SIP/2.0\r\nVia            | path so far; responses retrace it. branch = this transaction\r\nMax-Forwards   | hops left; at 0 -> 483 Too Many Hops (loop guard)\r\nFrom           | logical caller; its tag = caller's half of the dialog\r\nTo             | logical callee; no tag yet - callee adds it in 180/200\r\nCall-ID        | one unique string for the whole call\r\nCSeq           | order of requests; matches each response to its request\r\nContact        | direct address for later requests in this call (e.g. BYE)\r\nContent-Type   | what the body is (here an SDP offer)\r\nContent-Length | body size in bytes; marks message end over TCP\r\nbranch has magic cookie: True\r\nContent-Length ok: True\r\nTo tag in INVITE: None\r\nBYE with To from INVITE -> 481 Call/Transaction Does Not Exist\r\nBYE with To from 200 OK -> 200 OK\r\n",
+    "errors": []
+  },
+  {
+    "code": "sip-lesson-1",
+    "filename": "sip_retransmit_lab.py",
+    "success": true,
+    "output": "INVITE: 7 sends at [0.0, 0.5, 1.5, 3.5, 7.5, 15.5, 31.5] s, gives up at 32 s\r\nnon-INVITE (e.g. CANCEL): 11 sends at [0.0, 0.5, 1.5, 3.5, 7.5, 11.5, 15.5, 19.5, 23.5, 27.5, 31.5] s, gives up at 32 s\r\nC0A800D2 -> 192.168.0.210\r\n",
+    "errors": []
+  },
+  {
+    "code": "a11",
+    "filename": "sip_codes_lab.py",
+    "success": true,
+    "output": "100 Trying: provisional (not final, more coming)\r\n183 Session Progress: provisional (not final, more coming)\r\n200 OK: success (final)\r\n407 Proxy Authentication Required: client error (final)\r\n486 Busy Here: client error (final)\r\n487 Request Terminated: client error (final)\r\n488 Not Acceptable Here: client error (final)\r\n603 Decline: global failure (final)\r\nProxy-Authorization: Digest username=\"alice\", realm=\"sip.example.com\",\r\n  nonce=\"84a4cc6f3082121f32b42a2187831a9e\", uri=\"sip:bob@example.com\", response=\"917a4fa131f0ee5e9cadea6b7d01b7b0\"\r\npassword appears in header: False\r\n",
+    "errors": []
+  },
+  {
+    "code": "a12",
+    "filename": "sdp_lab.py",
+    "success": true,
+    "output": "Lesson:   m=audio 30000 RTP/AVP 0 101  a=sendrecv  (codec PCMU)\r\nMismatch: 488 Not Acceptable Here\r\nPuzzle 1: m=audio 30000 RTP/AVP 8 0 101  a=sendrecv  (codec PCMA)\r\nPuzzle 2: m=audio 30000 RTP/AVP 9 0  a=sendrecv  (codec G722)\r\nPuzzle 3: m=audio 30000 RTP/AVP 0 8 101  a=recvonly  (codec PCMU)\r\nkey 5 -> event 5\r\n05 0a 00 a0 E=0 duration=160 samples (20 ms)\r\n05 0a 01 40 E=0 duration=320 samples (40 ms)\r\n05 0a 01 e0 E=0 duration=480 samples (60 ms)\r\n05 8a 02 80 E=1 duration=640 samples (80 ms)\r\n05 8a 02 80 E=1 duration=640 samples (80 ms)\r\n05 8a 02 80 E=1 duration=640 samples (80 ms)\r\n",
+    "errors": []
+  },
+  {
+    "code": "a13",
+    "filename": "analyze.py",
+    "success": true,
+    "output": "packets: 1500, sequence gaps: 0, setup by INVITE in frame 2008\r\nmax delta 139 ms at frame 3020 (10.1 s into the stream)\r\nseq 1499 -> 1500 (+1), timestamp +160, marker False\r\narrived 119 ms later than its 20 ms slot -> LATE, not lost, not silence\r\n",
+    "errors": []
+  },
+  {
+    "code": "a14",
+    "filename": "jitter_lab.py",
+    "success": false,
+    "error": "TimeoutError: locator.waitFor: Timeout 65000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.workbook-runner').getByText('✓ Run completed', { exact: true }) to be visible\u001b[22m\n",
+    "errors": []
+  },
+  {
+    "code": "a15",
+    "filename": "ice_lab.py",
+    "success": true,
+    "output": "Candidates, best first:\r\n  a=candidate:1 1 UDP 2130706431 192.168.1.20 40000 typ host\r\n  a=candidate:1 1 UDP 1694498815 203.0.113.5 61000 typ srflx\r\n  a=candidate:1 1 UDP 16777215 198.51.100.7 50000 typ relay\r\n\r\nFar side sends to Maya's STUN (srflx) address during ICE checks:\r\n  full cone  -> works\r\n  restricted -> works\r\n  symmetric  -> dropped -> needs TURN relay\r\n",
+    "errors": []
+  },
+  {
+    "code": "a16",
+    "filename": "ws_lab.py",
+    "success": true,
+    "output": "text reply: Hello\r\nbinary reply: 00010203\r\n",
+    "errors": []
+  },
+  {
+    "code": "a17",
+    "filename": "a17_lab.py",
+    "success": true,
+    "output": "raw audio: 160 B, base64: 216 B (+35%), JSON message: 260 B\r\nper second (50 msgs): raw 64 kbps, as JSON text 104.0 kbps\r\nanswer words: 0 (limit 150)\r\n",
+    "errors": []
+  }
+]

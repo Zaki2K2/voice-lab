@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test';
+import fs from 'node:fs/promises';
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const context=await browser.newContext({viewport:{width:1440,height:1000}});
+const page=await context.newPage(),errors=[];
+page.on('pageerror',e=>errors.push({url:page.url(),message:e.message,stack:e.stack}));
+await page.goto('http://localhost:3200/labs/a05',{waitUntil:'networkidle'});
+await page.waitForTimeout(4000);
+await page.screenshot({path:'docs/screenshots/labs/review/1/a05-error-stack.jpg',fullPage:true,type:'jpeg',quality:70});
+await fs.writeFile('docs/screenshots/labs/review/1/a05-error-stack.json',JSON.stringify(errors,null,2));
+console.log(JSON.stringify(errors));await browser.close();

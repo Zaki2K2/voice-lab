@@ -2,6 +2,16 @@
 
 Next.js 16 App Router, TypeScript, plain CSS tokens, no backend. Everything runs in the browser; Vercel serves static pages.
 
+## Separate workbook Labs (2026-12-11)
+
+The owner's Labs request adds `/labs` and `/labs/[code]` without changing the existing lessons or course companion. `content/workbook/index.ts` is lightweight navigation metadata; `content/workbook/labs.ts` is source-cited plain data extracted from the 40-page workbook. The supplied master cheatsheet supplements the missing A04 implementation (p. 127) and the A13 practice capture description. Workbook results and captured execution evidence remain distinct.
+
+`features/workbook/` owns the overview, template, special activities, SVG answer keys, editor and runner. It reuses `useT`, `useSticky` and existing CSS tokens. Progress keys start with `workbook_`; lesson progress and recording storage are unchanged. The home page reads Labs progress separately.
+
+Production still executes no server-side learner code. Only `npm run dev` starts `scripts/dev-local.mjs`, bound to loopback; it authenticates the real socket peer with a per-boot internal header. Runner routes additionally check development mode, local Host and same Origin. Python executes with local owner permissions in `labs/<code>/.runs/<uuid>/`, never over originals, with argument arrays, timeout and output cap. This is not an OS sandbox. Pyodide runs eligible files in disposable browser workers on deployed pages. Monaco and Python runtime assets are lazy-loaded on Labs pages and installed into ignored `public/vendor/` by postinstall.
+
+`labs/<code>/output/run.json` provides captured evidence and comparisons at page-build time; files intended for the page live in `public/lab-results/`. These committed inputs/results are synthetic, labelled stand-ins; original recordings and L1–L9 remain untouched. Rebuild to publish refreshed captured evidence. See `docs/lab-execution-report.md`, `docs/labs-security-review.md` and `docs/loop-log.md`.
+
 ```
 app/            routes only (thin): /, /setup, /glossary, /a01…/a06 (interactive labs),
                 /lessons, /lessons/[id], /numbers, /formulas, /review, /stage-check/[stage]

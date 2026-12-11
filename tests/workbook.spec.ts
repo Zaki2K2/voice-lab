@@ -55,3 +55,19 @@ test("production refuses local runner and all lab routes render",async({page,req
     await expect(page.locator("h1")).toHaveText(lab.name);
   }
 });
+
+test("Monaco edits persist, download, and reset to source",async({page})=>{
+  await page.goto("/labs/a03");
+  await page.locator(".monaco-editor").waitFor();
+  await page.locator(".monaco-editor .view-lines").click();
+  await page.keyboard.press("Control+a");
+  await page.keyboard.insertText("print('edited locally')\n");
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem("voice-lab-progress")||"{}").workbook_code_a03?.["wav_lab.py"])).toBe("print('edited locally')\n");
+  await page.reload();
+  await expect(page.locator(".monaco-editor .view-lines")).toContainText("edited locally");
+  const downloadPromise=page.waitForEvent("download");
+  await page.locator(".workbook-runner").getByRole("button",{name:"Download",exact:true}).click();
+  expect((await downloadPromise).suggestedFilename()).toBe("wav_lab.py");
+  await page.getByRole("button",{name:"Reset to workbook code",exact:true}).click();
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem("voice-lab-progress")||"{}").workbook_code_a03?.["wav_lab.py"])).toContain("# wav_lab.py");
+});

@@ -1,0 +1,16 @@
+[
+  {
+    "code": "a07",
+    "filename": "rtp_lab.py",
+    "success": true,
+    "output": "seq gap: 412 -> 414 (1 missing)\r\ntimestamp step 320 at seq 414 (marker=0)\r\ntimestamp step 4160 at seq 420 (marker=1)\r\nseq 425: arrived 35 ms after previous, expected 20\r\nseq 426: arrived 5 ms after previous, expected 20\r\nexpected 30, received 29, lost 1\r\n",
+    "errors": []
+  },
+  {
+    "code": "a14",
+    "filename": "jitter_lab.py",
+    "success": true,
+    "output": "seq 425: D = +120 units (+15.0 ms) -> J = 7.5 units (0.94 ms)\r\nseq 426: D = -120 units (-15.0 ms) -> J = 14.5 units (1.82 ms)\r\nfinal jitter: 12.0 timestamp units = 1.50 ms\r\n",
+    "errors": []
+  }
+]
