@@ -143,9 +143,11 @@ PAGES = {
 }
 
 st.set_page_config(page_title="Voice Lab", layout="wide")
+st.html(Path(__file__).with_name(".streamlit") / "clay.css")
 for key in ("status", "logs", "why"):
     st.session_state.setdefault(key, {})
 
 st.sidebar.radio("Language / Zabaan", ["Simple English", "Roman Urdu"], key="lang")
 page = st.sidebar.radio("Menu", list(PAGES), key="page")
-PAGES[page]()
+with st.container(key="voice-lab-page"):
+    PAGES[page]()
