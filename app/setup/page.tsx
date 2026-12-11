@@ -98,68 +98,80 @@ export default function Setup() {
   const flowAt = rec.test16k ? 4 : converting ? 2 : pending ? 1 : 0;
 
   return (
-    <div>
-      <h1>Setup / Recording</h1>
-      <ol className="flow" aria-label="Steps">
-        {FLOW.map((f, i) => (
-          <li key={f} className={i < flowAt ? "done" : i === flowAt ? "on" : ""} aria-current={i === flowAt ? "step" : undefined}>
-            {i < flowAt ? <Icon name="check" /> : <b>{i + 1}</b>} {f}
-          </li>
-        ))}
-      </ol>
-      <p>
-        {T(
-          "Record a few seconds of your own voice. The lessons use it. (Use only your own voice and no private information.)",
-          "Apni awaaz ke chand second record karein. Lessons use istemal karte hain. (Sirf apni awaaz aur koi zaati maloomat nahi.)",
-        )}
-      </p>
-      <Callout kind="info" icon="mic">
-        {T(
-          "Your recording stays inside this browser tab. It is never uploaded anywhere, and it is gone when you reload the page.",
-          "Aap ki recording sirf is browser tab mein rehti hai. Ye kahin upload nahi hoti, aur page reload karne par chali jati hai.",
-        )}
-      </Callout>
+    <div className="bento-page">
+      <header className="hero">
+        <h1>Setup / Recording</h1>
+        <ol className="flow" aria-label="Steps">
+          {FLOW.map((f, i) => (
+            <li key={f} className={i < flowAt ? "done" : i === flowAt ? "on" : ""} aria-current={i === flowAt ? "step" : undefined}>
+              {i < flowAt ? <Icon name="check" /> : <b>{i + 1}</b>} {f}
+            </li>
+          ))}
+        </ol>
+        <p>
+          {T(
+            "Record a few seconds of your own voice. The lessons use it. (Use only your own voice and no private information.)",
+            "Apni awaaz ke chand second record karein. Lessons use istemal karte hain. (Sirf apni awaaz aur koi zaati maloomat nahi.)",
+          )}
+        </p>
+        <Callout kind="info" icon="mic">
+          {T(
+            "Your recording stays inside this browser tab. It is never uploaded anywhere, and it is gone when you reload the page.",
+            "Aap ki recording sirf is browser tab mein rehti hai. Ye kahin upload nahi hoti, aur page reload karne par chali jati hai.",
+          )}
+        </Callout>
 
-      <h2>{T("Checks", "Jaanch")}</h2>
-      <ul className="checklist">
-        {checks.map(([text, ok]) => (
-          <li key={text}>
-            {ok === null ? <Badge icon="circle">…</Badge> : ok ? <Badge kind="ok" icon="check">OK</Badge> : <Badge kind="err" icon="x">No</Badge>}
-            <span>{text}</span>
-          </li>
-        ))}
-      </ul>
+      </header>
+      <div className="bento-grid bento-grid-asymmetric">
+        <section className="card bento-feature">
+          <h2>{T("Checks", "Jaanch")}</h2>
+          <ul className="checklist">
+            {checks.map(([text, ok]) => (
+              <li key={text}>
+                {ok === null ? <Badge icon="circle">{T("Checking", "Jaanch jari")}</Badge> : ok ? <Badge kind="ok" icon="check">OK</Badge> : <Badge kind="err" icon="x">No</Badge>}
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
 
-      <h2>{T("Record from the microphone", "Microphone se record karein")}</h2>
-      {!recording ? (
-        <Button kind="primary" onClick={start} disabled={micOk === false}><Icon name="mic" /> {T("Start recording", "Recording shuru karein")}</Button>
-      ) : (
-        <Button onClick={stop}><Icon name="pause" /> {T("Stop", "Rokein")}</Button>
-      )}
-      {recording && <span className="caption"> {T("Recording... speak for a few seconds.", "Record ho raha hai... chand second boliye.")}</span>}
-      {recording && (
-        <div className="meter" role="meter" aria-label="Input level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level * 100)} style={{ marginTop: 8 }}>
-          <div style={{ width: Math.min(100, level * 140) + "%", background: level > 0.95 ? "var(--err)" : "var(--ok)" }} />
-        </div>
-      )}
+        </section>
+        <section className="card">
+          <h2>{T("Record from the microphone", "Microphone se record karein")}</h2>
+          {!recording ? (
+            <Button kind="primary" onClick={start} disabled={micOk === false}><Icon name="mic" /> {T("Start recording", "Recording shuru karein")}</Button>
+          ) : (
+            <Button onClick={stop}><Icon name="pause" /> {T("Stop", "Rokein")}</Button>
+          )}
+          {recording && <span className="caption"> {T("Recording... speak for a few seconds.", "Record ho raha hai... chand second boliye.")}</span>}
+          {recording && (
+            <div className="meter" role="meter" aria-label="Input level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level * 100)} style={{ marginTop: 8 }}>
+              <div style={{ width: Math.min(100, level * 140) + "%", background: level > 0.95 ? "var(--err)" : "var(--ok)" }} />
+            </div>
+          )}
 
-      <h2>{T("Or upload a file", "Ya file upload karein")}</h2>
-      <input type="file" aria-label={T("Or upload a file", "Ya file upload karein")} accept="audio/*,.wav,.m4a,.mp3,.ogg,.webm" onChange={(e) => onFile(e.target.files?.[0])} style={{ minHeight: 44 }} />
+        </section>
+        <section className="card">
+          <h2>{T("Or upload a file", "Ya file upload karein")}</h2>
+          <input type="file" aria-label={T("Or upload a file", "Ya file upload karein")} accept="audio/*,.wav,.m4a,.mp3,.ogg,.webm" onChange={(e) => onFile(e.target.files?.[0])} style={{ minHeight: 44 }} />
 
-      {pending && (
-        <div className="card stepin">
-          <div className="caption">{T("Ready to save:", "Save ke liye tayyar:")} {pending.name}</div>
-          <audio controls src={pending.url} style={{ width: "100%", maxWidth: 520 }} />
-          <div><Button kind="primary" onClick={save} disabled={converting}>{T("Save recording", "Recording save karein")}</Button></div>
-          {converting && <div className="running" role="status"><span className="caption">Converting to 16 kHz and 8 kHz…</span><Skeleton h={12} w="60%" /></div>}
-        </div>
-      )}
-      {msg && (msg.ok ? <Good>{msg.text}</Good> : <ErrorState title={msg.text.split(": ")[0]} details={msg.text} />)}
+          {pending && (
+            <div className="card stepin">
+              <div className="caption">{T("Ready to save:", "Save ke liye tayyar:")} {pending.name}</div>
+              <audio controls src={pending.url} style={{ width: "100%", maxWidth: 520 }} />
+              <div><Button kind="primary" onClick={save} disabled={converting}>{T("Save recording", "Recording save karein")}</Button></div>
+              {converting && <div className="running" role="status"><span className="caption">Converting to 16 kHz and 8 kHz…</span><Skeleton h={12} w="60%" /></div>}
+            </div>
+          )}
+          {msg && (msg.ok ? <Good>{msg.text}</Good> : <ErrorState title={msg.text.split(": ")[0]} details={msg.text} />)}
 
-      <h2>{T("Current files", "Maujooda files")}</h2>
-      {rec.test16k && <Play x={rec.test16k} rate={16000} label="test_call" />}
-      {rec.voice8k && <Play x={rec.voice8k} rate={8000} label="voice_8k" />}
-      {!rec.test16k && !rec.voice8k && <Warn>{T("No recording yet.", "Abhi tak koi recording nahi.")}</Warn>}
+        </section>
+        <section className="card">
+          <h2>{T("Current files", "Maujooda files")}</h2>
+          {rec.test16k && <Play x={rec.test16k} rate={16000} label="test_call" />}
+          {rec.voice8k && <Play x={rec.voice8k} rate={8000} label="voice_8k" />}
+          {!rec.test16k && !rec.voice8k && <Warn>{T("No recording yet.", "Abhi tak koi recording nahi.")}</Warn>}
+        </section>
+      </div>
     </div>
   );
 }

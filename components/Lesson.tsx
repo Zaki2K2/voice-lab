@@ -210,14 +210,15 @@ export function Lesson({ lab, title, steps, remember, quiz, labTask }: { lab: st
   const lp = useLabProgress(lab);
   const prog = vals["prog_" + lab] as LabProgress | undefined;
   const answers = (vals[`quizv2_${lab}`] as (number | null)[] | undefined) ?? [];
-  const finished = quiz.length > 0 && quiz.every((_, i) => answers[i] !== null && answers[i] !== undefined);
+  const finished = (prog?.finished ?? false) ||
+    (quiz.length > 0 && quiz.every((_, i) => answers[i] !== null && answers[i] !== undefined));
 
   // record visited steps, the last time, and whether the quiz is finished
   useEffect(() => {
     if (!ready) return;
     const visited = prog?.visited ?? [];
     if (visited.includes(n) && (prog?.finished ?? false) === finished && prog?.total === total) return;
-    setVal("prog_" + lab, { visited: visited.includes(n) ? visited : [...visited, n], total, finished: finished || (prog?.finished ?? false), at: Date.now() } satisfies LabProgress);
+    setVal("prog_" + lab, { visited: visited.includes(n) ? visited : [...visited, n], total, finished, at: Date.now() } satisfies LabProgress);
   }, [ready, n, finished, total, lab, prog, setVal]);
 
   // keyboard: left / right arrows move between steps (not while a slider or field has focus)
@@ -235,12 +236,14 @@ export function Lesson({ lab, title, steps, remember, quiz, labTask }: { lab: st
   const visited = new Set(prog?.visited ?? []);
   return (
     <div className="lesson">
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span aria-hidden="true">/</span>
-        <span className="cur" aria-current="page">{lab.toUpperCase()}</span>
-      </nav>
-      <h1>{T(title)}</h1>
-      <p className="stepof" aria-live="polite">{T(`Step ${n + 1} of ${total} · ${T(all[n].title)}`, `Qadam ${n + 1} / ${total} · ${T(all[n].title)}`)}</p>
+      <header className="hero">
+        <nav className="crumbs" aria-label="Breadcrumb">
+          <Link href="/">Home</Link><span aria-hidden="true">/</span>
+          <span className="cur" aria-current="page">{lab.toUpperCase()}</span>
+        </nav>
+        <h1>{T(title)}</h1>
+        <p className="stepof" aria-live="polite">{T(`Step ${n + 1} of ${total} · ${T(all[n].title)}`, `Qadam ${n + 1} / ${total} · ${T(all[n].title)}`)}</p>
+      </header>
       <div className="stepnav">
         <Button data-back-top disabled={n === 0} title={T("Previous step (←)", "Pichla qadam (←)")} onClick={() => go(n - 1)}><Icon name="back" /> <span className="lbl">{T("Back", "Peechay")}</span></Button>
         <ol className="dots" ref={dotsRef} aria-label={T("Lesson progress", "Sabaq ki progress")}>

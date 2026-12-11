@@ -49,6 +49,27 @@ test.describe("every lesson: all steps, sliders, buttons, quiz", () => {
   }
 });
 
+test("retrying quiz answers preserves saved lesson completion without a render loop", async ({ page }) => {
+  const errors = watchErrors(page);
+  const completed = { visited: [6], total: 7, finished: true, at: 1700000000000 };
+  await page.addInitScript((progress) => {
+    localStorage.setItem("voice-lab-progress", JSON.stringify({
+      A05_step: 6,
+      prog_A05: progress,
+      quizv2_A05: [0, 0, 1],
+    }));
+  }, completed);
+
+  await page.goto("/a05");
+  await page.getByRole("button", { name: "Retry the wrong answers" }).click();
+  await expect(page.getByRole("radiogroup")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem("voice-lab-progress") ?? "{}");
+    return { answers: saved.quizv2_A05, progress: saved.prog_A05 };
+  })).toEqual({ answers: [null, null, null], progress: completed });
+  expect(errors).toEqual([]);
+});
+
 test("step navigation: top and bottom buttons, numbered dots, step text in both languages", async ({ page }) => {
   await page.goto("/a02");
   await expect(page.locator("main [data-next]")).toHaveCount(1);

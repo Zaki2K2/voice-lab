@@ -16,12 +16,14 @@ export function CourseMap() {
   const [filter, setFilter] = useState<Filter>("all");
   const FILTERS: [Filter, string][] = [["all", T("All", "Sab")], ["main", T("Main lessons only", "Sirf main lessons")], ["open", T("Not finished", "Mukammal nahi")]];
   return (
-    <div>
-      <h1>{T("Course map", "Course ka naqsha")}</h1>
-      <p>{T("Your companion for the Voltek course: goal, notes, widget, lab, check and review for every video.", "Voltek course ka saathi: har video ke liye maqsad, notes, widget, lab, check aur review.")}</p>
-      <div role="group" aria-label={T("Filter", "Filter")} style={{ display: "flex", flexWrap: "wrap" }}>
-        {FILTERS.map(([k, label]) => <button key={k} type="button" className={`btn ${filter === k ? "primary" : ""}`} aria-pressed={filter === k} onClick={() => setFilter(k)}>{label}</button>)}
-      </div>
+    <div className="bento-page">
+      <header className="hero">
+        <h1>{T("Course map", "Course ka naqsha")}</h1>
+        <p>{T("Your companion for the Voltek course: goal, notes, widget, lab, check and review for every video.", "Voltek course ka saathi: har video ke liye maqsad, notes, widget, lab, check aur review.")}</p>
+        <div role="group" aria-label={T("Filter", "Filter")} style={{ display: "flex", flexWrap: "wrap" }}>
+          {FILTERS.map(([k, label]) => <button key={k} type="button" className={`btn ${filter === k ? "primary" : ""}`} aria-pressed={filter === k} onClick={() => setFilter(k)}>{label}</button>)}
+        </div>
+      </header>
       {STAGES.map((s) => {
         const all = lessonsOf(s.id);
         const mains = all.filter(isMain);
@@ -29,7 +31,7 @@ export function CourseMap() {
         const total = s.totalItems ?? mains.length;
         const shown = all.filter((l) => (filter === "main" ? isMain(l) : filter === "open" ? !isFinished(prog[l.id], l) : true));
         return (
-          <section key={s.id} aria-labelledby={`st-${s.id}`}>
+          <section className="card course-stage" key={s.id} aria-labelledby={`st-${s.id}`}>
             <h2 id={`st-${s.id}`}>{s.title}</h2>
             <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
               <Badge kind="accent">{done} / {total}</Badge>
