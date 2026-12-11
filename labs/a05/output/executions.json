@@ -1,0 +1,23 @@
+[
+  {
+    "file": "generate_input.py",
+    "command": "uv run python generate_input.py",
+    "exitCode": 0,
+    "stdout": "Stand-in: generated, not the course file: test_call.wav\n",
+    "stderr": ""
+  },
+  {
+    "file": "loudness_lab.py",
+    "command": "uv run python loudness_lab.py",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "file": "measure_recording.py",
+    "command": "uv run python measure_recording.py",
+    "exitCode": 0,
+    "stdout": "Stand-in: generated, not the course file\nSilence (quiet room): overall -66.2 dBFS; median frame -66.2; max peak -52.6; full-scale samples/runs (0, 0)\nClear talker: overall -19.0 dBFS; median frame -23.5; max peak -9.6; full-scale samples/runs (0, 0)\nQuiet talker: overall -35.0 dBFS; median frame -39.5; max peak -25.6; full-scale samples/runs (0, 0)\nClipped talker: overall -14.3 dBFS; median frame -20.4; max peak 0.0; full-scale samples/runs (344, 20)\n",
+    "stderr": ""
+  }
+]

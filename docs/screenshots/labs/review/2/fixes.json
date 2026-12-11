@@ -1,0 +1,68 @@
+{
+  "errors": [],
+  "axe": [
+    {
+      "code": "a12",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "code": "a15",
+      "width": 390,
+      "lang": "ur",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "code": "a02",
+      "width": 1440,
+      "lang": "en",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "code": "a15",
+      "width": 1440,
+      "lang": "ur",
+      "theme": "dark",
+      "violations": []
+    }
+  ],
+  "overflow": [
+    {
+      "code": "a12",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "code": "a15",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "code": "a02",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "code": "a15",
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "screenshots": [
+    "docs/screenshots/labs/review/2/a12-390-en-light.jpg",
+    "docs/screenshots/labs/review/2/a15-390-ur-dark.jpg",
+    "docs/screenshots/labs/review/2/a02-1440-en-dark.jpg",
+    "docs/screenshots/labs/review/2/a15-1440-ur-dark.jpg"
+  ],
+  "answerGates": [
+    {
+      "code": "a12",
+      "comparisonsHidden": true,
+      "knowledgeHidden": true
+    }
+  ]
+}

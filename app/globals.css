@@ -57,6 +57,89 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-5) 0 var(--s-
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 [lang="ur-Latn"] { }
 
+/* Separate workbook Labs; existing lesson styles and progress remain independent. */
+.content.workbook-wide { max-width: 1440px; }
+.workbook-nav { margin-top: var(--s-4); border-top: 1px solid var(--line); padding-top: var(--s-3); }
+.workbook-nav summary { min-height: 44px; padding: 8px 12px; cursor: pointer; font-weight: 700; }
+.workbook-navlink { font-size: .88rem; align-items: start; }
+.workbook-navlink .icon { margin-top: 5px; }
+.workbook-navlink .caption { font-size: .78rem; font-weight: 600; }
+.workbook-home { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
+.workbook-home h2 { margin-top: var(--s-2); }
+.workbook-home .bar { min-width: 180px; }
+.workbook-kicker { display: block; color: var(--accent-text); font: 600 .8rem var(--mono); letter-spacing: .07em; margin-bottom: var(--s-3); }
+.workbook-header { padding: var(--s-5) 0; }
+.workbook-header h1 { max-width: 100%; overflow-wrap: anywhere; }
+.workbook-filters { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: end; margin: var(--s-5) 0; padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); }
+.workbook-filters label { display: grid; gap: var(--s-1); flex: 1; min-width: 140px; }
+.workbook-filters select { min-height: 44px; width: 100%; background: var(--surface); color: var(--fg); border: 1px solid var(--line-ui); border-radius: var(--r-1); padding: 8px; font: inherit; }
+.workbook-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--s-4); }
+.workbook-card { display: flex; flex-direction: column; text-decoration: none; color: var(--fg); margin: 0; min-width: 0; transition: border-color var(--t-fast); }
+.workbook-card:hover { border-color: var(--accent); }
+.workbook-card h2 { font-size: 1.2rem; margin-top: 0; }
+.workbook-card p { margin-bottom: var(--s-2); overflow-wrap: anywhere; }
+.workbook-card-bottom { display: flex; flex-wrap: wrap; gap: var(--s-2); justify-content: space-between; align-items: center; margin-top: auto; padding-top: var(--s-4); font-size: .85rem; }
+.workbook-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0,1.1fr); gap: var(--s-5); align-items: start; }
+.workbook-layout > div, .workbook-layout section { min-width: 0; }
+.workbook-layout .card { padding: var(--s-4); margin-top: 0; margin-bottom: var(--s-4); }
+.workbook-layout h2 { font-size: 1.15rem; margin: 0 0 var(--s-3); }
+.workbook-meta { margin: 0; }
+.workbook-meta > div { padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
+.workbook-meta > div:last-child { border: 0; }
+.workbook-meta dt { color: var(--muted); font-size: .85rem; }
+.workbook-meta dd { margin: var(--s-1) 0 0; }
+.workbook-steps { padding-left: 1.4em; }
+.workbook-steps li { margin: var(--s-3) 0; }
+.workbook-steps label { display: flex; gap: var(--s-3); align-items: start; cursor: pointer; }
+.workbook-steps input { flex: none; margin-top: 6px; width: 20px; height: 20px; accent-color: var(--accent); }
+.workbook-steps label { padding: 5px 0; min-height: 44px; }
+.workbook-page pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; font-size: .83rem; }
+.workbook-output { background: var(--surface-2); border: 1px solid var(--line); padding: var(--s-3); border-radius: var(--r-1); max-height: 620px; overflow-y: auto; }
+.workbook-output-tabs { display: flex; flex-wrap: wrap; margin-bottom: var(--s-3); }
+.workbook-output-tabs button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+.workbook-command { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-1); padding: var(--s-2); margin: var(--s-2) 0; }
+.workbook-command pre { margin: 0; }
+.workbook-command .btn { padding: 4px 12px; font-size: .8rem; }
+.workbook-layout textarea,.workbook-layout input:not([type="checkbox"]) { display: block; width: 100%; max-width: 100%; min-height: 44px; background: var(--surface); color: var(--fg); border: 1px solid var(--line-ui); border-radius: var(--r-1); padding: var(--s-2); font: inherit; }
+.workbook-layout textarea { min-height: 100px; resize: vertical; }
+.workbook-invite { display: grid; gap: var(--s-1); }
+.workbook-invite button { text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: var(--r-1); background: var(--surface-2); color: var(--fg); font: .8rem var(--mono); padding: 10px; min-height: 44px; cursor: pointer; }
+.workbook-invite button[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.workbook-answer { border-top: 1px solid var(--line); margin-top: var(--s-3); padding-top: var(--s-2); }
+.workbook-artifact { margin: var(--s-4) 0; }
+.workbook-artifact img,.workbook-artifact audio { max-width: 100%; height: auto; }
+.workbook-artifact audio { width: 100%; min-height: 44px; }
+.workbook-artifact figcaption { color: var(--muted); font-size: .85rem; }
+.workbook-annotation > div { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: var(--s-2); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.workbook-annotation > div > * { min-width: 0; overflow-wrap: anywhere; }
+.workbook-over-limit { color: var(--err); font-weight: 600; }
+.workbook-runner,.workbook-editor { min-width: 0; width: 100%; }
+.workbook-console { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow-y: auto; background: var(--surface-2); padding: var(--s-3); border-radius: var(--r-1); }
+.workbook-file-tabs,.workbook-run-controls { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.workbook-file-tabs .btn { font-size: .8rem; padding: 6px 10px; overflow-wrap: anywhere; max-width: 100%; }
+.workbook-editor { margin: var(--s-3) 0; border: 1px solid var(--line-ui); border-radius: var(--r-1); overflow: hidden; }
+.workbook-artifacts img,.workbook-artifacts audio { max-width: 100%; }
+.workbook-artifacts figure { margin: var(--s-3) 0; }
+.workbook-mode { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+.workbook-fact { border-left: 4px solid var(--accent); }
+.workbook-fact dl > div { margin: var(--s-3) 0; }
+.workbook-fact dt { font-weight: 700; color: var(--accent-text); }
+.workbook-fact dd { margin: 0; }
+.workbook-comparison { border-top: 1px solid var(--line); padding: var(--s-3) 0; overflow-wrap: anywhere; }
+.workbook-diagram { margin: var(--s-3) 0; padding: var(--s-2); background: var(--surface-2); border-radius: var(--r-2); }
+.workbook-diagram svg { width: 100%; height: auto; color: var(--fg); }
+.workbook-diagram text { fill: var(--fg); font: 14px var(--font); }
+.workbook-diagram .wb-svg-title { font-weight: 700; }
+.wb-svg-line { fill: none; stroke: var(--accent-text); stroke-width: 2; }
+.wb-svg-card { fill: var(--surface); stroke: var(--line-strong); }
+.workbook-diagram figcaption { font-size: .8rem; color: var(--muted); }
+.workbook-footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-5); }
+.workbook-footer nav { display: flex; flex-wrap: wrap; margin-left: auto; }
+.workbook-footer nav a { font-size: .85rem; overflow-wrap: anywhere; }
+@media(max-width:1200px) { .workbook-cards { grid-template-columns: repeat(2,minmax(0,1fr)); } .workbook-layout { gap: var(--s-4); } }
+@media(max-width:1100px) { .workbook-layout { grid-template-columns: minmax(0,1fr); } }
+@media(max-width:560px) { .workbook-cards { grid-template-columns: minmax(0,1fr); } .workbook-home { flex-direction: column; align-items: start; } .workbook-annotation > div { grid-template-columns: minmax(0,1fr); } .workbook-annotation-head { display: none !important; } .workbook-footer nav { margin-left: 0; } .workbook-footer nav a { width: 100%; } }
+
 /* ------------------------------------------------------------------ shell */
 .topbar { position: sticky; top: 0; z-index: 30; height: var(--topbar-h); display: flex; align-items: center; gap: var(--s-3); padding: 0 var(--s-4); background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .brand { font-weight: 700; font-size: 1.1rem; color: var(--fg); text-decoration: none; display: flex; align-items: center; gap: var(--s-2); white-space: nowrap; }

@@ -1,0 +1,79 @@
+{
+  "status": "stand-in",
+  "console": "$ uv run python generate_raw.py\nStand-in: generated, not the course file: raw.txt (workbook frame examples)\n\n\n$ uv run python generate_ws_capture.py\ntext reply: Hello\nbinary reply: 00010203\n\nCapturing on 'Adapter for loopback traffic capture'\n\n0 packets captured\n\n\n\n\n[stderr]\nNo HTTP/WebSocket packets captured: capture unavailable; echo script still ran.\n\n\n$ uv run python generate_standin_capture.py\nStand-in: generated, not the course file: ws.pcap (20 synthetic workbook frames; not a live capture)\n\n\n$ uv run python decode.py\nRFC 6455 example: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nmy capture      : PG/9ywJfV4CJo3OKjyUiLx8cQFw= (server sent PG/9ywJfV4CJo3OKjyUiLx8cQFw=)\nframe 8: 818567a2c1c42fc7ada808 -> FIN=1 opcode=1 masked=1 key=67a2c1c4 payload=b'Hello'\nframe 9: 810548656c6c6f -> FIN=1 opcode=1 masked=0 key=- payload=b'Hello'\nframe 13: 88829d95196c9e7d -> FIN=1 opcode=8 masked=1 key=9d95196c payload=b'\\x03\\xe8'\nframe 16: 880203e8 -> FIN=1 opcode=8 masked=0 key=- payload=b'\\x03\\xe8'\nlesson's masking key: 37 fa 21 3d 37\n",
+  "artifacts": [
+    {
+      "name": "raw.txt",
+      "path": "/lab-results/a16/raw.txt",
+      "description": "Stand-in: generated, not the course file. Generated lab output: raw.txt"
+    },
+    {
+      "name": "ws.pcap",
+      "path": "/lab-results/a16/ws.pcap",
+      "description": "Stand-in: generated, not the course file. Generated lab output: ws.pcap"
+    },
+    {
+      "name": "ws_capture.txt",
+      "path": "/lab-results/a16/ws_capture.txt",
+      "description": "Stand-in: generated, not the course file. Generated lab output: ws_capture.txt"
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "Decoded workbook frame example (p.37)",
+      "workbook": "s3pPLMBiTxaQ9kYGzzhZRbK+xOo=",
+      "actual": "s3pPLMBiTxaQ9kYGzzhZRbK+xOo=",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Decoded workbook frame example (p.37)",
+      "workbook": "PG/9ywJfV4CJo3OKjyUiLx8cQFw=",
+      "actual": "PG/9ywJfV4CJo3OKjyUiLx8cQFw=",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Decoded workbook frame example (p.37)",
+      "workbook": "opcode=1 masked=1",
+      "actual": "opcode=1 masked=1",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Decoded workbook frame example (p.37)",
+      "workbook": "opcode=1 masked=0",
+      "actual": "opcode=1 masked=0",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Decoded workbook frame example (p.37)",
+      "workbook": "opcode=8 masked=1",
+      "actual": "opcode=8 masked=1",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Decoded workbook frame example (p.37)",
+      "workbook": "opcode=8 masked=0",
+      "actual": "opcode=8 masked=0",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Decoded workbook frame example (p.37)",
+      "workbook": "37 fa 21 3d 37",
+      "actual": "37 fa 21 3d 37",
+      "match": true,
+      "reason": ""
+    }
+  ],
+  "blockers": [
+    "generate_ws_capture.py: No HTTP/WebSocket packets captured: capture unavailable; echo script still ran.\n",
+    "Live loopback capture returned 0 packets despite the echo exchange executing. ws.pcap is instead explicitly generated from the workbook 20-frame transcript; live packet timings/keys have not been verified.",
+    "Live loopback capture returned 0 packets despite the echo exchange executing. ws.pcap is instead explicitly generated from the workbook 20-frame transcript; live packet timings/keys have not been verified."
+  ],
+  "recordedAt": "2026-12-11T13:59:48.761871+00:00",
+  "standIn": "Stand-in: generated, not the course file"
+}

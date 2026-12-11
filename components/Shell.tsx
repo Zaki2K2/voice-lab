@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Button, Dialog, Icon, IconButton, Kbd, Progress, ProgressRing, Toasts, type IconName } from "@/components/ds";
 import { Palette } from "@/features/search/Palette";
 import { dueCount, type Card } from "@/features/review/schedule";
+import { WorkbookNavigation } from "@/features/workbook/navigation";
 import { COURSE, useCourseProgress, useLabProgress, useLang, useStore, useT } from "@/lib/state";
 
 export const PAGES = [
@@ -127,12 +128,13 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link1 href="/review" icon="spark" path={path}>{T("Review", "Review")}</Link1>
             <div className="group">{T("Lessons", "Sabaq")}</div>
             {COURSE.map((c) => <LabLink key={c.id} c={c} path={path} />)}
+            <WorkbookNavigation />
           </nav>
-          <p className="note">Everything runs in your browser. Your recording never leaves your computer.</p>
+          <p className="note">{path.startsWith("/labs") ? T("Local runner only works on your own computer.", "Local runner sirf aap ke apne computer par chalta hai.") : "Everything runs in your browser. Your recording never leaves your computer."}</p>
           <Button className="ghost" onClick={() => setConfirm(true)}><Icon name="reset" /> {T("Reset progress", "Progress reset karein")}</Button>
         </aside>
         <main className={`main ${/^\/a0\d/.test(path) ? "lessonpage" : ""}`} id="main" tabIndex={-1} lang={lang === "ur" ? "ur-Latn" : "en"}>
-          <div className={`content page-in ${/^\/a0\d/.test(path) ? "wide" : "narrow"}`} key={path}>{children}</div>
+          <div className={`content page-in ${path.startsWith("/labs") ? "workbook-wide" : /^\/a0\d/.test(path) ? "wide" : "narrow"}`} key={path}>{children}</div>
         </main>
       </div>
       <Dialog open={help} onClose={() => setHelp(false)} title={T("Keyboard shortcuts", "Keyboard shortcuts")} actions={<Button kind="primary" onClick={() => setHelp(false)}>{T("Close", "Band karein")}</Button>}>

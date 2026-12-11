@@ -1,0 +1,133 @@
+{
+  "screenshots": [
+    "docs/screenshots/labs/review/1/a12-390-en-light.jpg",
+    "docs/screenshots/labs/review/1/a13-390-en-light.jpg",
+    "docs/screenshots/labs/review/1/a17-390-en-light.jpg",
+    "docs/screenshots/labs/review/1/a12-390-ur-dark.jpg",
+    "docs/screenshots/labs/review/1/a15-390-ur-dark.jpg",
+    "docs/screenshots/labs/review/1/a02-1024-en-dark.jpg",
+    "docs/screenshots/labs/review/1/a09-1024-en-dark.jpg",
+    "docs/screenshots/labs/review/1/overview-1024-ur-light.jpg",
+    "docs/screenshots/labs/review/1/a10-1024-ur-light.jpg",
+    "docs/screenshots/labs/review/1/a01-1440-en-light.jpg",
+    "docs/screenshots/labs/review/1/a09-1440-en-light.jpg",
+    "docs/screenshots/labs/review/1/a11-1440-en-light.jpg",
+    "docs/screenshots/labs/review/1/a15-1440-ur-dark.jpg"
+  ],
+  "violations": [
+    {
+      "code": "a15",
+      "width": 390,
+      "lang": "ur",
+      "theme": "dark",
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".view-line:nth-child(1) > span > .mtk7"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #608b4e, background color: #1e1e1e, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".view-line:nth-child(2) > span > .mtk7"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #608b4e, background color: #1e1e1e, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".view-line:nth-child(3) > span > .mtk7"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #608b4e, background color: #1e1e1e, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".view-line:nth-child(6) > span > .mtk7"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #608b4e, background color: #1e1e1e, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".view-line:nth-child(7) > span > .mtk7"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #608b4e, background color: #1e1e1e, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    },
+    {
+      "code": "a15",
+      "width": 1440,
+      "lang": "ur",
+      "theme": "dark",
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".view-line:nth-child(1) > span > .mtk7:nth-child(1)"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #608b4e, background color: #1e1e1e, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".view-line:nth-child(2) > span > .mtk7"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #608b4e, background color: #1e1e1e, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".view-line:nth-child(4) > span > .mtk7"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #608b4e, background color: #1e1e1e, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".view-line:nth-child(18) > span > .mtk7:nth-child(1)"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #608b4e, background color: #1e1e1e, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".view-line:nth-child(18) > span > .mtk7:nth-child(2)"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #608b4e, background color: #1e1e1e, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".view-line:nth-child(19) > span > .mtk7"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #608b4e, background color: #1e1e1e, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    }
+  ],
+  "overflow": [],
+  "errors": [
+    "Property description must be an object: undefined",
+    "Property description must be an object: undefined",
+    "Property description must be an object: undefined",
+    "Property description must be an object: undefined",
+    "Property description must be an object: undefined"
+  ],
+  "keyboard": [
+    {
+      "test": "A12 reveal by Enter",
+      "pass": false
+    },
+    {
+      "test": "A10 header by Enter",
+      "pass": true
+    }
+  ],
+  "interactions": [
+    {
+      "test": "A12 answer persisted",
+      "pass": true
+    },
+    {
+      "test": "A17 counter updates",
+      "pass": true
+    }
+  ]
+}

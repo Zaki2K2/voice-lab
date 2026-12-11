@@ -1,0 +1,30 @@
+[
+  {
+    "file": "generate_raw.py",
+    "command": "uv run python generate_raw.py",
+    "exitCode": 0,
+    "stdout": "Stand-in: generated, not the course file: raw.txt (workbook frame examples)\n",
+    "stderr": ""
+  },
+  {
+    "file": "generate_ws_capture.py",
+    "command": "uv run python generate_ws_capture.py",
+    "exitCode": 1,
+    "stdout": "text reply: Hello\nbinary reply: 00010203\n\nCapturing on 'Adapter for loopback traffic capture'\n\n0 packets captured\n\n\n\n",
+    "stderr": "No HTTP/WebSocket packets captured: capture unavailable; echo script still ran.\n"
+  },
+  {
+    "file": "generate_standin_capture.py",
+    "command": "uv run python generate_standin_capture.py",
+    "exitCode": 0,
+    "stdout": "Stand-in: generated, not the course file: ws.pcap (20 synthetic workbook frames; not a live capture)\n",
+    "stderr": ""
+  },
+  {
+    "file": "decode.py",
+    "command": "uv run python decode.py",
+    "exitCode": 0,
+    "stdout": "RFC 6455 example: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nmy capture      : PG/9ywJfV4CJo3OKjyUiLx8cQFw= (server sent PG/9ywJfV4CJo3OKjyUiLx8cQFw=)\nframe 8: 818567a2c1c42fc7ada808 -> FIN=1 opcode=1 masked=1 key=67a2c1c4 payload=b'Hello'\nframe 9: 810548656c6c6f -> FIN=1 opcode=1 masked=0 key=- payload=b'Hello'\nframe 13: 88829d95196c9e7d -> FIN=1 opcode=8 masked=1 key=9d95196c payload=b'\\x03\\xe8'\nframe 16: 880203e8 -> FIN=1 opcode=8 masked=0 key=- payload=b'\\x03\\xe8'\nlesson's masking key: 37 fa 21 3d 37\n",
+    "stderr": ""
+  }
+]

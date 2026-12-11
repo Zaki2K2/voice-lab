@@ -1,0 +1,16 @@
+[
+  {
+    "file": "generate_input.py",
+    "command": "uv run python generate_input.py",
+    "exitCode": 0,
+    "stdout": "Stand-in: generated, not the course file: test_call.pcap (29 received / 30 planned)\n",
+    "stderr": ""
+  },
+  {
+    "file": "rtp_lab.py",
+    "command": "uv run python rtp_lab.py",
+    "exitCode": 0,
+    "stdout": "seq gap: 412 -> 414 (1 missing)\ntimestamp step 320 at seq 414 (marker=0)\ntimestamp step 4160 at seq 420 (marker=1)\nseq 425: arrived 35 ms after previous, expected 20\nseq 426: arrived 5 ms after previous, expected 20\nexpected 30, received 29, lost 1\n",
+    "stderr": ""
+  }
+]

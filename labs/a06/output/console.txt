@@ -1,0 +1,8 @@
+$ uv run python resample_lab.py
+
+
+$ uv run python measure_files.py
+bug1_chipmunk.wav: rate 16000, samples 16000, duration 1.00 s, main tone 880 Hz
+bug2_slow.wav: rate 8000, samples 32000, duration 4.00 s, main tone 220 Hz
+fix1_label.wav: rate 8000, samples 16000, duration 2.00 s, main tone 440 Hz
+fix2_resample.wav: rate 16000, samples 32000, duration 2.00 s, main tone 440 Hz

@@ -1,0 +1,72 @@
+{
+  "status": "stand-in",
+  "console": "$ uv run python generate_input.py\nStand-in: generated, not the course file: test_call.pcap (29 received / 30 planned)\n\n\n$ uv run python rtp_lab.py\nseq gap: 412 -> 414 (1 missing)\ntimestamp step 320 at seq 414 (marker=0)\ntimestamp step 4160 at seq 420 (marker=1)\nseq 425: arrived 35 ms after previous, expected 20\nseq 426: arrived 5 ms after previous, expected 20\nexpected 30, received 29, lost 1\n",
+  "artifacts": [
+    {
+      "name": "test_call.pcap",
+      "path": "/lab-results/a07/test_call.pcap",
+      "description": "Stand-in: generated, not the course file. Generated lab output: test_call.pcap"
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "Lost packets (p.12)",
+      "workbook": "1",
+      "actual": "1",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Received packets (p.12)",
+      "workbook": "29",
+      "actual": "29",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Lost seq (p.12)",
+      "workbook": "413",
+      "actual": "413",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Lost timestamp step (p.12)",
+      "workbook": "320",
+      "actual": "320",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Pause step (p.12)",
+      "workbook": "4160",
+      "actual": "4160",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Pause marker (p.12)",
+      "workbook": "1",
+      "actual": "1",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Late arrival (p.12)",
+      "workbook": "35 ms",
+      "actual": "35 ms",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Catch-up arrival (p.12)",
+      "workbook": "5 ms",
+      "actual": "5 ms",
+      "match": true,
+      "reason": ""
+    }
+  ],
+  "blockers": [],
+  "recordedAt": "2026-12-11T13:55:48.567727+00:00",
+  "standIn": "Stand-in: generated, not the course file"
+}

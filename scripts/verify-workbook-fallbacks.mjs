@@ -1,0 +1,31 @@
+import { chromium } from "@playwright/test";
+import { mkdirSync, writeFileSync } from "node:fs";
+const folder = "docs/screenshots/labs/runner/2";
+mkdirSync(folder, { recursive: true });
+const browser = await chromium.launch({ channel: "chrome", headless: true });
+const cases = [["a03", "wav_lab.py"], ["a05", "measure_recording.py"], ["a10", "sip_headers_lab.py"], ["sip-lesson-1", "sip_retransmit_lab.py"], ["a11", "sip_codes_lab.py"], ["a12", "sdp_lab.py"], ["a14", "buffer_sim.py"], ["a15", "ice_lab.py"], ["a16", "decode.py"], ["a17", "a17_lab.py"]].filter(([code]) => !process.env.CASES || process.env.CASES.split(",").includes(code));
+const result = [];
+for (const [code, filename] of cases) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.route("**/api/labs/*/run", (route) => route.request().method() === "GET" ? route.fulfill({ status: 403, contentType: "application/json", body: '{"enabled":false}' }) : route.continue());
+  await page.goto(`http://localhost:3200/labs/${code}`);
+  const section = page.locator(".workbook-runner");
+  await section.getByRole("button", { name: filename, exact: true }).click();
+  const button = section.getByRole("button", { name: "Run", exact: true });
+  await button.click();
+  await section.getByText("✓ Run completed", { exact: true }).waitFor({ timeout: 65000 }).catch(() => {});
+  const output = await section.locator(".workbook-console").innerText();
+  const success = await section.getByText("✓ Run completed", { exact: true }).isVisible();
+  await section.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${folder}/${code}-browser-390-en-light.jpg`, fullPage: true, type: "jpeg", quality: 72 });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+  result.push({ code, filename, success, output, errors, overflow });
+  writeFileSync(`${folder}/results-${process.env.CASES || "all"}.json`, JSON.stringify(result, null, 2));
+  console.log(code, success ? "PASS" : "FAIL", output.slice(0, 120), "overflow:", overflow, "errors:", errors.length);
+  await page.close();
+}
+writeFileSync(`${folder}/results.json`, JSON.stringify(result, null, 2));
+await browser.close();
+if (result.some((run) => !run.success || run.errors.length || run.overflow)) process.exitCode = 1;

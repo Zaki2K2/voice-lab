@@ -1,0 +1,9 @@
+WebRTC is a peer-to-peer media stack: it needs ICE with STUN and TURN to cross NATs,
+a DTLS handshake to agree keys, SRTP for the media, and signalling we would have to
+build ourselves. Our path is Telnyx to our bot server, two data-center machines with
+public addresses, so there is no NAT to traverse and nothing for ICE to do. Telnyx opens
+one WSS connection on port 443, which passes firewalls, and streams simple JSON
+messages with base64 PCMU audio natively, so we write no ICE, DTLS or SRTP code.
+The cost is TCP head-of-line blocking, which is rare on a clean data-center link; if callers
+joined from browsers or mobile apps on lossy networks, WebRTC would win and we
+would use it on that leg.

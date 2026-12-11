@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "diagrams": [
+    "docs/screenshots/labs/review/2/a01-diagram-1.png",
+    "docs/screenshots/labs/review/2/a09-diagram-1.png",
+    "docs/screenshots/labs/review/2/a09-diagram-2.png",
+    "docs/screenshots/labs/review/2/a11-diagram-1.png",
+    "docs/screenshots/labs/review/2/a11-diagram-2.png"
+  ],
+  "tests": [
+    "A12 keyboard reveal passed",
+    "A12 hide answers passed",
+    "A12 live local run passed"
+  ]
+}

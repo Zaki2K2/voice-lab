@@ -1,0 +1,22 @@
+[
+  {
+    "code": "a05",
+    "filename": "measure_recording.py",
+    "success": false,
+    "output": "Loading Pillow, contourpy, cycler, fonttools, kiwisolver, matplotlib, numpy, packaging, pyparsing, python-dateutil, pytz, six\nFailed to load Pillow, contourpy, cycler, fonttools, kiwisolver, matplotlib, numpy, packaging, pyparsing, python-dateutil, pytz, six\nThe following error occurred while loading matplotlib:\nFailed to construct 'URL': Invalid base URL\nThe following error occurred while loading contourpy:\nFailed to construct 'URL': Invalid base URL\nThe following error occurred while loading numpy:\nFailed to construct 'URL': Invalid base URL\nThe following error occurred while loading cycler:\nFailed to construct 'URL': Invalid base URL\nThe following error occurred while loading six:\nFailed to construct 'URL': Invalid base URL\nThe following error occurred while loading fonttools:\nFailed to construct 'URL': Invalid base URL\nThe following error occurred while loading kiwisolver:\nFailed to construct 'URL': Invalid base URL\nThe following error occurred while loading packaging:\nFailed to construct 'URL': Invalid base URL\nThe following error occurred while loading Pillow:\nFailed to construct 'URL': Invalid base URL\nThe following error occurred while loading pyparsing:\nFailed to construct 'URL': Invalid base URL\nThe following error occurred while loading python-dateutil:\nFailed to construct 'URL': Invalid base URL\nThe following error occurred while loading pytz:\nFailed to construct 'URL': Invalid base URL\nPythonError: Traceback (most recent call last):\n  File \"/lib/python314.zip/_pyodide/_base.py\", line 619, in eval_code_async\n    await CodeRunner(\n    ...<10 lines>...\n    .run_async(globals, locals)\n  File \"/lib/python314.zip/_pyodide/_base.py\", line 420, in run_async\n    coroutine = eval(self.code, globals, locals)\n  File \"<exec>\", line 3, in <module>\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"measure_recording.py\", line 2, in <module>\n    from loudness_lab import load, measure, clip_report, dbfs\n  File \"/workbook/loudness_lab.py\", line 2, in <module>\n    import numpy as np, wave\nModuleNotFoundError: No module named 'numpy'\nThe module 'numpy' is included in the Pyodide distribution, but it is not installed.\nYou can install it by calling:\n  await micropip.install(\"numpy\") in Python, or\n  await pyodide.loadPackage(\"numpy\") in JavaScript\nSee https://pyodide.org/en/stable/usage/loading-packages.html for more details.\n\n",
+    "errors": [
+      "Property description must be an object: undefined"
+    ],
+    "overflow": false
+  },
+  {
+    "code": "a11",
+    "filename": "sip_codes_lab.py",
+    "success": true,
+    "output": "100 Trying: provisional (not final, more coming)\n183 Session Progress: provisional (not final, more coming)\n200 OK: success (final)\n407 Proxy Authentication Required: client error (final)\n486 Busy Here: client error (final)\n487 Request Terminated: client error (final)\n488 Not Acceptable Here: client error (final)\n603 Decline: global failure (final)\nProxy-Authorization: Digest username=\"alice\", realm=\"sip.example.com\",\n  nonce=\"84a4cc6f3082121f32b42a2187831a9e\", uri=\"sip:bob@example.com\", response=\"917a4fa131f0ee5e9cadea6b7d01b7b0\"\npassword appears in header: False\n",
+    "errors": [
+      "Property description must be an object: undefined"
+    ],
+    "overflow": false
+  }
+]

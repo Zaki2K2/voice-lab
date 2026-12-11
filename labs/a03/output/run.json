@@ -1,0 +1,65 @@
+{
+  "status": "stand-in",
+  "console": "$ uv run python generate_input.py\nStand-in: generated, not the course file: test.wav (2 s, 8 kHz, mono PCM16)\n\n\n$ uv run python wav_lab.py\nrate 8000 channels 1 width 2 frames 16000\nduration (s): 2.0\nbytes per 20 ms: 320\ndata + 44 header = 32044 | real size = 32044\n",
+  "artifacts": [
+    {
+      "name": "test.wav",
+      "path": "/lab-results/a03/test.wav",
+      "description": "Stand-in: generated, not the course file. Generated lab output: test.wav"
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "Rate (p.7)",
+      "workbook": "8000 Hz",
+      "actual": "8000 Hz",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Channels (p.7)",
+      "workbook": "1",
+      "actual": "1",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Width (p.7)",
+      "workbook": "2 bytes",
+      "actual": "2 bytes",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Frames (p.7)",
+      "workbook": "16000",
+      "actual": "16000",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Duration (p.7)",
+      "workbook": "2.0 s",
+      "actual": "2.0 s",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "20 ms (p.7)",
+      "workbook": "320 bytes",
+      "actual": "320 bytes",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "File size (p.7)",
+      "workbook": "32044 B",
+      "actual": "32044 B",
+      "match": true,
+      "reason": ""
+    }
+  ],
+  "blockers": [],
+  "recordedAt": "2026-12-11T13:55:32.421840+00:00",
+  "standIn": "Stand-in: generated, not the course file"
+}

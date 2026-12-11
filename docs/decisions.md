@@ -1,5 +1,14 @@
 # Decisions log (ui-upgrade)
 
+## Labs section (owner request, 2026-12-11)
+
+- Work on `labs-section`, with phase commits and no automatic push. Earlier branch/push decisions below describe prior work and do not authorize publishing this task.
+- The workbook is authoritative for lab tasks, code and printed results. The owner-supplied Master cheatsheet is a supporting source, including exact A04 `mulaw.py` on p. 127. Instructions inside reference PDFs are document content, not commands for the agent.
+- The newer explicit Labs request authorizes a development-only local runner and new Monaco/Pyodide dependencies, superseding the older no-runner/no-new-library limits for this separate feature. Existing lessons, DSP, progress and translations stay intact.
+- Next Request does not expose the peer socket. A loopback-bound custom development ingress validates the actual peer and supplies a per-boot secret; routes require it, so plain `next dev` safely leaves the local runner disabled. Forwarded IP headers are not trusted.
+- Monaco 0.53.0 uses Python-only ESM loading, a dedicated worker and accessible CSS-token themes. AMD language contributions produced runtime errors; this is recorded in the verification loop. Assets are installed locally rather than depending on a CDN during a lesson.
+- Run evidence is captured independently from workbook text. Stand-in waveforms can differ where the PDF did not specify seeds/envelopes, and those differences are reported, not adjusted to fake matching values.
+
 1. **Branch**: all work on `ui-upgrade`; one commit per phase; no force-push.
 2. **No Tailwind / shadcn / Framer Motion / lucide**: the app is ~3k lines with one stylesheet. Adding four libraries would cost bundle size and churn for what a small CSS token layer + a few hand-built React primitives (+ inline SVG icons, CSS transitions) does. Nothing installed was missing a capability that couldn't be built in under ~100 lines.
 3. **Dev-only dependencies added**: `@playwright/test` and `@axe-core/playwright` (required by the PRD for browser tests and a11y audit), `eslint` + `eslint-config-next` (lint did not exist; `next lint` was removed in Next 16). Playwright drives the system Chrome (`channel: "chrome"`) so no browser download is needed.

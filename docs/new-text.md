@@ -72,3 +72,130 @@ No plots.
 | Plot accessible name (`components/Plot.tsx`, line plot), fallback when it has no title or labels | plot | plot |
 | Plot accessible name, axis words | x axis: {label}, from {a} to {b} / y axis: {label}, from {a} to {b} | x axis (ufuqi): {label}, {a} se {b} tak / y axis (khari): {label}, {a} se {b} tak |
 | Bar chart accessible name | y axis: / x axis: / (highlighted) | y axis (khari): / x axis (ufuqi): / (numayan) |
+
+
+## NEW(text): separate Labs section
+
+Educational content comes from the workbook; master-source supplements and implementation helpers are attributed in `docs/lab-execution-report.md`. New operational prose includes execution provenance captions, local-runner explanations, stand-in descriptions, comparison differences, source/reveal guidance, empty/error states and this implementation report. These are application wording, not workbook quotations.
+
+New bilingual interface text (deduplicated from `features/workbook/*.tsx`):
+
+| English | Roman Urdu |
+|---|---|
+|  / Run stopped. /  |  / Run rok diya gaya. /  |
+| 19 labs · Sessions 06–26 | 19 labs · Sessions 06–26 |
+| A15 fact card | A15 haqaiq ka card |
+| All 19 labs | Tamam 19 labs |
+| All kinds | Tamam qisamain |
+| All labs | Tamam labs |
+| All tools | Tamam tools |
+| Annotation template | Annotation ka khaka |
+| Call annotation | Call ki annotation |
+| Capture | Capture |
+| Captured on this machine during this job | Is kaam ke dauran is computer par record kiya gaya |
+| Checking runner… | Runner check ho raha hai… |
+| Checking… | Jaanch jari… |
+| Code | Code |
+| Code copied | Code copy ho gaya |
+| Code editor and runner | Code editor aur runner |
+| Code ran successfully | Code chal gaya |
+| Code · Run it | Code · Chalayein |
+| Compare key numbers | Aham numbers ka muqabla |
+| Copied | Copy ho gaya |
+| Copy | Copy karein |
+| Course task | Course ka kaam |
+| Do this yourself | Ye khud karein |
+| Done | Mukammal |
+| Download | Download karein |
+| Drawing | Naqsha |
+| Edited Python runs with your computer's permissions. Run code you trust. | Badla hua Python aap ke computer ki permissions se chalta hai. Bharose wala code chalayein. |
+| Edited code ran successfully. Compare its output with the workbook result above; the saved comparisons below refer to the captured workbook run. | Tabdeel shuda code chal gaya. Is ka nateeja workbook se milayein; mehfooz muqabla pehle record kiye run ka hai. |
+| Execution timed out after 60 seconds. /  | 60 second ke baad run rok diya gaya. /  |
+| Explore the INVITE | INVITE samjhein |
+| Follow the workbook task and check your answer below. | Workbook ka kaam karein aur neeche apna jawab jaanchein. |
+| Hide answers | Jawab chhupayein |
+| In progress | Jari hai |
+| In-browser runner · Python in a Web Worker | Browser runner · Web Worker mein Python |
+| Install | Install karein |
+| Item | Cheez |
+| Kind | Qisam |
+| Knowledge gained | Kya seekha |
+| Lab | Lab |
+| Lab card | Lab card |
+| Lab done ✓ | Lab mukammal ✓ |
+| Labs | Labs |
+| Live output console | Live output console |
+| Live tool checks | Tools ki live jaanch |
+| Local runner only works on your own computer. | Local runner sirf aap ke apne computer par chalta hai. |
+| Local runner only works on your own computer. Start with npm run dev. | Local runner sirf aap ke apne computer par chalta hai. npm run dev se shuru karein. |
+| Local runner · runs on your computer | Local runner · aap ke computer par chalta hai |
+| Mark lab done | Lab mukammal karein |
+| No code has run for this activity. | Is activity ka code abhi nahi chala. |
+| No labs match these filters. | In filters se koi lab nahi mila. |
+| No numeric comparison recorded for this activity. | Is activity ka numbers ka muqabla record nahi hua. |
+| No output yet. | Abhi output nahin hai. |
+| Not started | Shuru nahi hua |
+| Notes and gotchas | Notes aur ehtiyat |
+| Open Labs | Labs kholein |
+| Open lab | Lab kholein |
+| Output | Nateeja |
+| Output source | Nateeje ka zariya |
+| Previous and next lab | Pichla aur agla lab |
+| Progress per lab | Har lab ki progress |
+| Puzzle | Paheli |
+| Python could not load. Check your connection and try again. /  | Python load nahin hua. Connection check kar ke dobara koshish karein. /  |
+| Python files | Python files |
+| Questions | Sawalat |
+| Reset to workbook code | Workbook code wapas laayein |
+| Reveal answer | Jawab dikhayein |
+| Reveal diagram | Naqsha dikhayein |
+| Reveal fact card | Haqaiq ka card dikhayein |
+| Reveal knowledge gained (includes answers) | Seekhi hui baatein dikhayein (jawab shamil hain) |
+| Reveal model answer | Model jawab dikhayein |
+| Reveal saved comparison (includes answers) | Mehfooz muqabla dikhayein (jawab shamil hain) |
+| Reveal workbook answer | Workbook ka jawab dikhayein |
+| Reveal workbook result | Workbook ka nateeja dikhayein |
+| Run | Chalayein |
+| Run five tool checks + .env check | Paanch tools aur .env check karein |
+| Run the code to see actual output here. | Asal output dekhne ke liye code chalayein. |
+| Running… | Chal raha hai… |
+| Saved in this browser | Is browser mein mehfooz |
+| Script sources and PDF repairs | Scripts ke sources aur PDF ki durusti |
+| See the answer key. | Jawab ka hissa dekhein. |
+| Select the code and copy with Ctrl+C | Code select karein aur Ctrl+C dabayein |
+| Self-check / answer key | Khud jaanch / jawab |
+| Session | Session |
+| Setup | Tayyari |
+| Stage A workbook | Stage A workbook |
+| Stage A · Workbook | Stage A · Workbook |
+| Stand-in: generated, not the course file | Stand-in: banayi hui file, course ki file nahi |
+| Steps to implement | Amal ke qadam |
+| Stop | Rokein |
+| Supplementary helper | Madadgar script |
+| Supplementary helper files are labelled NEW(text); workbook originals are preserved. | Madadgar files par NEW(text) likha hai; workbook ke asal scripts mehfooz hain. |
+| Theory | Theory |
+| Tool | Tool |
+| Tools | Tools |
+| Try first. Reveal each answer when you are ready. | Pehle khud koshish karein. Tayyar hon to har jawab kholein. |
+| Try the SDP puzzles | SDP puzzles hal karein |
+| Use in-browser runner | Browser runner istemal karein |
+| Uses Python in your browser; no local tools needed. | Browser mein Python chalta hai; local tools ki zaroorat nahin. |
+| Where to find it | Kahan milega |
+| Why not WebRTC? | WebRTC kyun nahi? |
+| Why this lab matters | Ye lab kyun zaroori hai |
+| Workbook commands | Workbook commands |
+| Workbook progress | Workbook ki progress |
+| Workbook result | Workbook ka nateeja |
+| Workbook script | Workbook script |
+| Workbook source pages (includes answers) | Workbook ke asal safhay (jawab shamil hain) |
+| Workbook status | Workbook ki haalat |
+| Write your answer | Apna jawab likhein |
+| Writing | Likhai |
+| Your answer | Aap ka jawab |
+| Your run | Aap ka run |
+| Your value | Aap ki value |
+| labs | labs |
+| labs done | labs mukammal |
+| words | alfaaz |
+| ✓ Run completed | ✓ Run mukammal |
+| ✗ Run did not complete successfully | ✗ Run kamyab nahin hua |

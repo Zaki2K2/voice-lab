@@ -1,0 +1,31 @@
+$ uv run python generate_raw.py
+Stand-in: generated, not the course file: raw.txt (workbook frame examples)
+
+
+$ uv run python generate_ws_capture.py
+text reply: Hello
+binary reply: 00010203
+
+Capturing on 'Adapter for loopback traffic capture'
+
+0 packets captured
+
+
+
+
+[stderr]
+No HTTP/WebSocket packets captured: capture unavailable; echo script still ran.
+
+
+$ uv run python generate_standin_capture.py
+Stand-in: generated, not the course file: ws.pcap (20 synthetic workbook frames; not a live capture)
+
+
+$ uv run python decode.py
+RFC 6455 example: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+my capture      : PG/9ywJfV4CJo3OKjyUiLx8cQFw= (server sent PG/9ywJfV4CJo3OKjyUiLx8cQFw=)
+frame 8: 818567a2c1c42fc7ada808 -> FIN=1 opcode=1 masked=1 key=67a2c1c4 payload=b'Hello'
+frame 9: 810548656c6c6f -> FIN=1 opcode=1 masked=0 key=- payload=b'Hello'
+frame 13: 88829d95196c9e7d -> FIN=1 opcode=8 masked=1 key=9d95196c payload=b'\x03\xe8'
+frame 16: 880203e8 -> FIN=1 opcode=8 masked=0 key=- payload=b'\x03\xe8'
+lesson's masking key: 37 fa 21 3d 37

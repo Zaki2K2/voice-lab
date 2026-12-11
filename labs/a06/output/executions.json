@@ -1,0 +1,16 @@
+[
+  {
+    "file": "resample_lab.py",
+    "command": "uv run python resample_lab.py",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "file": "measure_files.py",
+    "command": "uv run python measure_files.py",
+    "exitCode": 0,
+    "stdout": "bug1_chipmunk.wav: rate 16000, samples 16000, duration 1.00 s, main tone 880 Hz\nbug2_slow.wav: rate 8000, samples 32000, duration 4.00 s, main tone 220 Hz\nfix1_label.wav: rate 8000, samples 16000, duration 2.00 s, main tone 440 Hz\nfix2_resample.wav: rate 16000, samples 32000, duration 2.00 s, main tone 440 Hz\n",
+    "stderr": ""
+  }
+]

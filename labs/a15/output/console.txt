@@ -1,0 +1,10 @@
+$ uv run python ice_lab.py
+Candidates, best first:
+  a=candidate:1 1 UDP 2130706431 192.168.1.20 40000 typ host
+  a=candidate:1 1 UDP 1694498815 203.0.113.5 61000 typ srflx
+  a=candidate:1 1 UDP 16777215 198.51.100.7 50000 typ relay
+
+Far side sends to Maya's STUN (srflx) address during ICE checks:
+  full cone  -> works
+  restricted -> works
+  symmetric  -> dropped -> needs TURN relay

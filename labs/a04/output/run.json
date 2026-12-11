@@ -1,0 +1,92 @@
+{
+  "status": "stand-in",
+  "console": "$ uv run python generate_input.py\nStand-in: generated, not the course file: in.wav (3 s, 8 kHz, mono PCM16)\n\n\n$ uv run python workbook_commands.py\nffmpeg -i in.wav -c:a pcm_mulaw -f mulaw ff.ul\nffmpeg -f mulaw -ar 8000 -ac 1 -i all.ul -f s16le all.raw\n\n[stderr]\nffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers\n  built with gcc 16.2.0 (Rev6, Built by MSYS2 project)\n  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-libcurl --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-vapoursynth --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-liblcevc-dec --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-libastcenc --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libsvtjpegxs --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libopencolorio --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-openal --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-liblc3 --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint --enable-whisper\n  libavutil      61. 19.100 / 61. 19.100\n  libavcodec     63. 24.100 / 63. 24.100\n  libavformat    63. 16.100 / 63. 16.100\n  libavdevice    63.  5.100 / 63.  5.100\n  libavfilter    12.  8.100 / 12.  8.100\n  libswscale     10.  5.100 / 10.  5.100\n  libswresample   7.  6.100 /  7.  6.100\n[aist#0:0/pcm_s16le @ 0000024c8d7a8780] Guessed Channel Layout: mono\nInput #0, wav, from 'in.wav':\n  Duration: 00:00:03.00, bitrate: 128 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 8000 Hz, mono, s16, 128 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_mulaw (native))\nPress [q] to stop, [?] for help\nOutput #0, mulaw, to 'ff.ul':\n  Metadata:\n    encoder         : Lavf63.16.100\n  Stream #0:0: Audio: pcm_mulaw, 8000 Hz, mono, s16 (8 bit), 64 kb/s\n    Metadata:\n      encoder         : Lavc63.24.100 pcm_mulaw\n[out#0/mulaw @ 0000024c8d70afc0] video:0KiB audio:23KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%\nsize=      23KiB time=00:00:03.00 bitrate=  64.0kbits/s speed= 295x elapsed=0:00:00.01    \nffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers\n  built with gcc 16.2.0 (Rev6, Built by MSYS2 project)\n  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-libcurl --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-vapoursynth --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-liblcevc-dec --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-libastcenc --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libsvtjpegxs --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libopencolorio --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-openal --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-liblc3 --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint --enable-whisper\n  libavutil      61. 19.100 / 61. 19.100\n  libavcodec     63. 24.100 / 63. 24.100\n  libavformat    63. 16.100 / 63. 16.100\n  libavdevice    63.  5.100 / 63.  5.100\n  libavfilter    12.  8.100 / 12.  8.100\n  libswscale     10.  5.100 / 10.  5.100\n  libswresample   7.  6.100 /  7.  6.100\n[in#0/mulaw @ 000001c509924140] Estimating duration from bitrate, this may be inaccurate\n[aist#0:0/pcm_mulaw @ 000001c5099e0a80] Guessed Channel Layout: mono\nInput #0, mulaw, from 'all.ul':\n  Duration: 00:00:00.03, bitrate: 64 kb/s\n  Stream #0:0: Audio: pcm_mulaw, 8000 Hz, mono, s16, 64 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_mulaw (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, s16le, to 'all.raw':\n  Metadata:\n    encoder         : Lavf63.16.100\n  Stream #0:0: Audio: pcm_s16le, 8000 Hz, mono, s16, 128 kb/s\n    Metadata:\n      encoder         : Lavc63.24.100 pcm_s16le\n[out#0/s16le @ 000001c509947840] video:0KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%\nsize=       0KiB time=00:00:00.03 bitrate= 128.0kbits/s speed= 2.4x elapsed=0:00:00.01    \n\n\n$ uv run python mulaw.py\n\n\n$ uv run python measure_decoder.py\nffmpeg decoded bytes: 256 range: -32124 32124\nDecoded step sizes: 8 1024\nLevels inside +/-1%: 57\nEncoded 3-second PCMU size: 24000 B\nMaster decoder vs ffmpeg all 256 bytes identical: True\nEncoder identical: 100.00%; 0 bytes differ; largest step 0\nencode(0): 0xFF\n",
+  "artifacts": [
+    {
+      "name": "all.raw",
+      "path": "/lab-results/a04/all.raw",
+      "description": "Stand-in: generated, not the course file. Generated lab output: all.raw"
+    },
+    {
+      "name": "all.ul",
+      "path": "/lab-results/a04/all.ul",
+      "description": "Stand-in: generated, not the course file. Generated lab output: all.ul"
+    },
+    {
+      "name": "ff.ul",
+      "path": "/lab-results/a04/ff.ul",
+      "description": "Stand-in: generated, not the course file. Generated lab output: ff.ul"
+    },
+    {
+      "name": "in.wav",
+      "path": "/lab-results/a04/in.wav",
+      "description": "Stand-in: generated, not the course file. Generated lab output: in.wav"
+    },
+    {
+      "name": "roundtrip.wav",
+      "path": "/lab-results/a04/roundtrip.wav",
+      "description": "Stand-in: generated, not the course file. Generated lab output: roundtrip.wav"
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "Decoder table (p.8)",
+      "workbook": "all 256 identical",
+      "actual": "all 256 identical",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Silence (p.8)",
+      "workbook": "0xFF",
+      "actual": "0xFF",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Smallest step (p.8)",
+      "workbook": "8",
+      "actual": "8",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Largest step (p.8)",
+      "workbook": "1024",
+      "actual": "1024",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Range (p.8)",
+      "workbook": "−32124…+32124",
+      "actual": "−32124…+32124",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Levels ±1% (p.8)",
+      "workbook": "57",
+      "actual": "57",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Samples (p.8)",
+      "workbook": "24000",
+      "actual": "24000",
+      "match": true,
+      "reason": ""
+    },
+    {
+      "label": "Encoder identity (p.8)",
+      "workbook": "99.26%; 177 bytes differ by 1",
+      "actual": "100.00%; 0 bytes differ",
+      "match": false,
+      "reason": "Different synthetic 3 s input; the workbook does not specify its exact test waveform."
+    }
+  ],
+  "blockers": [],
+  "recordedAt": "2026-12-11T14:00:31.751718+00:00",
+  "standIn": "Stand-in: generated, not the course file"
+}

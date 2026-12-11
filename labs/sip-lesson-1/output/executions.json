@@ -1,0 +1,9 @@
+[
+  {
+    "file": "sip_retransmit_lab.py",
+    "command": "uv run python sip_retransmit_lab.py",
+    "exitCode": 0,
+    "stdout": "INVITE: 7 sends at [0.0, 0.5, 1.5, 3.5, 7.5, 15.5, 31.5] s, gives up at 32 s\nnon-INVITE (e.g. CANCEL): 11 sends at [0.0, 0.5, 1.5, 3.5, 7.5, 11.5, 15.5, 19.5, 23.5, 27.5, 31.5] s, gives up at 32 s\nC0A800D2 -> 192.168.0.210\n",
+    "stderr": ""
+  }
+]
