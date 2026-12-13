@@ -20,7 +20,7 @@ export function hasNotes(lesson: Lesson, notes: Record<number, string> | undefin
   return lesson.chapters.some((c, i) => ((notes?.[i] ?? c.myNotes ?? "").trim().length > 0));
 }
 
-export function checkScore(lesson: Lesson, answers: (number | null)[] | undefined) {
+export function checkScore(lesson: Pick<Lesson, "selfCheck">, answers: (number | null)[] | undefined) {
   const total = lesson.selfCheck.length;
   const correct = lesson.selfCheck.filter((q, i) => answers?.[i] === q.answer).length;
   const answered = lesson.selfCheck.filter((_, i) => answers?.[i] !== null && answers?.[i] !== undefined).length;

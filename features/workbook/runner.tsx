@@ -11,17 +11,17 @@ const PythonEditor = dynamic(() => import("./runner-editor"), { ssr: false, load
 type Script = { filename: string; code: string; browserCompatible?: boolean };
 type Event = { type: string; text?: string; success?: boolean; exitCode?: number; artifacts?: (RunnerFile & { bytes?: Uint8Array })[] };
 export type WorkbookRunnerProps = {
-  code: string; scripts: Script[]; browserCompatible?: boolean; reason?: string; inputFiles?: Record<string, string>; onSuccess?: (output: string) => void;
+  code: string; scripts: Script[]; browserCompatible?: boolean; browserOnly?: boolean; reason?: string; inputFiles?: Record<string, string>; onSuccess?: (output: string) => void;
 };
 
-export function WorkbookRunner({ code, scripts, browserCompatible = false, reason, inputFiles, onSuccess }: WorkbookRunnerProps) {
+export function WorkbookRunner({ code, scripts, browserCompatible = false, browserOnly = false, reason, inputFiles, onSuccess }: WorkbookRunnerProps) {
   const T = useT();
   const { theme, toast } = useStore();
   const originals = Object.fromEntries(scripts.map((script) => [script.filename, script.code]));
   const [saved, save] = useSticky<Record<string, string>>(`workbook_code_${code}`, {});
   const files = { ...originals, ...saved };
   const [filename, setFilename] = useState(scripts[0]?.filename ?? "");
-  const [enabled, setEnabled] = useState<boolean | null>(null);
+  const [enabled, setEnabled] = useState<boolean | null>(browserOnly ? false : null);
   const [preferBrowser, setPreferBrowser] = useState(false);
   const [running, setRunning] = useState(false);
   const [output, setOutput] = useState("");
@@ -30,12 +30,14 @@ export function WorkbookRunner({ code, scripts, browserCompatible = false, reaso
   const active = useRef<{ worker?: Worker; abort?: AbortController; timer?: ReturnType<typeof setTimeout> }>({});
   const blobUrls = useRef<string[]>([]);
   const supportsBrowser = scripts.find((script) => script.filename === filename)?.browserCompatible ?? (browserCompatible || ["buffer_sim.py", "decode.py"].includes(filename));
-  const useBrowser = supportsBrowser && (enabled === false || preferBrowser);
+  const useBrowser = browserOnly || (supportsBrowser && (enabled === false || preferBrowser));
   useEffect(() => {
     let current = true;
-    fetch(`/api/labs/${code}/run`).then((response) => response.json()).then((result) => { if (current) setEnabled(result.enabled === true); }).catch(() => { if (current) setEnabled(false); });
+    if (!browserOnly) {
+      fetch(`/api/labs/${code}/run`).then((response) => response.json()).then((result) => { if (current) setEnabled(result.enabled === true); }).catch(() => { if (current) setEnabled(false); });
+    }
     return () => { current = false; active.current.worker?.terminate(); active.current.abort?.abort(); clearTimeout(active.current.timer); for (const url of blobUrls.current) URL.revokeObjectURL(url); };
-  }, [code]);
+  }, [code, browserOnly]);
 
   function stop() {
     active.current.worker?.terminate(); active.current.abort?.abort(); clearTimeout(active.current.timer);

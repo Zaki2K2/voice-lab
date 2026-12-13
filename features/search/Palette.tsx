@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Dialog } from "@/components/ds";
 import { LESSONS } from "@/content";
+import { STAGE_B } from "@/content/stage-b";
 import { TERMS } from "@/lab/glossary";
 import { useStore, useT } from "@/lib/state";
 import { search, type SearchItem } from "./search";
@@ -13,6 +14,9 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
   const [q, setQ] = useState("");
   const corpus = useMemo(() => {
     const items: SearchItem[] = [];
+    for (const lesson of STAGE_B) {
+      items.push({ kind: "lesson", title: `${lesson.id.toUpperCase()} ${lesson.title}`, text: `Stage B ${lesson.theory.join(" ")}`, href: `/stage-b/${lesson.id}` });
+    }
     for (const l of LESSONS) {
       items.push({ kind: "lesson", title: `${l.id} ${l.title}`, text: `${l.teaches ?? ""} ${l.youCan ?? ""}`, href: `/lessons/${l.id}` });
       l.formulas.forEach((f) => items.push({ kind: "formula", title: f.label, text: f.tex, href: `/lessons/${l.id}`, lesson: l.id }));

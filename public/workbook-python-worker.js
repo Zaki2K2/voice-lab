@@ -42,7 +42,7 @@ self.onmessage = async ({ data }) => {
     await python.loadPackagesFromImports(importedCode(data.filename));
     await python.runPythonAsync("import os\nos.environ['MPLBACKEND'] = 'Agg'");
     python.globals.set("_workbook_filename", data.filename);
-    await python.runPythonAsync("import runpy, sys\nsys.argv = [_workbook_filename]\nrunpy.run_path(_workbook_filename, run_name='__main__')");
+    await python.runPythonAsync("import runpy, sys\nsys.argv = [_workbook_filename]\n_workbook_result = runpy.run_path(_workbook_filename, run_name='__main__')\nif 'workbook_task' in _workbook_result:\n await _workbook_result['workbook_task']");
     await python.runPythonAsync("import sys\nif 'matplotlib.pyplot' in sys.modules:\n import matplotlib.pyplot as plt\n for n in plt.get_fignums():\n  plt.figure(n).savefig('plot-' + str(n) + '.png')\n plt.close('all')");
     const artifacts = [];
     const types = { png: "image/png", wav: "audio/wav", pcap: "application/vnd.tcpdump.pcap", txt: "text/plain" };

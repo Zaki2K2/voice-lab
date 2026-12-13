@@ -5,8 +5,9 @@ import { Boundary, Button, Callout, Icon, Kbd } from "@/components/ds";
 import { Bad, Good, Metric } from "@/components/ui";
 import { COURSE, useLabProgress, useSticky, useStore, useT, type L, type LabProgress } from "@/lib/state";
 
-export type Step = { title: L; Comp: ComponentType };
+export type Step = { title: L; Comp: ComponentType; anchor?: string };
 export type QuizItem = { q: L; opts: L[]; right: number; why: L };
+type LessonLink = { href: string; title: string };
 
 function Remember({ points }: { points: L[] }) {
   const T = useT();
@@ -31,9 +32,9 @@ function Confetti() {
   );
 }
 
-function Quiz({ lab, items, titles }: { lab: string; items: QuizItem[]; titles: L[] }) {
+function Quiz({ lab, items, titles, answerKey, next }: { lab: string; items: QuizItem[]; titles: L[]; answerKey: string; next?: LessonLink }) {
   const T = useT();
-  const [answers, setAnswers] = useSticky<(number | null)[]>(`quizv2_${lab}`, items.map(() => null));
+  const [answers, setAnswers] = useSticky<(number | null)[]>(answerKey, items.map(() => null));
   const given = items.map((_, i) => answers[i] ?? null);
   const firstOpen = given.findIndex((a) => a === null);
   const [cur, setCur] = useState<number | null>(null);
@@ -47,6 +48,7 @@ function Quiz({ lab, items, titles }: { lab: string; items: QuizItem[]; titles: 
 
   const check = () => {
     if (pick === null || committed !== null) return;
+    setCur(q);
     const n = [...given]; n[q] = pick; setAnswers(n);
   };
   const advance = () => { setPick(null); setCur(q + 1); };
@@ -77,7 +79,6 @@ function Quiz({ lab, items, titles }: { lab: string; items: QuizItem[]; titles: 
     const perfect = score === items.length;
     return (
       <>
-        <p>{T("Answer the 3 questions. You get feedback at once.", "3 sawalon ke jawab dein. Jawab foran milega.")}</p>
         {dots}
         <div className="card finish" role="status">
           {perfect && <Confetti />}
@@ -93,7 +94,7 @@ function Quiz({ lab, items, titles }: { lab: string; items: QuizItem[]; titles: 
                 <Icon name="reset" /> {T("Retry the wrong answers", "Ghalat jawab dobara karein")}
               </Button>
             )}
-            <NextLab lab={lab} />
+            {next ? <Link className="btn primary" href={next.href}>{next.title} <Icon name="next" /></Link> : <NextLab lab={lab} />}
           </div>
         </div>
       </>
@@ -102,7 +103,7 @@ function Quiz({ lab, items, titles }: { lab: string; items: QuizItem[]; titles: 
 
   return (
     <div data-quiz>
-      <p>{T("Answer the 3 questions. You get feedback at once.", "3 sawalon ke jawab dein. Jawab foran milega.")}</p>
+      <p>{T(`Answer the ${items.length} questions. You get feedback at once.`, `${items.length} sawalon ke jawab dein. Jawab foran milega.`)}</p>
       {dots}
       <div className="quiz-q" role="radiogroup" aria-label={`${q + 1}. ${T(it.q)}`}>
         <p><b>{q + 1}. {T(it.q)}</b></p>
@@ -175,16 +176,19 @@ function LabTaskCard({ info, steps }: { info: LabTask; steps: Step[] }) {
 }
 
 /** steps = [{title, Comp}]. Adds Remember and Quiz steps, with Back / Next. */
-export function Lesson({ lab, title, steps, remember, quiz, labTask }: { lab: string; title: L; steps: Step[]; remember: L[]; quiz: QuizItem[]; labTask?: LabTask }) {
+export function Lesson({ lab, title, steps, remember, quiz, labTask, answerKey = `quizv2_${lab}`, course, next }: {
+  lab: string; title: L; steps: Step[]; remember: L[]; quiz: QuizItem[]; labTask?: LabTask;
+  answerKey?: string; course?: LessonLink; next?: LessonLink;
+}) {
   const T = useT();
   const { setVal, vals, ready } = useStore();
   const all: Step[] = useMemo(
     () => [
       ...steps,
       { title: ["Remember this", "Ye yaad rakhein"], Comp: () => <Remember points={remember} /> },
-      { title: ["Quiz", "Quiz"], Comp: () => <Quiz lab={lab} items={quiz} titles={steps.map((s) => s.title)} /> },
+      { title: ["Quiz", "Quiz"], Comp: () => <Quiz lab={lab} items={quiz} titles={steps.map((s) => s.title)} answerKey={answerKey} next={next} /> },
     ],
-    [steps, remember, quiz, lab],
+    [steps, remember, quiz, lab, answerKey, next],
   );
   const total = all.length;
   const [stored, setStep] = useSticky<number>(`${lab}_step`, 0);
@@ -194,6 +198,14 @@ export function Lesson({ lab, title, steps, remember, quiz, labTask }: { lab: st
   const dotsRef = useRef<HTMLOListElement>(null);
   const userNav = useRef(false);
   const go = useCallback((i: number) => { userNav.current = true; setStep(i); }, [setStep]);
+  useEffect(() => {
+    if (!ready) return;
+    const anchor = window.location.hash.slice(1);
+    const index = steps.findIndex((step) => step.anchor === anchor);
+    if (index < 0) return;
+    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    go(index);
+  }, [ready, steps, go]);
   // after Back / Next / a dot / an arrow key, move focus to the new step heading (never on first load)
   useEffect(() => {
     if (!userNav.current) return;
@@ -209,7 +221,7 @@ export function Lesson({ lab, title, steps, remember, quiz, labTask }: { lab: st
   }, [n]);
   const lp = useLabProgress(lab);
   const prog = vals["prog_" + lab] as LabProgress | undefined;
-  const answers = (vals[`quizv2_${lab}`] as (number | null)[] | undefined) ?? [];
+  const answers = (vals[answerKey] as (number | null)[] | undefined) ?? [];
   const finished = (prog?.finished ?? false) ||
     (quiz.length > 0 && quiz.every((_, i) => answers[i] !== null && answers[i] !== undefined));
 
@@ -239,6 +251,7 @@ export function Lesson({ lab, title, steps, remember, quiz, labTask }: { lab: st
       <header className="hero">
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link><span aria-hidden="true">/</span>
+          {course && <><Link href={course.href}>{course.title}</Link><span aria-hidden="true">/</span></>}
           <span className="cur" aria-current="page">{lab.toUpperCase()}</span>
         </nav>
         <h1>{T(title)}</h1>

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { Badge, Icon, ProgressRing } from "@/components/ds";
+import { STAGE_B } from "@/content/stage-b";
 import {
   COURSE,
   useCourseProgress,
@@ -9,7 +10,6 @@ import {
   useRecording,
   useT,
 } from "@/lib/state";
-import { WorkbookHome } from "@/features/workbook/navigation";
 import styles from "./home.module.css";
 
 const WAVEFORM = [
@@ -158,10 +158,24 @@ export default function Home() {
         </p>
       </aside>
       <section aria-labelledby="home-lessons">
-        <h2 id="home-lessons">{T("Lessons", "Sabaq")}</h2>
+        <h2 id="home-lessons">{T("Stage A lessons", "Stage A ke sabaq")}</h2>
         <div className={styles.lessonGrid}>
           {COURSE.map((c) => (
             <LabCard key={c.id} c={c} />
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="home-stage-b">
+        <h2 id="home-stage-b">{T("Stage B lessons", "Stage B ke sabaq")}</h2>
+        <p>{T("Build a voice agent without a framework. Try a Python lab in each lesson.", "Framework ke baghair voice agent banayein. Har sabaq mein Python lab azmayein.")}</p>
+        <p><Link href="/stage-b">{T("Open Stage B", "Stage B kholein")}</Link></p>
+        <div className={styles.lessonGrid}>
+          {STAGE_B.map(({ id, title }) => (
+            <Link key={id} href={`/stage-b/${id}`} className={styles.lab}>
+              <span className={styles.labTop}><span className={styles.label}>{id.toUpperCase()}</span></span>
+              <span className={styles.labName} lang="en">{title}</span>
+              <span className={styles.open}>{T("Open", "Kholein")} <Icon name="next" /></span>
+            </Link>
           ))}
         </div>
       </section>
