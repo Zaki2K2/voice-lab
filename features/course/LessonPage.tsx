@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { Badge, Button, Callout, EmptyState, Icon, Kbd } from "@/components/ds";
+import { Badge, Button, EmptyState, Icon } from "@/components/ds";
 import { Rich } from "@/components/ui";
 import { LESSON_BY_ID, stageOf } from "@/content";
 import type { Lesson } from "@/content/schema";
@@ -11,6 +11,7 @@ import { useReview } from "@/features/review/useReview";
 import { useT } from "@/lib/state";
 import { useLessonData } from "./data";
 import { Chip, Empty, SourceBadge, StateBar, download, useStateLabels } from "./parts";
+import { LessonQuiz } from "./LessonQuiz";
 import { Overview } from "./Overview";
 import { Tex } from "./Tex";
 
@@ -22,38 +23,6 @@ function Section({ id, title, icon, children }: { id: string; title: string; ico
       <h2 id={id} style={{ display: "flex", gap: 8, alignItems: "center" }}><Icon name={icon} /> {title}</h2>
       {children}
     </section>
-  );
-}
-
-function SelfCheck({ lesson, d }: { lesson: Lesson; d: ReturnType<typeof useLessonData> }) {
-  const T = useT();
-  if (!lesson.selfCheck.length) {
-    return <EmptyState title={T("Write 2–3 questions for this lesson", "Is lesson ke liye 2–3 sawal likhein")}><Empty what="selfCheck" /></EmptyState>;
-  }
-  return (
-    <div>
-      {lesson.selfCheck.map((q, i) => {
-        const a = d.answers[i] ?? null;
-        return (
-          <div className="card" key={i}>
-            <p><b>{i + 1}. {q.question}</b></p>
-            <div role="radiogroup" aria-label={q.question}>
-              {q.options.map((o, j) => (
-                <button key={j} type="button" role="radio" aria-checked={a === j} disabled={a !== null}
-                  className={`qopt ${a === null ? "" : j === q.answer ? "right" : j === a ? "wrong" : ""}`}
-                  onClick={() => { const n = lesson.selfCheck.map((_, k) => d.answers[k] ?? null); n[i] = j; d.saveAnswers(n); }}>
-                  <Kbd>{j + 1}</Kbd><span style={{ flex: 1 }}>{o}</span>
-                  {a !== null && j === q.answer && <Icon name="check" label={T("Correct", "Sahi")} />}
-                </button>
-              ))}
-            </div>
-            {a !== null && <Callout kind={a === q.answer ? "ok" : "err"}>{a === q.answer ? T("Correct. ", "Sahi. ") : T("Not quite. ", "Theek nahi. ")}{q.why}</Callout>}
-          </div>
-        );
-      })}
-      <p><b>{d.score.correct} / {d.score.total}</b> ({d.score.percent}%)</p>
-      <Button onClick={() => d.saveAnswers([])}><Icon name="reset" /> {T("Try again", "Dobara koshish karein")}</Button>
-    </div>
   );
 }
 
@@ -155,7 +124,7 @@ function Inner({ lesson }: { lesson: Lesson }) {
       </Section>
 
       <Section id="check" title={T("Check yourself", "Khud ko parkhein")} icon="check">
-        <SelfCheck lesson={lesson} d={d} />
+        <LessonQuiz questions={lesson.selfCheck} answers={d.answers} saveAnswers={d.saveAnswers} />
       </Section>
 
       <Section id="remember" title={T("Remember", "Yaad rakhein")} icon="bulb">

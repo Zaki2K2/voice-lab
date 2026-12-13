@@ -1,0 +1,32 @@
+.label {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.details {
+  margin-block: 0.75rem;
+}
+
+.details summary {
+  cursor: pointer;
+}
+
+.terms {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.terms dt {
+  font-weight: 700;
+}
+
+.terms dd {
+  margin-inline-start: 0;
+}
+

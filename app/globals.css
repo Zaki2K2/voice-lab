@@ -1,13 +1,13 @@
 /* ------------------------------------------------------------------ tokens */
 :root {
   color-scheme: light;
-  --bg: #f5eff9; --surface: #fffafd; --surface-2: #f1e9f7; --line: #dfd2e9;
-  --hero-start: #e5d8fb; --hero-end: #ffe2db; --wave: #67439c; --wave-edge: #bca6da; --line-strong: #b8a5c7;
-  --fg: #2e233c; --muted: #5f506e;
-  --accent: #613f96; --accent-fg: #ffffff; --accent-soft: #e9dcfa; --accent-text: #563689;
-  --clay-mint: #dff2e9; --clay-peach: #fae3da;
-  --clay-light: rgb(255 255 255 / .72); --clay-shade: rgb(107 66 143 / .13);
-  --clay-float: rgb(72 39 106 / .16);
+  --bg: #edf4fc; --surface: #f9fcff; --surface-2: #e6effa; --line: #ccdaeb;
+  --hero-start: #d1e3ff; --hero-end: #d9f2ff; --wave: #205ba6; --wave-edge: #96b8e3; --line-strong: #97b0cd;
+  --fg: #142640; --muted: #475e7a;
+  --accent: #225bac; --accent-fg: #ffffff; --accent-soft: #dceaff; --accent-text: #174a90;
+  --clay-sky: #daf2fd; --clay-blue: #d9e7fb;
+  --clay-light: rgb(255 255 255 / .72); --clay-shade: rgb(32 76 127 / .13);
+  --clay-float: rgb(21 61 111 / .16);
   --clay-panel: 0 9px 17px -9px var(--clay-float), inset 2px 3px 7px var(--clay-light), inset -3px -5px 10px var(--clay-shade);
   --clay-control: 0 5px 8px -4px var(--clay-float), inset 0 2px 3px rgb(255 255 255 / .24), inset 0 -3px 5px var(--clay-shade);
   --clay-recess: inset 0 2px 5px var(--clay-shade);
@@ -24,13 +24,13 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #1b1625; --surface: #2b2337; --surface-2: #342a43; --line: #4d3e5c;
-  --hero-start: #403058; --hero-end: #462d43; --wave: #d9befd; --wave-edge: #775998; --line-strong: #705982;
-  --fg: #f5ebfb; --muted: #d1bfdc;
-  --accent: #dbc1fc; --accent-fg: #2e194a; --accent-soft: #48355f; --accent-text: #e0c7ff;
-  --clay-mint: #253e39; --clay-peach: #47303b;
-  --clay-light: rgb(237 204 255 / .13); --clay-shade: rgb(9 4 16 / .28);
-  --clay-float: rgb(8 4 15 / .8);
+  --bg: #101a2a; --surface: #18273d; --surface-2: #21344e; --line: #374e6b;
+  --hero-start: #213f67; --hero-end: #183e58; --wave: #a8d1ff; --wave-edge: #527da7; --line-strong: #577493;
+  --fg: #edf5ff; --muted: #bbcee5;
+  --accent: #9ccaff; --accent-fg: #102a4b; --accent-soft: #29486e; --accent-text: #b3d6ff;
+  --clay-sky: #193d53; --clay-blue: #233b5d;
+  --clay-light: rgb(197 224 255 / .13); --clay-shade: rgb(4 12 24 / .28);
+  --clay-float: rgb(4 11 21 / .8);
   --ok: #5fd39b; --ok-soft: #14301f; --warn: #f2bf5a; --warn-soft: #3a2d0c; --err: #ff8f86; --err-soft: #3d1816; --info-soft: #1a2a4d;
   --line-ui: #8590b3; --plot-hatch: #b9c1d6; --plot-bg: #12172a; --plot-grid: #262e49; --plot-axis: #9aa4bf; --plot-text: #dfe5f5;
   --c-blue: #56b4f0; --c-orange: #ffa040; --c-gray: #b9c1d6; --c-light: #4a5373;
@@ -155,6 +155,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-5) 0 var(--s-
 .navlink[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
 .navlink .txt { flex: 1; min-width: 0; }
 .navlink .sub { display: block; font-size: .8rem; color: var(--muted); font-weight: 400; }
+.stage-nav > summary { min-height: 44px; padding: 10px var(--s-3); border-radius: var(--r-2); cursor: pointer; font-weight: 700; }
+.stage-nav > summary:hover, .stage-nav[open] > summary { background: var(--surface-2); }
+.stage-nav > .navlink { margin-inline-start: var(--s-2); }
 .side .note { font-size: .82rem; color: var(--muted); margin: var(--s-5) var(--s-2) 0; }
 .main { flex: 1; min-width: 0; padding: var(--s-5) var(--s-6) 120px; }
 .content { max-width: 920px; margin: 0 auto; }
@@ -584,8 +587,8 @@ li.extra .maprow { background: transparent; border-style: dashed; font-size: .95
 /* Raised clay surfaces and recessed controls */
 body {
   background:
-    radial-gradient(ellipse at 90% 4%, color-mix(in srgb, var(--clay-peach) 70%, transparent), transparent 34rem),
-    radial-gradient(ellipse at 3% 38%, color-mix(in srgb, var(--clay-mint) 64%, transparent), transparent 37rem),
+    radial-gradient(ellipse at 90% 4%, color-mix(in srgb, var(--clay-blue) 70%, transparent), transparent 34rem),
+    radial-gradient(ellipse at 3% 38%, color-mix(in srgb, var(--clay-sky) 64%, transparent), transparent 37rem),
     var(--bg);
 }
 
@@ -621,11 +624,11 @@ body {
 }
 
 .bento-feature, .stat:nth-child(3n + 2), .course-stage:nth-of-type(even) .maprow:not(.extra .maprow) {
-  background: color-mix(in srgb, var(--clay-mint) 78%, var(--surface));
+  background: color-mix(in srgb, var(--clay-sky) 78%, var(--surface));
 }
 
-.flashcard, .finish { background: linear-gradient(145deg, var(--hero-start), var(--clay-peach)); }
-.stat:nth-child(3n + 3) { background: var(--clay-peach); }
+.flashcard, .finish { background: linear-gradient(145deg, var(--hero-start), var(--clay-blue)); }
+.stat:nth-child(3n + 3) { background: var(--clay-blue); }
 .callout, .notice, .box { border-radius: var(--r-2); }
 .callout { box-shadow: var(--clay-control); }
 .plot, .table-wrap { border-radius: var(--r-2); }

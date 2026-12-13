@@ -20,6 +20,7 @@ export function CourseMap() {
       <header className="hero">
         <h1>{T("Course map", "Course ka naqsha")}</h1>
         <p>{T("Your companion for the Voltek course: goal, notes, widget, lab, check and review for every video.", "Voltek course ka saathi: har video ke liye maqsad, notes, widget, lab, check aur review.")}</p>
+        <p><Link href="/stage-b">{T("Stage B lessons and labs", "Stage B ke sabaq aur labs")}</Link></p>
         <div role="group" aria-label={T("Filter", "Filter")} style={{ display: "flex", flexWrap: "wrap" }}>
           {FILTERS.map(([k, label]) => <button key={k} type="button" className={`btn ${filter === k ? "primary" : ""}`} aria-pressed={filter === k} onClick={() => setFilter(k)}>{label}</button>)}
         </div>

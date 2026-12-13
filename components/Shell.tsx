@@ -6,6 +6,8 @@ import { Button, Dialog, Icon, IconButton, Kbd, Progress, ProgressRing, Toasts, 
 import { Palette } from "@/features/search/Palette";
 import { dueCount, type Card } from "@/features/review/schedule";
 import { WorkbookNavigation } from "@/features/workbook/navigation";
+import { STAGE_B } from "@/content/stage-b";
+import { lessonsOf } from "@/content";
 import { COURSE, useCourseProgress, useLabProgress, useLang, useStore, useT } from "@/lib/state";
 
 export const PAGES = [
@@ -19,6 +21,8 @@ export const PAGES = [
   { href: "/a05", name: "A05 Loudness" },
   { href: "/a06", name: "A06 Resampling" },
 ];
+
+const stageALessons = lessonsOf("A");
 
 function Link1({ href, icon, children, path }: { href: string; icon: IconName; children: ReactNode; path: string }) {
   return (
@@ -122,19 +126,39 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link1 href="/" icon="home" path={path}>Home</Link1>
             <Link1 href="/setup" icon="mic" path={path}>Setup / Recording</Link1>
             <Link1 href="/glossary" icon="book" path={path}>Glossary</Link1>
-            <Link1 href="/lessons" icon="list" path={path}>{T("Course map", "Course ka naqsha")}</Link1>
             <Link1 href="/numbers" icon="target" path={path}>{T("Key numbers", "Ahem numbers")}</Link1>
             <Link1 href="/formulas" icon="book" path={path}>{T("Formulas", "Formule")}</Link1>
             <Link1 href="/review" icon="spark" path={path}>{T("Review", "Review")}</Link1>
-            <div className="group">{T("Lessons", "Sabaq")}</div>
-            {COURSE.map((c) => <LabLink key={c.id} c={c} path={path} />)}
+            <details className="stage-nav" open={path === "/lessons" || /^\/(?:lessons\/A|a0[1-6]$)/.test(path) || undefined}>
+              <summary>Stage A</summary>
+              <Link1 href="/lessons" icon="list" path={path}>{T("Stage A course map", "Stage A ka naqsha")}</Link1>
+              {stageALessons.map(({ id, title, source }) => {
+                const interactive = COURSE.find((lesson) => lesson.code === id);
+                return interactive ? (
+                  <LabLink key={id} c={interactive} path={path} />
+                ) : (
+                  <Link1 key={id} href={`/lessons/${id}`} icon="book" path={path}>
+                    <span lang="en">{source === "youtube" ? title : `${id} ${title}`}</span>
+                  </Link1>
+                );
+              })}
+            </details>
+            <details className="stage-nav" open={path.startsWith("/stage-b") || undefined}>
+              <summary>Stage B</summary>
+              <Link1 href="/stage-b" icon="list" path={path}>{T("Stage B course map", "Stage B ka naqsha")}</Link1>
+              {STAGE_B.map(({ id, title }) => (
+                <Link1 key={id} href={`/stage-b/${id}`} icon="book" path={path}>
+                  <span lang="en">{id.toUpperCase()} {title}</span>
+                </Link1>
+              ))}
+            </details>
             <WorkbookNavigation />
           </nav>
           <p className="note">{path.startsWith("/labs") ? T("Local runner only works on your own computer.", "Local runner sirf aap ke apne computer par chalta hai.") : "Everything runs in your browser. Your recording never leaves your computer."}</p>
           <Button className="ghost" onClick={() => setConfirm(true)}><Icon name="reset" /> {T("Reset progress", "Progress reset karein")}</Button>
         </aside>
         <main className={`main ${/^\/a0\d/.test(path) ? "lessonpage" : ""}`} id="main" tabIndex={-1} lang={lang === "ur" ? "ur-Latn" : "en"}>
-          <div className={`content page-in ${path.startsWith("/labs") ? "workbook-wide" : /^\/a0\d/.test(path) ? "wide" : "narrow"}`} key={path}>{children}</div>
+          <div className={`content page-in ${path.startsWith("/labs") || path.startsWith("/stage-b") ? "workbook-wide" : /^\/a0\d/.test(path) ? "wide" : "narrow"}`} key={path}>{children}</div>
         </main>
       </div>
       <Dialog open={help} onClose={() => setHelp(false)} title={T("Keyboard shortcuts", "Keyboard shortcuts")} actions={<Button kind="primary" onClick={() => setHelp(false)}>{T("Close", "Band karein")}</Button>}>
